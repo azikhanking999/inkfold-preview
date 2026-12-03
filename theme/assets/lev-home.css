@@ -688,3 +688,11 @@ main.stk-home .bulk__out, main.stk-home .bulk__out .bulk__num small { color: #ff
 .bn.is-still .bn-tab i { animation-play-state: paused; }
 @keyframes bn-wave { to { -webkit-mask-position: 12px 0; mask-position: 12px 0; } }
 @media (prefers-reduced-motion: reduce) { .bn-tab i { animation: none; } }
+
+/* 2026-12-04: tier boxes under the calculator slider get room: space below the slider,
+   even gaps, edges in line with the slider track, and the active box no longer jumps up into the slider */
+main.stk-home .bulk .pc-ladder { gap: 8px; margin-top: 18px !important; }
+main.stk-home .bulk .pc-step { margin-inline: 0; padding: 11px 4px 10px; gap: 4px; }
+main.stk-home .bulk .pc-step.is-on { transform: none; box-shadow: 0 0 0 2px #fff; border-color: #fff; }
+@media (max-width: 560px) { main.stk-home .bulk .pc-ladder { gap: 5px; } main.stk-home .bulk .pc-step { padding-inline: 0; } }
+main.stk-home .bulk input[type="range"].range { margin-inline: 0; }
