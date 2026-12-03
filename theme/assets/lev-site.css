@@ -429,3 +429,30 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 /* 2026-12-04: the Hats menu is lavender, not yellow */
 [data-pane="hats"], [data-mega="hats"] { --mc: #e9ccff; --mc-soft: #f6ebff; }
 .lev-drawer details:nth-of-type(3) { --dc: #f1e2ff; }
+
+/* ---- 2026-12-04: screen-size pass (site-wide) ----
+   The full menu needs about 1160 px. Below that the phone menu is used, so nothing runs off the right edge. */
+@media (max-width: 1160px) {
+  .lev-nav, .lev-phone span, .lev-header__right .btn { display: none; }
+  .lev-burger { display: grid; }
+  .lev-header__in { grid-template-columns: 1fr auto; }
+}
+/* discount boxes: two rows on a phone so the ranges stay on one line */
+@media (max-width: 480px) {
+  .pc-ladder.pc-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pc-step span { white-space: nowrap; }
+}
+/* very wide screens: the page content gets a little wider so it does not look small in the middle */
+@media (min-width: 1800px) { :root { --wrap: 1440px; } }
+/* narrow phones: nothing may push its box wider than the screen */
+.ptabs { grid-template-columns: minmax(0, 1fr); }
+.pcard { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.pcard__dots { flex-wrap: wrap; }
+.seg { max-width: 100%; }
+@media (max-width: 720px) {
+  .seg { overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { white-space: nowrap; }
+}
+/* smallest phones (320 px): the top bar icons sit a little closer so the menu button stays on screen */
+@media (max-width: 350px) { .lev-header__right { gap: 5px; } .lev-header__in { gap: 8px; } .lev-header .lev-iconlink, .lev-header .lev-phone, .lev-header .lev-burger { width: 38px; height: 38px; min-width: 0; padding: 0; } }

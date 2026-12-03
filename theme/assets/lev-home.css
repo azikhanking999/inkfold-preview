@@ -696,3 +696,21 @@ main.stk-home .bulk .pc-step { margin-inline: 0; padding: 11px 4px 10px; gap: 4p
 main.stk-home .bulk .pc-step.is-on { transform: none; box-shadow: 0 0 0 2px #fff; border-color: #fff; }
 @media (max-width: 560px) { main.stk-home .bulk .pc-ladder { gap: 5px; } main.stk-home .bulk .pc-step { padding-inline: 0; } }
 main.stk-home .bulk input[type="range"].range { margin-inline: 0; }
+
+/* ---- 2026-12-04: screen-size pass (home page) ---- */
+/* category tiles: the line of text gets more room when the tiles are narrow */
+@media (max-width: 1200px) { main.stk-home .cat p { max-width: 72%; } }
+@media (max-width: 720px) { main.stk-home .cat p { max-width: 82%; } }
+/* tablet: banner buttons keep their own width instead of one stretching across the page */
+@media (min-width: 560px) and (max-width: 899px) { .bn-cta { width: auto; } .bn-cta .btn { flex: 0 0 auto; } }
+/* phone: discount boxes sit in two rows; no extra side padding */
+@media (max-width: 480px) { main.stk-home .bulk .pc-ladder { gap: 6px; } main.stk-home .bulk .pc-step { padding: 9px 0 8px; } }
+/* small laptops: the "Sample print" note sits bottom right, clear of the banner's arrow buttons */
+@media (min-width: 900px) and (max-width: 1279px) { .bn-note { left: auto; right: 4%; bottom: 5%; } }
+/* narrow phones: these blocks were wider than a 320 px screen */
+@media (max-width: 900px) {
+  main.stk-home .who { grid-template-columns: minmax(0, 1fr); }
+  main.stk-home .who__card { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  main.stk-home .who__card .btn { white-space: normal; text-align: center; height: auto; min-height: 44px; padding-block: 10px; }
+}
+.rowhead__tools { max-width: 100%; min-width: 0; }
