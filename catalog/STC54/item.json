@@ -1,0 +1,64 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "STC54",
+  "handle": "stc54-sport-tek\u00ae-yp-classics\u00ae-retro-trucker-5-panel-cap",
+  "title": "Retro Trucker 5-Panel Cap",
+  "brand": "Sport-Tek",
+  "category": "Hats",
+  "sub": "Trucker Hats",
+  "kind": "cap",
+  "price": 15.06,
+  "min": 6,
+  "sizes": [
+    "One size"
+  ],
+  "upcharges": {},
+  "methods": [
+    "emb",
+    "dtf"
+  ],
+  "material": "Cotton/Poly front, mesh back",
+  "fit": "Unisex",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Sport-Tek Retro Trucker 5-Panel Cap: a cotton/poly front, mesh back cap we decorate in our Miami shop.",
+  "details": [
+    "Cotton/Poly front, mesh back",
+    "Unisex fit",
+    "Sizes One size",
+    "Style STC54"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "hat_straight",
+      "area": {
+        "x": 31.28,
+        "y": 20.6,
+        "w": 35.1,
+        "h": 13.16,
+        "widthIn": 4,
+        "heightIn": 2.25
+      },
+      "crop": {
+        "x": 6.0,
+        "y": 1.79,
+        "w": 85.25,
+        "h": 55.52
+      },
+      "maxTier": "s"
+    }
+  ],
+  "cardImage": "hat_left",
+  "cardCrop": {
+    "x": 8.33,
+    "y": 7.22,
+    "w": 81.17,
+    "h": 42.67
+  }
+}

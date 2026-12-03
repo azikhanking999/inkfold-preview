@@ -1,0 +1,471 @@
+{
+  "sku": "LOG138",
+  "handle": "log138-ogio-womens-limit-polo",
+  "title": "Women's Limit Polo",
+  "brand": "OGIO",
+  "category": "Shirts",
+  "sub": "Polo Shirts",
+  "kind": "polo",
+  "price": 54.51,
+  "min": 6,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "upcharges": {
+    "2XL": 1.1,
+    "3XL": 4.4,
+    "4XL": 4.4
+  },
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Women's",
+  "tier": "Premium",
+  "description": "OGIO Women's Limit Polo: a poly-cotton blend shirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Women's fit",
+    "Sizes XS to 4XL",
+    "Style LOG138"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "model_front",
+      "area": {
+        "x": 55.5,
+        "y": 32,
+        "w": 10,
+        "h": 6.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "model_front",
+      "area": {
+        "x": 34.5,
+        "y": 32,
+        "w": 10,
+        "h": 6.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "model_back",
+      "area": {
+        "x": 36,
+        "y": 27,
+        "w": 28,
+        "h": 21.33,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 24.11,
+        "y": 24.03,
+        "w": 50.86,
+        "h": 33.9
+      },
+      "area": {
+        "x": 41.6,
+        "y": 35.68,
+        "w": 15.89,
+        "h": 10.59,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "Blacktop": {
+          "area": {
+            "x": 41.64,
+            "y": 35.77,
+            "w": 15.84,
+            "h": 10.56,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.21,
+            "y": 24.15,
+            "w": 50.7,
+            "h": 33.8
+          }
+        },
+        "BrtWhite": {
+          "area": {
+            "x": 59.45,
+            "y": 35.1,
+            "w": 16.77,
+            "h": 11.18,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 41.0,
+            "y": 22.8,
+            "w": 53.66,
+            "h": 35.78
+          }
+        },
+        "DieselGrey": {
+          "area": {
+            "x": 41.6,
+            "y": 35.68,
+            "w": 15.89,
+            "h": 10.59,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.11,
+            "y": 24.03,
+            "w": 50.86,
+            "h": 33.9
+          }
+        },
+        "ForceBlue": {
+          "area": {
+            "x": 41.7,
+            "y": 35.93,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.54,
+            "y": 24.49,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 41.64,
+            "y": 35.8,
+            "w": 15.79,
+            "h": 10.53,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.27,
+            "y": 24.22,
+            "w": 50.54,
+            "h": 33.7
+          }
+        },
+        "SignalRed": {
+          "area": {
+            "x": 41.6,
+            "y": 35.68,
+            "w": 15.89,
+            "h": 10.59,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.11,
+            "y": 24.03,
+            "w": 50.86,
+            "h": 33.9
+          }
+        },
+        "PurpleFuel": {
+          "area": {
+            "x": 41.6,
+            "y": 35.8,
+            "w": 15.79,
+            "h": 10.53,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.23,
+            "y": 24.22,
+            "w": 50.54,
+            "h": 33.7
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 24.11,
+        "y": 24.03,
+        "w": 50.86,
+        "h": 33.9
+      },
+      "area": {
+        "x": 41.6,
+        "y": 35.68,
+        "w": 15.89,
+        "h": 10.59,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "Blacktop": {
+          "area": {
+            "x": 41.64,
+            "y": 35.77,
+            "w": 15.84,
+            "h": 10.56,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.21,
+            "y": 24.15,
+            "w": 50.7,
+            "h": 33.8
+          }
+        },
+        "BrtWhite": {
+          "area": {
+            "x": 59.45,
+            "y": 35.1,
+            "w": 16.77,
+            "h": 11.18,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 41.0,
+            "y": 22.8,
+            "w": 53.66,
+            "h": 35.78
+          }
+        },
+        "DieselGrey": {
+          "area": {
+            "x": 41.6,
+            "y": 35.68,
+            "w": 15.89,
+            "h": 10.59,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.11,
+            "y": 24.03,
+            "w": 50.86,
+            "h": 33.9
+          }
+        },
+        "ForceBlue": {
+          "area": {
+            "x": 41.7,
+            "y": 35.93,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.54,
+            "y": 24.49,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 41.64,
+            "y": 35.8,
+            "w": 15.79,
+            "h": 10.53,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.27,
+            "y": 24.22,
+            "w": 50.54,
+            "h": 33.7
+          }
+        },
+        "SignalRed": {
+          "area": {
+            "x": 41.6,
+            "y": 35.68,
+            "w": 15.89,
+            "h": 10.59,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.11,
+            "y": 24.03,
+            "w": 50.86,
+            "h": 33.9
+          }
+        },
+        "PurpleFuel": {
+          "area": {
+            "x": 41.6,
+            "y": 35.8,
+            "w": 15.79,
+            "h": 10.53,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 24.23,
+            "y": 24.22,
+            "w": 50.54,
+            "h": 33.7
+          }
+        }
+      }
+    }
+  ],
+  "colours": [
+    {
+      "code": "Blacktop",
+      "name": "Blacktop",
+      "hex": "#272626",
+      "dark": true,
+      "swatch": "img/Blacktop-swatch.gif",
+      "images": {
+        "model_front": "img/Blacktop-model_front.jpg",
+        "model_back": "img/Blacktop-model_back.jpg",
+        "model_side": "img/Blacktop-model_side.jpg",
+        "flat_front": "img/Blacktop-flat_front.jpg",
+        "flat_back": "img/Blacktop-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "BrtWhite",
+      "name": "Bright White",
+      "hex": "#ebebeb",
+      "dark": false,
+      "swatch": "img/BrtWhite-swatch.gif",
+      "images": {
+        "model_front": "img/BrtWhite-model_front.jpg",
+        "model_back": "img/BrtWhite-model_back.jpg",
+        "model_side": "img/BrtWhite-model_side.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "DieselGrey",
+      "name": "Diesel Grey",
+      "hex": "#4b4d52",
+      "dark": true,
+      "swatch": "img/DieselGrey-swatch.gif",
+      "images": {
+        "model_front": "img/DieselGrey-model_front.jpg",
+        "model_back": "img/DieselGrey-model_back.jpg",
+        "model_side": "img/DieselGrey-model_side.jpg",
+        "model_lifestyle": "img/DieselGrey-model_lifestyle.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "ForceBlue",
+      "name": "Force Blue",
+      "hex": "#30508c",
+      "dark": true,
+      "swatch": "img/ForceBlue-swatch.gif",
+      "images": {
+        "model_front": "img/ForceBlue-model_front.jpg",
+        "model_back": "img/ForceBlue-model_back.jpg",
+        "model_side": "img/ForceBlue-model_side.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Navy",
+      "name": "Navy",
+      "hex": "#2c394c",
+      "dark": true,
+      "swatch": "img/Navy-swatch.gif",
+      "images": {
+        "model_front": "img/Navy-model_front.jpg",
+        "model_back": "img/Navy-model_back.jpg",
+        "model_side": "img/Navy-model_side.jpg",
+        "flat_front": "img/Navy-flat_front.jpg",
+        "flat_back": "img/Navy-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "PurpleFuel",
+      "name": "Purple Fuel",
+      "hex": "#8b3672",
+      "dark": true,
+      "swatch": "img/PurpleFuel-swatch.gif",
+      "images": {
+        "model_front": "img/PurpleFuel-model_front.jpg",
+        "model_back": "img/PurpleFuel-model_back.jpg",
+        "model_side": "img/PurpleFuel-model_side.jpg",
+        "flat_back": "img/PurpleFuel-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "SignalRed",
+      "name": "Signal Red",
+      "hex": "#aa373d",
+      "dark": true,
+      "swatch": "img/SignalRed-swatch.gif",
+      "images": {
+        "model_front": "img/SignalRed-model_front.jpg",
+        "model_back": "img/SignalRed-model_back.jpg",
+        "model_side": "img/SignalRed-model_side.jpg"
+      },
+      "designable": true
+    }
+  ],
+  "coloursOnSanmar": 7,
+  "base": "../catalog/LOG138/"
+}

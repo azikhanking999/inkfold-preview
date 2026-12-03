@@ -1,0 +1,99 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "CAR78IZH",
+  "handle": "infant-core-fleece-full-zip-hooded-sweatshirt",
+  "title": "Infant Core Fleece Full-Zip Hoodie",
+  "brand": "Port & Company",
+  "category": "Hoodies & Sweatshirts",
+  "sub": "Kids Sweatshirts & Hoodies",
+  "kind": "infant-zip-hoodie",
+  "price": 22.2,
+  "min": 6,
+  "sizes": [
+    "6M",
+    "12M",
+    "18M"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Infant",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Infant Core Fleece Full-Zip Hoodie: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Infant fit",
+    "Sizes 6M to 18M",
+    "Style CAR78IZH"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "flat_front",
+      "area": {
+        "x": 55.21,
+        "y": 31.63,
+        "w": 11.6,
+        "h": 7.73,
+        "widthIn": 2.5,
+        "heightIn": 2.5
+      },
+      "crop": {
+        "x": 0.18,
+        "y": 0.0,
+        "w": 99.21,
+        "h": 88.61
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "flat_front",
+      "area": {
+        "x": 33.11,
+        "y": 31.63,
+        "w": 11.6,
+        "h": 7.73,
+        "widthIn": 2.5,
+        "heightIn": 2.5
+      },
+      "crop": {
+        "x": 0.18,
+        "y": 0.0,
+        "w": 99.21,
+        "h": 88.61
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 34.03,
+        "y": 40.07,
+        "w": 32.6,
+        "h": 21.73,
+        "widthIn": 5,
+        "heightIn": 5
+      },
+      "crop": {
+        "x": 0.29,
+        "y": 12.71,
+        "w": 98.84,
+        "h": 69.63
+      },
+      "maxTier": "s"
+    }
+  ]
+}

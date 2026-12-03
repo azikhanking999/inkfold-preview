@@ -1,0 +1,418 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "LPC54LS",
+  "handle": "lpc54ls-port-co-womens-long-sleeve-core-cotton-tee",
+  "title": "Women's Long Sleeve Core Cotton Tee",
+  "brand": "Port & Company",
+  "category": "Shirts",
+  "sub": "Long Sleeve Shirts",
+  "kind": "longsleeve",
+  "price": 13.65,
+  "min": 6,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "upcharges": {
+    "2XL": 2.28,
+    "3XL": 4.41,
+    "4XL": 4.41
+  },
+  "methods": [
+    "dtf"
+  ],
+  "material": "100% Cotton",
+  "fit": "Women's",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Women's Long Sleeve Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "details": [
+    "100% Cotton",
+    "Women's fit",
+    "Sizes XS to 4XL",
+    "Style LPC54LS"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 32.92,
+        "y": 28.75,
+        "w": 32.16,
+        "h": 29.1,
+        "widthIn": 14,
+        "heightIn": 19
+      },
+      "crop": {
+        "x": 4.85,
+        "y": 14.09,
+        "w": 89.88,
+        "h": 65.64
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 32.47,
+        "y": 23.49,
+        "w": 33.72,
+        "h": 30.51,
+        "widthIn": 14,
+        "heightIn": 19
+      },
+      "crop": {
+        "x": 4.41,
+        "y": 13.46,
+        "w": 90.35,
+        "h": 70.25
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 5.77,
+        "y": 23.67,
+        "w": 70.0,
+        "h": 46.67
+      },
+      "area": {
+        "x": 36.52,
+        "y": 38.5,
+        "w": 8.5,
+        "h": 17.0,
+        "widthIn": 3.5,
+        "heightIn": 10.5
+      },
+      "maxTier": "m",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 36.77,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 6.02,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "JetBlack": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Royal": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Red": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "AthlHthr": {
+          "area": {
+            "x": 36.19,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.44,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Charcoal": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DkHtGry": {
+          "area": {
+            "x": 36.1,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.35,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Kelly": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 5.77,
+        "y": 23.67,
+        "w": 70.0,
+        "h": 46.67
+      },
+      "area": {
+        "x": 36.52,
+        "y": 38.5,
+        "w": 8.5,
+        "h": 17.0,
+        "widthIn": 3.5,
+        "heightIn": 10.5
+      },
+      "maxTier": "m",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 36.77,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 6.02,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "JetBlack": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Royal": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Red": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "AthlHthr": {
+          "area": {
+            "x": 36.19,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.44,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Charcoal": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DkHtGry": {
+          "area": {
+            "x": 36.1,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.35,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Kelly": {
+          "area": {
+            "x": 36.52,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 5.77,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        }
+      }
+    }
+  ]
+}

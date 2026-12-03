@@ -1,0 +1,471 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "437M",
+  "handle": "437m-jerzees-dri-power-sport-shirt",
+  "title": "Dri-Power Sport Shirt",
+  "brand": "Jerzees",
+  "category": "Shirts",
+  "sub": "Polo Shirts",
+  "kind": "polo",
+  "price": 19.05,
+  "min": 6,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "upcharges": {
+    "2XL": 2.51,
+    "3XL": 3.28,
+    "4XL": 3.28
+  },
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Unisex",
+  "tier": "Moderate",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Jerzees Dri-Power Sport Shirt: a poly-cotton blend shirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Unisex fit",
+    "Sizes S to 4XL",
+    "Style 437M"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "flat_front",
+      "area": {
+        "x": 54.16,
+        "y": 21.06,
+        "w": 13.0,
+        "h": 8.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 0.16,
+        "y": 1.79,
+        "w": 99.68,
+        "h": 74.42
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "flat_front",
+      "area": {
+        "x": 32.0,
+        "y": 21.06,
+        "w": 13.0,
+        "h": 8.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 0.16,
+        "y": 1.79,
+        "w": 99.68,
+        "h": 74.42
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 32.55,
+        "y": 14.04,
+        "w": 34.48,
+        "h": 26.27,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 0.17,
+        "y": 2.15,
+        "w": 99.49,
+        "h": 73.98
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 34.09,
+        "y": 29.86,
+        "w": 49.45,
+        "h": 32.97
+      },
+      "area": {
+        "x": 51.09,
+        "y": 41.2,
+        "w": 15.45,
+        "h": 10.3,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 30.08,
+            "y": 38.83,
+            "w": 16.09,
+            "h": 10.72,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 12.38,
+            "y": 27.03,
+            "w": 51.48,
+            "h": 34.32
+          }
+        },
+        "Black": {
+          "area": {
+            "x": 51.18,
+            "y": 41.26,
+            "w": 15.36,
+            "h": 10.24,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.28,
+            "y": 30.0,
+            "w": 49.14,
+            "h": 32.76
+          }
+        },
+        "ROYAL": {
+          "area": {
+            "x": 51.22,
+            "y": 41.41,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.18,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "TrueRed": {
+          "area": {
+            "x": 51.09,
+            "y": 41.2,
+            "w": 15.45,
+            "h": 10.3,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.09,
+            "y": 29.86,
+            "w": 49.45,
+            "h": 32.97
+          }
+        },
+        "Kelly": {
+          "area": {
+            "x": 51.22,
+            "y": 41.35,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.13,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "Gold": {
+          "area": {
+            "x": 50.95,
+            "y": 41.1,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 33.79,
+            "y": 29.66,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "LightBlue": {
+          "area": {
+            "x": 51.22,
+            "y": 41.35,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.13,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "Maroon": {
+          "area": {
+            "x": 51.13,
+            "y": 41.23,
+            "w": 15.4,
+            "h": 10.27,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.19,
+            "y": 29.93,
+            "w": 49.3,
+            "h": 32.86
+          }
+        },
+        "Ash": {
+          "area": {
+            "x": 33.38,
+            "y": 36.22,
+            "w": 13.0,
+            "h": 8.67,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 19.07,
+            "y": 26.69,
+            "w": 41.6,
+            "h": 27.73
+          }
+        },
+        "CaliBlue": {
+          "area": {
+            "x": 51.22,
+            "y": 41.41,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.18,
+            "w": 48.98,
+            "h": 32.66
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 34.09,
+        "y": 29.86,
+        "w": 49.45,
+        "h": 32.97
+      },
+      "area": {
+        "x": 51.09,
+        "y": 41.2,
+        "w": 15.45,
+        "h": 10.3,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 30.08,
+            "y": 38.83,
+            "w": 16.09,
+            "h": 10.72,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 12.38,
+            "y": 27.03,
+            "w": 51.48,
+            "h": 34.32
+          }
+        },
+        "Black": {
+          "area": {
+            "x": 51.18,
+            "y": 41.26,
+            "w": 15.36,
+            "h": 10.24,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.28,
+            "y": 30.0,
+            "w": 49.14,
+            "h": 32.76
+          }
+        },
+        "ROYAL": {
+          "area": {
+            "x": 51.22,
+            "y": 41.41,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.18,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "TrueRed": {
+          "area": {
+            "x": 51.09,
+            "y": 41.2,
+            "w": 15.45,
+            "h": 10.3,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.09,
+            "y": 29.86,
+            "w": 49.45,
+            "h": 32.97
+          }
+        },
+        "Kelly": {
+          "area": {
+            "x": 51.22,
+            "y": 41.35,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.13,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "Gold": {
+          "area": {
+            "x": 50.95,
+            "y": 41.1,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 33.79,
+            "y": 29.66,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "LightBlue": {
+          "area": {
+            "x": 51.22,
+            "y": 41.35,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.13,
+            "w": 48.98,
+            "h": 32.66
+          }
+        },
+        "Maroon": {
+          "area": {
+            "x": 51.13,
+            "y": 41.23,
+            "w": 15.4,
+            "h": 10.27,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.19,
+            "y": 29.93,
+            "w": 49.3,
+            "h": 32.86
+          }
+        },
+        "Ash": {
+          "area": {
+            "x": 33.38,
+            "y": 36.22,
+            "w": 13.0,
+            "h": 8.67,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 19.07,
+            "y": 26.69,
+            "w": 41.6,
+            "h": 27.73
+          }
+        },
+        "CaliBlue": {
+          "area": {
+            "x": 51.22,
+            "y": 41.41,
+            "w": 15.31,
+            "h": 10.21,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 34.38,
+            "y": 30.18,
+            "w": 48.98,
+            "h": 32.66
+          }
+        }
+      }
+    }
+  ]
+}

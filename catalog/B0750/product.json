@@ -1,0 +1,229 @@
+{
+  "sku": "B0750",
+  "handle": "b0750-essential-tote",
+  "title": "Essential Tote",
+  "brand": "Port Authority",
+  "category": "Bags",
+  "sub": "Tote Bags",
+  "kind": "bag",
+  "price": 9.9,
+  "min": 6,
+  "sizes": [
+    "One size"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "100% Polyester",
+  "fit": "",
+  "tier": "Moderate",
+  "description": "Port Authority Essential Tote: a 100% polyester bag we decorate in our Miami shop.",
+  "details": [
+    "100% Polyester",
+    "Sizes One size",
+    "Style B0750"
+  ],
+  "views": [
+    {
+      "key": "side1",
+      "label": "Side 1",
+      "image": "img_0",
+      "area": {
+        "x": 25.05,
+        "y": 31.81,
+        "w": 48.65,
+        "h": 32.43,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 6.77,
+        "y": 0.2,
+        "w": 85.04,
+        "h": 74.33
+      }
+    },
+    {
+      "key": "side2",
+      "label": "Side 2",
+      "image": "img_0",
+      "area": {
+        "x": 25.05,
+        "y": 31.81,
+        "w": 48.65,
+        "h": 32.43,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 6.77,
+        "y": 0.2,
+        "w": 85.04,
+        "h": 74.33
+      }
+    }
+  ],
+  "cardImage": "img_0",
+  "cardCrop": {
+    "x": 15.0,
+    "y": 7.39,
+    "w": 68.58,
+    "h": 59.94
+  },
+  "colours": [
+    {
+      "code": "White",
+      "name": "White",
+      "hex": "#fdfdfc",
+      "dark": false,
+      "swatch": "img/White-swatch.gif",
+      "images": {
+        "img_0": "img/White-img_0.jpg",
+        "img_1": "img/White-img_1.jpg",
+        "img_2": "img/White-img_2.jpg",
+        "img_3": "img/White-img_3.jpg",
+        "img_4": "img/White-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Black",
+      "name": "Black",
+      "hex": "#282828",
+      "dark": true,
+      "swatch": "img/Black-swatch.gif",
+      "images": {
+        "img_0": "img/Black-img_0.jpg",
+        "img_1": "img/Black-img_1.jpg",
+        "img_2": "img/Black-img_2.jpg",
+        "img_3": "img/Black-img_3.jpg",
+        "img_4": "img/Black-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Charcoal",
+      "name": "Charcoal",
+      "hex": "#2e383c",
+      "dark": true,
+      "swatch": "img/Charcoal-swatch.gif",
+      "images": {
+        "img_0": "img/Charcoal-img_0.jpg",
+        "img_1": "img/Charcoal-img_1.jpg",
+        "img_2": "img/Charcoal-img_2.jpg",
+        "img_3": "img/Charcoal-img_3.jpg",
+        "img_4": "img/Charcoal-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Chrome",
+      "name": "Chrome",
+      "hex": "#c7c7c9",
+      "dark": false,
+      "swatch": "img/Chrome-swatch.gif",
+      "images": {
+        "img_0": "img/Chrome-img_0.jpg",
+        "img_1": "img/Chrome-img_1.jpg",
+        "img_2": "img/Chrome-img_2.jpg",
+        "img_3": "img/Chrome-img_3.jpg",
+        "img_4": "img/Chrome-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "HthrGrey",
+      "name": "Heather Grey",
+      "hex": "#858687",
+      "dark": false,
+      "swatch": "img/HthrGrey-swatch.gif",
+      "images": {
+        "img_0": "img/HthrGrey-img_0.jpg",
+        "img_1": "img/HthrGrey-img_1.jpg",
+        "img_2": "img/HthrGrey-img_2.jpg",
+        "img_3": "img/HthrGrey-img_3.jpg",
+        "img_4": "img/HthrGrey-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Navy",
+      "name": "Navy",
+      "hex": "#0f2d48",
+      "dark": true,
+      "swatch": "img/Navy-swatch.gif",
+      "images": {
+        "img_0": "img/Navy-img_0.jpg",
+        "img_1": "img/Navy-img_1.jpg",
+        "img_2": "img/Navy-img_2.jpg",
+        "img_3": "img/Navy-img_3.jpg",
+        "img_4": "img/Navy-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Purple",
+      "name": "Purple",
+      "hex": "#333078",
+      "dark": true,
+      "swatch": "img/Purple-swatch.gif",
+      "images": {
+        "img_0": "img/Purple-img_0.jpg",
+        "img_1": "img/Purple-img_1.jpg",
+        "img_2": "img/Purple-img_2.jpg",
+        "img_3": "img/Purple-img_3.jpg",
+        "img_4": "img/Purple-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Red",
+      "name": "Red",
+      "hex": "#832a37",
+      "dark": true,
+      "swatch": "img/Red-swatch.gif",
+      "images": {
+        "img_0": "img/Red-img_0.jpg",
+        "img_1": "img/Red-img_1.jpg",
+        "img_2": "img/Red-img_2.jpg",
+        "img_3": "img/Red-img_3.jpg",
+        "img_4": "img/Red-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Royal",
+      "name": "Royal",
+      "hex": "#34539e",
+      "dark": true,
+      "swatch": "img/Royal-swatch.gif",
+      "images": {
+        "img_0": "img/Royal-img_0.jpg",
+        "img_1": "img/Royal-img_1.jpg",
+        "img_2": "img/Royal-img_2.jpg",
+        "img_3": "img/Royal-img_3.jpg",
+        "img_4": "img/Royal-img_4.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Stone",
+      "name": "Stone",
+      "hex": "#dacbae",
+      "dark": false,
+      "swatch": "img/Stone-swatch.gif",
+      "images": {
+        "img_0": "img/Stone-img_0.jpg",
+        "img_1": "img/Stone-img_1.jpg",
+        "img_2": "img/Stone-img_2.jpg",
+        "img_3": "img/Stone-img_3.jpg",
+        "img_4": "img/Stone-img_4.jpg"
+      },
+      "designable": true
+    }
+  ],
+  "coloursOnSanmar": 12,
+  "base": "../catalog/B0750/"
+}

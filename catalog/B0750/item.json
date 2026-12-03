@@ -1,0 +1,81 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "B0750",
+  "handle": "b0750-essential-tote",
+  "title": "Essential Tote",
+  "brand": "Port Authority",
+  "category": "Bags",
+  "sub": "Tote Bags",
+  "kind": "bag",
+  "price": 9.9,
+  "min": 6,
+  "sizes": [
+    "One size"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "100% Polyester",
+  "fit": "",
+  "tier": "Moderate",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port Authority Essential Tote: a 100% polyester bag we decorate in our Miami shop.",
+  "details": [
+    "100% Polyester",
+    "Sizes One size",
+    "Style B0750"
+  ],
+  "views": [
+    {
+      "key": "side1",
+      "label": "Side 1",
+      "image": "img_0",
+      "area": {
+        "x": 25.05,
+        "y": 31.81,
+        "w": 48.65,
+        "h": 32.43,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 6.77,
+        "y": 0.2,
+        "w": 85.04,
+        "h": 74.33
+      }
+    },
+    {
+      "key": "side2",
+      "label": "Side 2",
+      "image": "img_0",
+      "area": {
+        "x": 25.05,
+        "y": 31.81,
+        "w": 48.65,
+        "h": 32.43,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 6.77,
+        "y": 0.2,
+        "w": 85.04,
+        "h": 74.33
+      }
+    }
+  ],
+  "cardImage": "img_0",
+  "cardCrop": {
+    "x": 15.0,
+    "y": 7.39,
+    "w": 68.58,
+    "h": 59.94
+  }
+}

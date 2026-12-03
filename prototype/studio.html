@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design studio · Inkfold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../theme/assets/lev-base.css">
+  <link rel="stylesheet" href="../theme/assets/lev-studio.css">
+</head>
+<body>
+  <div id="studio"></div>
+  <script src="data.js"></script>
+  <script src="../theme/assets/lev-pricing.js"></script>
+  <script src="../theme/assets/lev-studio.js"></script>
+  <script>
+    (async function () {
+      const q = new URLSearchParams(location.search);
+      const D = window.LEV_DATA, sku = q.get("sku") || (window.LEV_PAGE && window.LEV_PAGE.sku) || "PC54";
+      const [product, pricing, clipart] = await Promise.all([
+        fetch(D.product(sku)).then(r => r.json()),
+        fetch(D.pricing).then(r => r.json()),
+        fetch(D.clipart).then(r => r.json())
+      ]);
+      window.studio = LevStudio.mount(document.getElementById("studio"), {
+        product, pricing, clipart,
+        colour: q.get("color"), method: q.get("method"), panel: q.get("panel"),
+        brand: D.brand,
+        homeUrl: D.url.home, productUrl: D.url.product(sku)
+      });
+      // Coming from the home page's preview with words typed there: start the design with them.
+      // Only on an empty design, and the words are taken off the address so a reload does not add them twice.
+      const words = (q.get("text") || "").trim().slice(0, 18);
+      if (words) {
+        const empty = Object.values(window.studio.state.items).every(list => !list.length);
+        const font = { block: "Anton", varsity: "Graduate", script: "Pacifico" }[q.get("font")] || "Anton";
+        if (empty) window.studio.addText(font === "Pacifico" ? words : words.toUpperCase(), { font });
+        q.delete("text"); q.delete("font"); history.replaceState(null, "", location.pathname + "?" + q.toString());
+      }
+    })();
+  </script>
+</body>
+</html>

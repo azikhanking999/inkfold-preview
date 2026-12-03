@@ -1,0 +1,78 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "CAR54I",
+  "handle": "infant-core-cotton-tee",
+  "title": "Infant Core Cotton Tee",
+  "brand": "Port & Company",
+  "category": "Shirts",
+  "sub": "Kids Shirts & Baby Onesies",
+  "kind": "infant-tee",
+  "price": 5.49,
+  "min": 6,
+  "sizes": [
+    "6M",
+    "12M",
+    "18M"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf"
+  ],
+  "material": "100% Cotton",
+  "fit": "Infant",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Infant Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "details": [
+    "100% Cotton",
+    "Infant fit",
+    "Sizes 6M to 18M",
+    "Style CAR54I"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 33.94,
+        "y": 19.5,
+        "w": 31.88,
+        "h": 21.25,
+        "widthIn": 5,
+        "heightIn": 5
+      },
+      "crop": {
+        "x": 0.54,
+        "y": 3.73,
+        "w": 98.84,
+        "h": 63.09
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 34.7,
+        "y": 15.11,
+        "w": 32.19,
+        "h": 21.46,
+        "widthIn": 5,
+        "heightIn": 5
+      },
+      "crop": {
+        "x": 0.72,
+        "y": 4.39,
+        "w": 98.56,
+        "h": 63.16
+      },
+      "maxTier": "s"
+    }
+  ]
+}

@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inkfold · Custom clothing, printed and embroidered in London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Graduate&family=Pacifico&family=Anton&display=swap">
+  <link rel="stylesheet" href="../theme/assets/lev-base.css">
+  <link rel="stylesheet" href="../theme/assets/lev-site.css">
+  <link rel="stylesheet" href="../theme/assets/lev-product.css">
+  <link rel="stylesheet" href="../theme/assets/lev-home.css">
+  <script src="data.js"></script>
+  <script src="shell.js"></script>
+  <script src="../theme/assets/lev-site.js"></script>
+  <script src="../theme/assets/lev-pricing.js"></script>
+  <script src="../theme/assets/lev-cards.js"></script>
+  <script src="../theme/assets/lev-mock.js"></script>
+  <link rel="stylesheet" href="../theme/assets/lev-motion.css">
+  <script src="../theme/assets/lev-motion.js"></script>
+</head>
+<body>
+  <main class="stk-home">
+    <!-- 1. Banner (2026-12-04, fourth version). One item at a time, worn or shown large on a full colour
+         banner, each with a sample design for an invented London business. It moves on by itself (with a
+         pause button), and by tab, arrow, swipe or keyboard. Script: the "banner" block below. -->
+    <section class="bn-wrap">
+      <div class="bn" id="bn" role="region" aria-roledescription="carousel" aria-label="What we print">
+        <div class="bn-bg" id="bn-bg" aria-hidden="true"></div>
+        <div class="bn-word" id="bn-word" aria-hidden="true"></div>
+
+        <div class="bn-stk" aria-hidden="true"><span class="stk stk--1"><svg viewBox="0 0 110 112"><defs><circle id="stk-coin" cx="50" cy="50" r="42"/></defs><use href="#stk-coin" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-coin" fill="#ffd731" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="29" fill="none" stroke="#000" stroke-width="3.5"/><text x="50" y="66" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#000">£</text></svg></span><span class="stk stk--2"><svg viewBox="0 0 110 112"><defs><path id="stk-bolt" d="M58 6 18 58h26l-8 38 46-54H54z"/></defs><use href="#stk-bolt" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-bolt" fill="#fb4903" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg></span><span class="stk stk--3"><svg viewBox="0 0 110 112"><defs><path id="stk-heart" d="M50 90C12 62 6 34 24 20c12-9 26-2 26 12 0-14 14-21 26-12 18 14 12 42-26 70z"/></defs><use href="#stk-heart" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-heart" fill="#e9ccff" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg></span><span class="stk stk--4"><svg viewBox="0 0 110 112"><defs><path id="stk-tick" d="M90.0 50.0 A13.5 13.5 0 0 1 82.4 73.5 A13.5 13.5 0 0 1 62.4 88.0 A13.5 13.5 0 0 1 37.6 88.0 A13.5 13.5 0 0 1 17.6 73.5 A13.5 13.5 0 0 1 10.0 50.0 A13.5 13.5 0 0 1 17.6 26.5 A13.5 13.5 0 0 1 37.6 12.0 A13.5 13.5 0 0 1 62.4 12.0 A13.5 13.5 0 0 1 82.4 26.5 A13.5 13.5 0 0 1 90.0 50.0Z"/></defs><use href="#stk-tick" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-tick" fill="#55db9c" stroke="#000" stroke-width="5" stroke-linejoin="round"/><path d="m33 51 12 12 23-26" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stk stk--5"><svg viewBox="0 0 110 112"><defs><path id="stk-star" d="M50 6 62 35 93 38 69 58 77 90 50 73 23 90 31 58 7 38 38 35Z"/></defs><use href="#stk-star" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-star" fill="#4da2ff" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg></span></div>
+        <div class="bn-side">
+          <div class="bn-copy">
+            <span class="t-eyebrow">Printed in London · Free UK delivery</span>
+            <h1 class="t-display">Design <br>your own <br><span class="bn-swap" id="bn-swap" aria-live="polite">t-shirt</span></h1>
+            <p class="bn-lead">T-shirts, hoodies, caps and bags printed with your design. From 6 pieces, with your price shown as you go.</p>
+            <div class="bn-cta">
+              <a class="btn btn--lg btn--bn" id="bn-go" href="studio.html?sku=PC54&amp;color=JetBlack">Start designing <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn btn--lg btn--line" data-link="catalog" href="#">Shop products</a>
+            </div>
+            <ul class="hero__proof">
+              <li><strong>Free</strong> UK delivery</li>
+              <li><strong>Minimum 6</strong> pieces</li>
+              <li><strong>Every design</strong> checked by a person</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bn-fig" aria-hidden="true">
+          <div class="bn-items" id="bn-items"></div>
+          <div class="bn-badge" id="bn-badge">
+            <svg viewBox="0 0 200 200"><defs><path id="bn-ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1 -152 0"/></defs><circle cx="100" cy="100" r="99"/><g class="bn-badge__spin"><text><textPath href="#bn-ring" textLength="468">YOUR DESIGN • PRINTED IN LONDON • </textPath></text></g></svg>
+            <div class="bn-badge__in"><small>from</small><strong class="t-num" id="bn-price">&nbsp;</strong><small>each for 24</small></div>
+          </div>
+          <span class="bn-note" id="bn-note"></span>
+        </div>
+
+        <div class="bn-nav">
+          <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Choose an item"></div>
+          <button type="button" class="bn-ctl" id="bn-prev" aria-label="Previous item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+          <button type="button" class="bn-ctl" id="bn-play" aria-label="Pause the banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path class="bn-ico-pause" d="M7 5h3.6v14H7zM13.400 5H17v14h-3.600z"/><path class="bn-ico-play" d="M8 5v14l11-7z"/></svg></button>
+          <button type="button" class="bn-ctl" id="bn-next" aria-label="Next item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Words -->
+    <div class="words" aria-hidden="true"><div class="words__track" id="words"></div></div>
+
+    <!-- 3. Categories -->
+    <section class="wrap section">
+      <div class="section__head reveal"><span class="t-eyebrow">Pick your item</span><h2 class="t-h1">What are we making?</h2></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <!-- 3b. The print table (built 2026-12-04 as the third top section, moved here when the banner replaced it): the visitor
+         changes the item, colour, words and lettering, drags the print, and sees the price for their quantity. -->
+    <section class="wrap hero pt" id="try">
+      <div class="pt-head">
+        <span class="t-eyebrow">Try it here</span>
+        <h2 class="pt-title">See your <br class="pt-br">name on a <br><span class="hero__swap" id="swap" aria-live="polite"><span class="is-on">t-shirt</span><span>hoodie</span><span>cap</span><span>tote&nbsp;bag</span></span></h2>
+        <p class="t-lead pt-lead">Try it right here. Type a name, pick a colour and drag the print where you want it. From 6 pieces, with your price shown as you go.</p>
+      </div>
+
+      <div class="pt-stage">
+        <div class="pt-panel" id="pt">
+          <div class="pt-g pt-items">
+            <span class="pt-label">Item</span>
+            <div class="pt-items__row" id="pt-items" role="group" aria-label="Item"></div>
+          </div>
+
+          <div class="pt-g pt-text" id="pt-text">
+            <label class="pt-label" for="pt-name">Your name, team or event</label>
+            <div class="pt-field">
+              <input id="pt-name" type="text" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Riverside FC">
+              <span class="pt-count t-num" id="pt-count" aria-hidden="true">0/18</span>
+            </div>
+          </div>
+
+          <div class="pt-mat" id="pt-mat">
+            <i class="pt-mark pt-mark--1" aria-hidden="true"></i><i class="pt-mark pt-mark--2" aria-hidden="true"></i><i class="pt-mark pt-mark--3" aria-hidden="true"></i><i class="pt-mark pt-mark--4" aria-hidden="true"></i>
+            <div class="pt-bar"><span id="pt-view">Front print</span><button type="button" class="pt-reset" id="pt-reset" hidden>Back to centre</button><span class="t-num" id="pt-size"></span></div>
+            <div class="pt-shot is-intro" id="pt-shot">
+              <img class="pt-first" src="../catalog/PC54/img/JetBlack-flat_front.jpg" width="1200" height="1800" alt="" fetchpriority="high">
+              <div class="pt-layers" id="pt-layers"></div>
+              <div class="pt-area" id="pt-area">
+                <i class="pt-area__box" aria-hidden="true"></i><i class="pt-guide" id="pt-guide" aria-hidden="true"></i>
+                <div class="pt-move" id="pt-move">
+                  <div class="pt-handle" id="pt-handle" tabindex="0" role="group" aria-label="Your print. Drag it to move it, or use the arrow keys.">
+                    <b>Your print</b><u></u><u></u><u></u><u></u><span class="pt-hint" id="pt-hint">Drag me</span>
+                  </div>
+                </div>
+              </div>
+              <i class="pt-glare" id="pt-glare" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="pt-g pt-style">
+            <span class="pt-label">Lettering</span>
+            <div class="pt-fonts" id="pt-fonts" role="group" aria-label="Lettering">
+              <button type="button" class="pt-font is-on" value="block" aria-pressed="true">Block</button>
+              <button type="button" class="pt-font" value="varsity" aria-pressed="false">Varsity</button>
+              <button type="button" class="pt-font" value="script" aria-pressed="false">Script</button>
+            </div>
+          </div>
+
+          <div class="pt-g pt-colour">
+            <span class="pt-label">Colour <b id="pt-colour-name"></b></span>
+            <div class="pt-swatches" id="pt-colours" role="group" aria-label="Item colour"></div>
+          </div>
+
+          <div class="pt-price">
+            <div class="pt-qty">
+              <span class="pt-label">How many?</span>
+              <div class="pt-step">
+                <button type="button" id="pt-less" aria-label="One fewer">&minus;</button>
+                <output class="t-num" id="pt-qty">24</output>
+                <button type="button" id="pt-more" aria-label="One more">+</button>
+              </div>
+            </div>
+            <div class="pt-bulk">
+              <span class="pt-label">Bulk steps</span>
+              <div class="pt-chips" id="pt-chips" role="group" aria-label="Bulk steps"></div>
+            </div>
+            <div class="pt-sum">
+              <div class="pt-each"><strong class="t-num pt-roll" id="pt-each"></strong><small>each</small></div>
+              <p class="pt-note" aria-live="polite"><span class="t-num" id="pt-total"></span> <b class="pt-tag" id="pt-tag"></b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-foot">
+        <div class="hero__cta">
+          <a class="btn btn--accent btn--lg" id="pt-go" href="studio.html?sku=PC54&amp;color=JetBlack">Start designing <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost btn--lg" data-link="catalog" href="#">Shop products</a>
+        </div>
+        <ul class="hero__proof">
+          <li><strong>Free</strong> UK delivery</li>
+          <li><strong>Minimum 6</strong> pieces</li>
+          <li><strong>Every design</strong> checked by a person</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Best sellers (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="rowhead reveal">
+        <div class="stack" style="--gap:12px"><span class="t-eyebrow">Most ordered</span><h2 class="t-h1">Start with a favourite.</h2></div>
+        <div class="rowhead__tools">
+          <div class="seg" id="best-tabs"></div>
+          <div class="rowhead__arrows"><button class="lev-iconlink" id="best-prev" aria-label="Scroll back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button class="lev-iconlink" id="best-next" aria-label="Scroll forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="rail" id="best-rail"></div>
+      <p style="margin-top:22px"><a class="pb-link" style="margin:0" data-link="catalog" href="#">See all products</a></p>
+    </section>
+
+    <!-- 5. How it works -->
+    <section class="wrap section" id="how" style="padding-top:0">
+      <div class="section__head reveal"><span class="t-eyebrow">How it works</span><h2 class="t-h1">Three steps, no surprises.</h2></div>
+      <div class="steps">
+        <article class="step reveal" style="--i:0"><h3 class="t-h3">Pick an item and a colour</h3><p class="t-muted">Tees, hoodies, hats and bags from the brands you know, in every colour the maker offers.</p></article>
+        <article class="step reveal" style="--i:1"><h3 class="t-h3">Design it in the studio</h3><p class="t-muted">Add text, upload your art, pick clip art, add names and numbers. The studio measures the design and prices it as you go.</p><a class="pb-link" style="margin:0" data-link="studio" href="#">Open the studio</a></article>
+        <article class="step reveal" style="--i:2"><h3 class="t-h3">We check it, make it, deliver it</h3><p class="t-muted">A person on our team reviews every design before it prints. Standard UK delivery is free.</p></article>
+      </div>
+    </section>
+
+    <!-- 6. Studio features (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="studio">
+        <div class="studio__copy stack reveal" style="--gap:18px">
+          <span class="t-eyebrow">The design studio</span>
+          <h2 class="t-h1">Everything you need to design it yourself.</h2>
+          <p class="t-lead">No software to learn. It runs in your browser, on a phone too, and shows the price as the design grows.</p>
+          <a class="btn btn--accent btn--lg" data-link="studio" href="#" style="justify-self:start">Open the studio</a>
+        </div>
+        <ul class="studio__grid">
+          <li class="feat-tile reveal" style="--i:0"><div class="feat-tile__art feat-tile__art--type"><span>Aa</span><span>Aa</span><span>אב</span></div><h3>33 fonts, curved text</h3><p>Arc it, outline it, space it. Hebrew fonts and on-screen Hebrew and Greek keys are built in.</p></li>
+          <li class="feat-tile reveal" style="--i:1"><div class="feat-tile__art feat-tile__art--upload"><i></i></div><h3>Upload your own art</h3><p>PNG, JPG or SVG. It warns you if a picture will print blurry and can remove a white background.</p></li>
+          <li class="feat-tile reveal" style="--i:2"><div class="feat-tile__art feat-tile__art--art"><svg viewBox="0 0 256 256" width="34" height="34"><path fill="currentColor" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg viewBox="0 0 256 256" width="34" height="34"><path fill="currentColor" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><svg viewBox="0 0 256 256" width="34" height="34"><path fill="currentColor" d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></svg></div><h3>239 shapes and icons</h3><p>Sports, animals, food, music, work, holidays. Recolour any of them in one tap.</p></li>
+          <li class="feat-tile reveal" style="--i:3"><div class="feat-tile__art feat-tile__art--nn"><b>HUGHES</b><strong>21</strong></div><h3>Names and numbers</h3><p>Type your team list once. Every piece gets its own name, number or both.</p></li>
+          <li class="feat-tile reveal" style="--i:4"><div class="feat-tile__art feat-tile__art--measure"><i></i><em>9.8 × 6.4 in</em></div><h3>It measures and prices for you</h3><p>The studio reads the size of your design and picks the right print size. No guessing.</p></li>
+          <li class="feat-tile reveal" style="--i:5"><div class="feat-tile__art feat-tile__art--sides"><i></i><i></i><i></i><i></i></div><h3>Every side of the item</h3><p>Front, back and sleeves on shirts, chest logos on polos, both sides of a bag.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Bulk pricing -->
+    <section class="wrap section" id="prices" style="padding-top:0">
+      <div class="bulk reveal">
+        <div class="stack" style="--gap:18px">
+          <span class="t-eyebrow">Bulk pricing</span>
+          <h2 class="t-h1">The more you order, the less each one costs.</h2>
+          <p class="t-muted">Drag to see the price of a Core Cotton Tee with a medium front print. The discount covers the shirt and the print.</p>
+          <input class="range" id="bulk-range" type="range" min="0" max="700" value="250" aria-label="Quantity">
+          <div class="pc-ladder" id="bulk-ladder" style="margin-top:0"></div>
+        </div>
+        <div class="bulk__out" style="display:grid;gap:14px;justify-items:start">
+          <div class="bulk__num"><span class="t-num" id="bulk-unit" style="display:inline-block"></span> <small>each</small></div>
+          <p style="font-size:18px"><strong class="t-num" id="bulk-qty"></strong> pieces · <span class="t-num" id="bulk-total"></span> total with setup</p>
+          <span class="tag tag--good" id="bulk-tag" style="justify-self:start"></span>
+          <a class="btn btn--accent btn--lg" id="bulk-cta" href="#" style="justify-self:start">Price your order</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Decoration methods (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="section__head reveal"><span class="t-eyebrow">How we decorate</span><h2 class="t-h1">Printed or stitched in London.</h2></div>
+      <div class="methods">
+        <article class="method reveal" style="--i:0">
+          <div class="method__art method__art--print"><span>CMYK</span></div>
+          <h3 class="t-h3">Full-colour print</h3>
+          <p class="t-muted">Photos, gradients and as many colours as you like. Priced by the size of the print, never by colours.</p>
+          <dl><div><dt>Best for</dt><dd>Tees, hoodies, totes, detailed art</dd></div><div><dt>Minimum</dt><dd>6 pieces</dd></div><div><dt>Adds</dt><dd>from <span class="t-num" id="m-print"></span> a piece</dd></div></dl>
+        </article>
+        <article class="method reveal" style="--i:1">
+          <div class="method__art method__art--stitch"><span data-b="name"></span></div>
+          <h3 class="t-h3">Embroidery</h3>
+          <p class="t-muted">Your logo stitched in thread. It looks sharp for years and suits uniforms and gifts.</p>
+          <dl><div><dt>Best for</dt><dd>Polos, caps, fleece, bags</dd></div><div><dt>Minimum</dt><dd>6 pieces</dd></div><div><dt>Adds</dt><dd>from <span class="t-num" id="m-emb"></span> a piece</dd></div></dl>
+        </article>
+        <article class="method reveal" style="--i:2">
+          <div class="method__art method__art--screen"><span>1 · 2 · 3</span></div>
+          <h3 class="t-h3">Screen printing</h3>
+          <p class="t-muted">The classic for big runs in one to three colours. We quote it by hand, so ask us.</p>
+          <dl><div><dt>Best for</dt><dd>Large orders, simple art</dd></div><div><dt>Minimum</dt><dd>Ask us</dd></div><div><dt>Price</dt><dd><a class="pb-link" style="margin:0" data-b-href="mail" href="#">Ask for a quote</a></dd></div></dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. Featured product -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="feat">
+        <div class="feat__img reveal" id="feat-img"><span class="sticker" style="position:absolute;z-index:2;top:16px;left:16px;--tilt:-5deg">Most ordered</span></div>
+        <div class="stack reveal" style="--gap:18px;--i:1">
+          <span class="t-eyebrow">Port &amp; Company · PC54</span>
+          <h2 class="t-h1">Core Cotton Tee</h2>
+          <p class="t-lead">A midweight everyday tee with a classic fit. The one most teams, schools and events start with.</p>
+          <div><div class="pb-label">Colour: <strong id="feat-name"></strong></div><div class="feat__dots" id="feat-dots"></div></div>
+          <p><strong class="t-num" id="feat-price" style="font-family:var(--font-display);font-size:34px;letter-spacing:-.04em"></strong> each for 50 with a front print</p>
+          <div class="hero__cta"><a class="btn btn--accent btn--lg" id="feat-design" href="#">Design this tee</a><a class="btn btn--ghost btn--lg" id="feat-view" href="#">See details</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Who we print for (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="section__head reveal"><span class="t-eyebrow">Who we print for</span><h2 class="t-h1">Made for your kind of order.</h2></div>
+      <div class="who reveal">
+        <div class="who__list" id="who-list" role="tablist" aria-label="Who we print for"></div>
+        <div class="who__card">
+          <div class="who__mock mock" id="who-mock"></div>
+          <div class="who__copy stack" style="--gap:14px">
+            <h3 class="t-h2" id="who-title"></h3>
+            <p class="t-lead" id="who-text"></p>
+            <ul class="pb-trust" id="who-points" style="border:0;padding:0"></ul>
+            <div class="hero__cta"><a class="btn btn--accent" id="who-design" href="#">Design this</a><a class="btn btn--ghost" id="who-shop" href="#">See the item</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Delivery timeline (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="when reveal">
+        <div class="stack" style="--gap:12px">
+          <span class="t-eyebrow">Delivery</span>
+          <h2 class="t-h1">Order today, have it by <span class="when__date" id="when-date"></span>.</h2>
+          <p class="t-muted">Standard UK delivery is free. Dates are an estimate in working days. On a deadline? Message us and we will tell you what is possible.</p>
+        </div>
+        <ol class="when__line" id="when-line"></ol>
+      </div>
+    </section>
+
+    <!-- 13. Why us -->
+    <section class="wrap section">
+      <div class="why">
+        <div class="why__head stack reveal" style="--gap:14px"><span class="t-eyebrow">Why <span data-b="name"></span></span><h2 class="t-h1">Simple to order, checked by a person.</h2><p class="t-lead">You see the full price before you order, and a person looks at your design before anything is made.</p></div>
+        <ul class="why__list">
+          <li class="reveal" style="--i:0"><b>01</b><div><h3 class="t-h3">A person checks every design</h3><p class="t-muted">Before anything prints, someone on our team looks at it and contacts you if something is off.</p></div></li>
+          <li class="reveal" style="--i:1"><b>02</b><div><h3 class="t-h3">Made in London</h3><p class="t-muted">We print and stitch in London. Your order is made once you approve the design, not passed to a factory you never hear from.</p></div></li>
+          <li class="reveal" style="--i:2"><b>03</b><div><h3 class="t-h3">One price, shown up front</h3><p class="t-muted">The calculator shows the full price in pounds, with setup, before you order. Free standard UK delivery.</p></div></li>
+          <li class="reveal" style="--i:3"><b>04</b><div><h3 class="t-h3">Small orders welcome</h3><p class="t-muted">Six pieces is enough to start, and the price drops as the order grows.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 14. Brands (new) -->
+    <section class="brands" aria-label="Brands we carry"><div class="wrap brands__in"><span class="t-eyebrow">Brands we carry</span><ul id="brands"></ul></div></section>
+
+    <!-- 16. Questions -->
+    <section class="wrap section" id="faq" style="padding-top:clamp(48px,6vw,88px)">
+      <div class="faqx">
+      <div class="faqx__head stack reveal" style="--gap:14px"><span class="t-eyebrow">Questions</span><h2 class="t-h1">Good to know.</h2><p class="t-lead">Short answers to what people ask before they order.</p><a class="faqx__call" data-b-href="mail" href="#">Something else? Email <span data-b="email"></span></a></div>
+      <div class="faq">
+        <details name="faq" open><summary>What is the minimum order?</summary><p>Six pieces. You can mix sizes, and add more colours of the same item to one order.</p></details>
+        <details name="faq"><summary>How do you decorate?</summary><p>Full-colour printing (DTF) and embroidery. For large runs in one or two colours we also screen print: ask us for a quote.</p></details>
+        <details name="faq"><summary>Do you check my design?</summary><p>Yes. A person on our team looks at every design before it goes to production and contacts you if something looks off.</p></details>
+        <details name="faq"><summary>How fast can I get it?</summary><p>Standard UK delivery is free and the estimate is shown on each product page. If you have a deadline, message us and we will tell you what is possible.</p></details>
+        <details name="faq"><summary>Can I order for a whole team with names and numbers?</summary><p>Yes. In the design studio, open Names, type your list once, and each piece gets its own name, number or both.</p></details>
+        <details name="faq"><summary>What if I only have a rough idea?</summary><p>Start in the studio with text and clip art, or send us what you have. We will help you get it print-ready.</p></details>
+      </div>
+      </div>
+    </section>
+
+    <!-- 17. Talk to a person (new) -->
+    <section class="wrap section" style="padding-top:0">
+      <div class="talk reveal">
+        <div class="stack" style="--gap:12px"><span class="t-eyebrow">Rather talk it through?</span><h2 class="t-h1">Real people, in London.</h2><p class="t-muted">Tell us what you are making and when you need it. We will suggest the item, the method and the price.</p></div>
+        <div class="talk__ways">
+          <a class="talk__way" data-b-href="tel" href="#"><span class="t-eyebrow">Call</span><strong data-b="phone"></strong></a>
+          <a class="talk__way" data-b-href="wa" href="#"><span class="t-eyebrow">WhatsApp</span><strong>Message us</strong></a>
+          <a class="talk__way" data-b-href="mail" href="#"><span class="t-eyebrow">Email</span><strong data-b="email"></strong></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. Closing call -->
+    <section class="wrap">
+      <div class="closer reveal">
+        <h2 class="t-display" style="font-size:clamp(40px,7vw,104px)">Got an idea?<br>Put it on a shirt.</h2>
+        <div class="closer__cta"><a class="btn btn--lg" data-link="studio" href="#">Start designing</a><a class="btn btn--lg closer__alt" data-link="catalog" href="#">Shop products</a></div>
+        <div class="closer__stk" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var D = window.LEV_DATA, P = window.LevPricing;
+      function $(id) { return document.getElementById(id); }
+      function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
+      function products(skus) { return Promise.all(skus.map(function (s) { return get(D.product(s)).catch(function () { return null; }); })); }
+      var ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+      /* ---- big words ---- */
+      var w = ["Schools", "Sports clubs", "Events", "Staff uniforms", "Fundraisers", "Stag and hen parties", "Small brands", "Charities"];
+      $("words").innerHTML = w.concat(w).map(function (t) { return "<span>" + t + "</span>"; }).join("");
+
+      /* ---- category tiles ---- */
+      var cats = [
+        ["Shirts", "Tees, long sleeves, polos, performance, kids", "--bg:var(--accent)", "M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22Z"],
+        ["Hoodies & Sweatshirts", "Pullovers, crewnecks and zip-ups", "--bg:var(--ink);--fg:#fff", "M237.31,120.53,183,39.12A16,16,0,0,0,169.73,32H86.27A16,16,0,0,0,73,39.12L18.69,120.53a16,16,0,0,0-2.13,13.09L38,212.21A16,16,0,0,0,53.43,224H80a16,16,0,0,0,16-16V192h64v16a16,16,0,0,0,16,16h26.57A16,16,0,0,0,218,212.21l21.44-78.59A16,16,0,0,0,237.31,120.53Z"],
+        ["Hats", "Caps with a stitched front logo", "--bg:var(--sun)", "M128,24A104.12,104.12,0,0,0,24,128v56a24,24,0,0,0,24,24,24.11,24.11,0,0,0,14.18-4.64C74.33,194.53,95.6,184,128,184s53.67,10.52,65.81,19.35A24,24,0,0,0,232,184V128A104.12,104.12,0,0,0,128,24Z"],
+        ["Bags", "Totes with two printable sides", "--bg:var(--violet);--fg:#fff", "M236,69.4A16.13,16.13,0,0,0,223.92,64H176a48,48,0,0,0-96,0H32.08a16.13,16.13,0,0,0-12,5.4,16,16,0,0,0-3.92,12.48l14.26,120a16,16,0,0,0,16,14.12H209.67a16,16,0,0,0,16-14.12l14.26-120A16,16,0,0,0,236,69.4ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Z"]
+      ];
+
+      /* ---- hero: the print table. A working preview, not a slideshow: nothing changes unless the visitor changes it ---- */
+      // One item per headline word. `sample` is printed until the visitor types their own words.
+      // tint: the banner colour for that item, its hover shade, and the text colour that reads on it.
+      var HERO = [
+        { word: "t-shirt", label: "T-shirt", sku: "PC54", colour: "JetBlack", sample: "Riverside FC", sub: "EST. 2026", tint: ["#ff5a1f", "#ff7038", "#0e0e10"] },
+        { word: "hoodie", label: "Hoodie", sku: "PC78H", colour: "Navy", sample: "Leavers 27", sub: "YEAR ELEVEN", tint: ["#7a3df5", "#8f5bff", "#ffffff"] },
+        { word: "cap", label: "Cap", sku: "STC54", colour: "BlkBlk", sample: "Coast", sub: "SUPPLY CO.", tint: ["#ff2d92", "#ff55a8", "#0e0e10"] },
+        { word: "tote bag", label: "Tote bag", sku: "BG1500", colour: "Natural", sample: "Book Club", sub: "EVERY THURSDAY", tint: ["#0fb5a6", "#2ccabb", "#0e0e10"] }
+      ];
+      var heroSkus = HERO.map(function (h) { return h.sku; });
+
+      /* ---- banner: one item at a time on the creamy blurred background ----
+         Item-only pictures (his ruling, 2026-12-04), except the t-shirt, which he then asked to try on a person.
+         The four pictures are AI-made (Higgsfield, 2026-12-04; 4k originals in img/hero/src/*-item.png).
+         The businesses on the prints are invented, the names not checked against real companies. */
+      var CREAM = "#f6ecd8";
+      var BN = [
+        { key: "tee", word: "t-shirt", label: "T-shirt", sku: "PC54", colour: "White", tint: ["#fb4903", "#ffd731", "#5c4ade"], on: "#ffffff", size: [2400, 2479], note: "Sample print: burger bar staff tees" },
+        { key: "hoodie", word: "hoodie", label: "Hoodie", sku: "PC78H", colour: "White", tint: ["#ffd731", "#4da2ff", "#e9ccff"], on: "#0e0e10", size: [2400, 2643], note: "Sample print: plumber team hoodies" },
+        { key: "cap", word: "cap", label: "Cap", sku: "STC54", colour: "BlkBlk", tint: ["#5c4ade", "#e9ccff", "#ffd731"], on: "#ffffff", size: [1577, 1300], note: "Sample print: record shop caps" },
+        { key: "tote", word: "tote\u00a0bag", label: "Tote bag", sku: "BG1500", colour: "Natural", tint: ["#55db9c", "#4da2ff", "#ffd731"], on: "#0e0e10", size: [1700, 2524], note: "Sample print: flower shop totes" }
+      ];
+      var bnPrices = null; // filled when the price list has loaded
+      (function () {
+        var bn = $("bn"); if (!bn || !bn.animate) { if (bn) bn.classList.add("is-plain"); }
+        if (!bn) return;
+        var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+        var calm = mq("(prefers-reduced-motion: reduce)") || !bn.animate, fine = mq("(hover: hover) and (pointer: fine)");
+        var OUT = "cubic-bezier(0.23, 1, 0.32, 1)", IN = "cubic-bezier(0.55, 0, 0.8, 0.3)", POP = "cubic-bezier(0.3, 1.45, 0.5, 1)", STAY = 5600;
+        var bg = $("bn-bg"), word = $("bn-word"), items = $("bn-items"), swap = $("bn-swap"), tabs = $("bn-tabs"), badge = $("bn-badge"), note = $("bn-note"), play = $("bn-play");
+        var at = -1, prog = null, stop = { held: calm, over: false, focus: false, away: false, gone: false };
+        var mod = function (n) { return (n % BN.length + BN.length) % BN.length; };
+        BN.forEach(function (s) { var i = new Image(); i.src = "img/hero/" + s.key + ".webp"; });
+
+        BN.forEach(function (s, n) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "bn-tab";
+          b.innerHTML = "<span>" + s.label + "<i></i></span>";
+          b.addEventListener("click", function () { var r = b.getBoundingClientRect(); go(n, n > at ? 1 : -1, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); });
+          tabs.appendChild(b);
+        });
+
+        function item(s) {
+          var el = document.createElement("div"); el.className = "bn-item bn-item--" + s.key;
+          el.innerHTML = '<div class="bn-item__in" style="aspect-ratio:' + s.size[0] + "/" + s.size[1] + '"><img src="img/hero/' + s.key + '.webp" width="' + s.size[0] + '" height="' + s.size[1] + '" alt="" decoding="async"' + (at < 0 ? ' fetchpriority="high"' : "") + '>' +
+            "</div>";
+          return el;
+        }
+        function line(s) {
+          var el = document.createElement("div"), t = "", w = s.word.replace("-", "\u2011"); el.className = "bn-line"; el.style.setProperty("--c", s.tint[0]);
+          for (var i = 0; i < 8; i++) t += "<span>" + w + "</span>";
+          el.innerHTML = '<div class="bn-track">' + t + "</div>"; return el;
+        }
+        // the creamy background: three soft blurs of the item's colours on the page colour
+        function glow(t) { var c = function (hex, a) { return "color-mix(in srgb, " + hex + " " + a + "%, transparent)"; }; return "radial-gradient(ellipse 44% 62% at 74% 44%, " + c(t[0], 62) + ", transparent 72%), radial-gradient(ellipse 36% 50% at 97% 92%, " + c(t[1], 58) + ", transparent 72%), radial-gradient(ellipse 34% 46% at 46% 104%, " + c(t[2], 34) + ", transparent 72%), radial-gradient(ellipse 30% 40% at 4% -6%, " + c(t[1], 30) + ", transparent 72%), #f6f3ee"; }
+        function drop(el, frames, opt) { var a = el.animate(frames, opt); a.onfinish = a.oncancel = function () { el.remove(); }; }
+        function price() { var s = BN[at]; if (bnPrices && bnPrices[s.sku]) $("bn-price").textContent = bnPrices[s.sku]; badge.classList.toggle("is-ready", !!(bnPrices && bnPrices[s.sku])); }
+
+        function go(n, dir, from) {
+          n = mod(n); if (n === at) return;
+          var first = at < 0, s = BN[n], move = !calm && !first; at = n;
+          var r = bn.getBoundingClientRect();
+
+          // 1. colour: the new colour opens as a circle from the tab that was pressed (or from the side it comes from)
+          var layer = document.createElement("i"); layer.style.background = glow(s.tint); bg.appendChild(layer);
+          var tidy = function () { while (layer.previousSibling) bg.removeChild(layer.previousSibling); };
+          if (move) {
+            var ox = from ? from.x - r.left : dir > 0 ? r.width * 0.92 : r.width * 0.08, oy = from ? from.y - r.top : r.height * 0.5;
+            var rad = Math.hypot(Math.max(ox, r.width - ox), Math.max(oy, r.height - oy)) + 4, c = " at " + ox.toFixed(0) + "px " + oy.toFixed(0) + "px)";
+            layer.animate([{ clipPath: "circle(0px" + c }, { clipPath: "circle(" + rad.toFixed(0) + "px" + c }], { duration: 950, easing: OUT }).onfinish = tidy;
+          } else tidy();
+          bn.style.setProperty("--bn-tint", s.tint[0]); bn.style.setProperty("--bn-on", s.on);
+
+          // 2. the item: the old one is carried off, the new one swings in and its design is stamped on
+          var old = items.lastElementChild, el = item(s); items.appendChild(el);
+          if (old) {
+            if (move) drop(old, [{ transform: "none", opacity: 1 }, { transform: "translate3d(" + dir * -26 + "%, 5%, 0) rotate(" + dir * -7 + "deg) scale(0.92)", opacity: 0 }], { duration: 420, easing: IN, fill: "forwards" });
+            else old.remove();
+          }
+          if (!calm) {
+            el.animate([{ transform: "translate3d(" + (first ? 0 : dir * 34) + "%, " + (first ? 12 : 7) + "%, 0) rotate(" + (first ? 0 : dir * 9) + "deg) scale(0.9)", opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], { duration: 900, delay: first ? 80 : 140, easing: POP, fill: "backwards" });
+          }
+
+          // 3. the big word behind
+          var was = word.lastElementChild, ln = line(s); word.appendChild(ln);
+          if (was) { if (move) drop(was, [{ transform: "none", opacity: 1 }, { transform: "translateY(" + dir * -40 + "%)", opacity: 0 }], { duration: 480, easing: OUT, fill: "forwards" }); else was.remove(); }
+          if (move) ln.animate([{ transform: "translateY(" + dir * 46 + "%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 800, delay: 90, easing: OUT, fill: "backwards" });
+
+          // 4. the headline word, letter by letter
+          swap.setAttribute("aria-label", s.word); swap.innerHTML = "";
+          s.word.split("").forEach(function (ch, i) {
+            var l = document.createElement("span"); l.textContent = ch; l.setAttribute("aria-hidden", "true"); swap.appendChild(l);
+            if (!calm) l.animate([{ transform: "translateY(" + (dir < 0 ? -105 : 105) + "%) rotate(" + dir * 8 + "deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 560, delay: (first ? 260 : 160) + i * 34, easing: POP, fill: "backwards" });
+          });
+
+          // 5. price badge and the note
+          price(); note.textContent = s.note; place();
+          if (!calm) {
+            badge.animate([{ scale: "0.4", opacity: 0 }, { scale: "1", opacity: 1 }], { duration: 560, delay: first ? 760 : 520, easing: POP, fill: "backwards" });
+            note.animate([{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, delay: first ? 900 : 700, easing: OUT, fill: "backwards" });
+          }
+
+          // 6. tabs, link, and the clock for the next change
+          Array.prototype.forEach.call(tabs.children, function (b, i) { b.classList.toggle("is-on", i === n); b.setAttribute("aria-pressed", i === n); });
+          $("bn-go").href = D.url.studio(s.sku, s.colour);
+          clock();
+        }
+
+        // Where the price tag and the stickers sit on each banner. The picture's real outline is read once (a small see-through map),
+        // so the price tag covers at most a fifth of itself with the item, and no sticker touches the item or the words.
+        var masks = {}, stkEls = bn.querySelectorAll(".bn-stk .stk"), wide = window.matchMedia ? matchMedia("(min-width: 900px)") : { matches: true };
+        function mask(key, img) {
+          if (masks[key]) return masks[key];
+          if (!img || !img.complete || !img.naturalWidth) return null;
+          try {
+            var w = 96, h = Math.max(1, Math.round(96 * img.naturalHeight / img.naturalWidth)), c = document.createElement("canvas"); c.width = w; c.height = h;
+            var x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
+            var d = x.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h), l = w, t = h;
+            for (var i = 0; i < w * h; i++) if (d[i * 4 + 3] > 40) { m[i] = 1; if (i % w < l) l = i % w; if ((i / w | 0) < t) t = i / w | 0; }
+            return (masks[key] = { w: w, h: h, m: m, l: l / w, t: t / h });
+          } catch (e) { return null; }
+        }
+        function place() {
+          var s = BN[at], el = items.lastElementChild, inn = el && el.firstChild; if (!s || !inn) return;
+          var img = inn.firstChild, m = mask(s.key, img);
+          if (!m) { if (img && !img.complete) img.addEventListener("load", place, { once: true }); return; }
+          var B = bn.getBoundingClientRect(), fig = badge.parentNode, n = inn, bx = -inn.offsetWidth / 2, by = 0;
+          while (n && n !== bn) { bx += n.offsetLeft; by += n.offsetTop; n = n.offsetParent; }
+          var bw = inn.offsetWidth, bh = inn.offsetHeight;
+          var hit = function (px, py) { var u = Math.floor((px - bx) / bw * m.w), v = Math.floor((py - by) / bh * m.h); return u >= 0 && v >= 0 && u < m.w && v < m.h && m.m[v * m.w + u] ? 1 : 0; };
+          var cover = function (cx, cy, r) { var inC = 0, on = 0; for (var a = -7; a <= 7; a++) for (var b = -7; b <= 7; b++) { if (a * a + b * b > 52) continue; inC++; on += hit(cx + a / 7 * r, cy + b / 7 * r); } return on / inC; };
+
+          // price tag: the spot nearest the item's top right where it covers no more than 20% of itself
+          var r = badge.offsetWidth / 2, fx = fig.offsetLeft, fy = fig.offsetTop, best = null;
+          var x0 = bx + bw * 0.5, x1 = B.width - r - 10, y0 = Math.max(r + 10, fy - r * 0.2), y1 = by + bh * 0.5;
+          for (var i = 0; i <= 36; i++) for (var j = 0; j <= 36; j++) {
+            var cx = x0 + (x1 - x0) * i / 36, cy = y0 + (y1 - y0) * j / 36, f = cover(cx, cy, r);
+            if (f > 0.2) continue;
+            var sc = f * 500 + (cx / B.width - cy / B.height) * 100;
+            if (!best || sc > best.sc) best = { sc: sc, x: cx, y: cy };
+          }
+          if (best) { badge.style.right = "auto"; badge.style.left = (best.x - r - fx).toFixed(1) + "px"; badge.style.top = (best.y - r - fy).toFixed(1) + "px"; }
+
+          // stickers (wide screens): coin beside "Design", bolt beside "your own", heart beside the coloured word, tick tucked by the item
+          if (!wide.matches || stkEls.length < 4) { for (var q = 0; q < stkEls.length; q++) stkEls[q].removeAttribute("style"); return; }
+          var h1 = bn.querySelector("h1"), em = parseFloat(getComputedStyle(h1).fontSize), rg = document.createRange(), lines = [];
+          for (var k = 0; k < h1.childNodes.length && lines.length < 2; k++) {
+            var tn = h1.childNodes[k]; if (tn.nodeType !== 3 || !tn.nodeValue.trim()) continue;
+            rg.setStart(tn, 0); rg.setEnd(tn, tn.nodeValue.replace(/\s+$/, "").length); lines.push(rg.getBoundingClientRect());
+          }
+          if (lines.length < 2) return;
+          var rel = function (c) { return { l: c.left - B.left, t: c.top - B.top, r: c.right - B.left, b: c.bottom - B.top }; };
+          var L1 = rel(lines[0]), L2 = rel(lines[1]), SW = rel(swap.getBoundingClientRect()), keep = [L1, L2, SW], shown = [];
+          ["t-eyebrow", "bn-lead", "bn-cta", "hero__proof"].forEach(function (c) { var e = bn.querySelector("." + c); if (e) keep.push(rel(e.getBoundingClientRect())); });
+          var clash = function (x, y, sz, list, gap) { for (var z = 0; z < list.length; z++) { var o = list[z]; if (x < o.r + gap && x + sz > o.l - gap && y < o.b + gap && y + sz > o.t - gap) return true; } return false; };
+          var put = function (e, x, y, sz, ok) {
+            e.style.right = "auto"; e.style.setProperty("--s", sz.toFixed(1) + "px"); e.style.left = x.toFixed(1) + "px"; e.style.top = y.toFixed(1) + "px"; e.style.opacity = ok ? 1 : 0;
+            if (ok) shown.push({ l: x, t: y, r: x + sz, b: y + sz });
+          };
+          var beside = function (e, box, sz, gap) { var x = box.r + gap, y = (box.t + box.b) / 2 - sz / 2; put(e, x, y, sz, x + sz < B.width - 8 && cover(x + sz / 2, y + sz / 2, sz / 2 + 14) === 0); };
+          beside(stkEls[0], L1, 0.86 * em, 0.2 * em); beside(stkEls[1], L2, 0.56 * em, 0.18 * em); beside(stkEls[2], SW, 0.54 * em, 0.3 * em);
+          var ts = 0.64 * em, tx = bx + m.l * bw - ts - 20, ty = by + (m.t + 0.1) * bh, pick = null, avoid = keep.concat(shown);
+          for (var a2 = 0; a2 <= 30; a2++) for (var b2 = 0; b2 <= 24; b2++) {
+            var px = B.width * 0.28 + (bx + bw * 0.5 - B.width * 0.28) * a2 / 30, py = 14 + (B.height * 0.62 - 14) * b2 / 24;
+            if (clash(px, py, ts, avoid, 18) || cover(px + ts / 2, py + ts / 2, ts / 2 + 16) > 0) continue;
+            var dd = Math.hypot(px - tx, py - ty); if (!pick || dd < pick.d) pick = { d: dd, x: px, y: py };
+          }
+          put(stkEls[3], pick ? pick.x : tx, pick ? pick.y : ty, ts, !!pick);
+        }
+        var placeT; window.addEventListener("resize", function () { clearTimeout(placeT); placeT = setTimeout(place, 120); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+        function clock() {
+          if (prog) { prog.onfinish = null; prog.cancel(); prog = null; }
+          var fill = tabs.children[at].querySelector("i");
+          if (calm) return;
+          prog = fill.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }], { duration: STAY, easing: "linear", fill: "forwards" });   // the wavy underline is drawn from left to right
+          prog.onfinish = function () { go(at + 1, 1); };
+          sync();
+        }
+        function sync() {
+          var paused = stop.held || stop.over || stop.focus || stop.away || stop.gone;
+          bn.classList.toggle("is-held", stop.held); play.setAttribute("aria-label", stop.held ? "Play the banner" : "Pause the banner");
+          bn.classList.toggle("is-still", stop.away || stop.gone);
+          if (prog) { if (paused) prog.pause(); else if (prog.playState !== "finished") prog.play(); }
+        }
+
+        $("bn-prev").addEventListener("click", function () { go(at - 1, -1); });
+        $("bn-next").addEventListener("click", function () { go(at + 1, 1); });
+        play.addEventListener("click", function () { stop.held = !stop.held; if (!stop.held && !prog && bn.animate) { calm = false; clock(); } sync(); });
+        if (fine) { bn.addEventListener("pointerenter", function () { stop.over = true; sync(); }); bn.addEventListener("pointerleave", function () { stop.over = false; sync(); }); }
+        bn.addEventListener("focusin", function (e) { stop.focus = !!(e.target.matches && e.target.matches(":focus-visible")); sync(); });
+        bn.addEventListener("focusout", function () { stop.focus = false; sync(); });
+        document.addEventListener("visibilitychange", function () { stop.gone = document.hidden; sync(); });
+        if (window.IntersectionObserver) new IntersectionObserver(function (e) { stop.away = !e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(bn);
+        bn.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { go(at + 1, 1); e.preventDefault(); } else if (e.key === "ArrowLeft") { go(at - 1, -1); e.preventDefault(); } });
+
+        // swipe
+        var sw = null;
+        bn.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button) return; sw = { x: e.clientX, y: e.clientY, t: e.target }; });
+        window.addEventListener("pointerup", function (e) {
+          if (!sw) return; var dx = e.clientX - sw.x, dy = e.clientY - sw.y, t = sw.t; sw = null;
+          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+          if (t.closest && t.closest("a, button")) return;
+          go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        });
+        window.addEventListener("pointercancel", function () { sw = null; });
+
+        // the picture leans a little toward the mouse
+        if (fine && !calm) {
+          var want = { x: 0, y: 0 }, now = { x: 0, y: 0 }, raf = 0;
+          var step = function () {
+            now.x += (want.x - now.x) * 0.09; now.y += (want.y - now.y) * 0.09;
+            bn.style.setProperty("--px", now.x.toFixed(3)); bn.style.setProperty("--py", now.y.toFixed(3));
+            raf = Math.abs(want.x - now.x) + Math.abs(want.y - now.y) > 0.002 ? requestAnimationFrame(step) : 0;
+          };
+          bn.addEventListener("pointermove", function (e) { var r = bn.getBoundingClientRect(); want.x = (e.clientX - r.left) / r.width * 2 - 1; want.y = (e.clientY - r.top) / r.height * 2 - 1; if (!raf) raf = requestAnimationFrame(step); });
+          bn.addEventListener("pointerleave", function () { want.x = want.y = 0; if (!raf) raf = requestAnimationFrame(step); });
+        }
+
+        window.LevBanner = { price: price };
+        go(0, 1);
+      })();
+
+      Promise.all([get(D.index), get(D.pricing), products(heroSkus)]).then(function (d) {
+        var index = d[0].items, pricing = d[1], bySku = {};
+        d[2].forEach(function (p) { if (p) bySku[p.sku] = p; });
+        // banner: the price on the turning badge, for 24 pieces with one print
+        bnPrices = {};
+        BN.forEach(function (s) { var p = bySku[s.sku]; if (!p) return; var v = p.views[0]; bnPrices[s.sku] = P.money(P.quote(pricing, { blank: p.price, method: p.methods[0], qty: 24, locations: [{ key: v.key, tier: v.maxTier === "s" ? "s" : "m" }] }).unit); });
+        if (window.LevBanner) LevBanner.price();
+
+        var have = function (sku) { return index.filter(function (i) { return i.sku === sku; })[0]; };
+
+        // categories: only link to groups that have items; count them
+        $("cats").innerHTML = cats.map(function (c, n) {
+          var count = index.filter(function (i) { return i.category === c[0]; }).length;
+          return '<a class="cat reveal" data-link="catalog:' + c[0] + '" href="#" style="' + c[2] + ";--i:" + n + '"><svg class="glyph" viewBox="0 0 256 256"><path d="' + c[3] + '" fill="currentColor"/></svg><div><h3>' + c[0] + '</h3></div><div class="stack" style="--gap:14px"><p>' + c[1] + '</p><span class="go">' + count + (count === 1 ? " style " : " styles ") + ARROW + "</span></div></a>";
+        }).join("");
+
+        // hero: the print table
+        (function () {
+          var sets = HERO.filter(function (h) { return bySku[h.sku]; }), hero = document.querySelector(".pt"); if (!sets.length || !hero) return;
+          var shot = $("pt-shot"), layers = $("pt-layers"), area = $("pt-area"), move = $("pt-move"), handle = $("pt-handle"), guide = $("pt-guide");
+          var mat = $("pt-mat"), glare = $("pt-glare"), input = $("pt-name"), reset = $("pt-reset"), hint = $("pt-hint"), words = document.querySelectorAll("#swap span");
+          var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+          var calm = mq("(prefers-reduced-motion: reduce)"), fine = mq("(hover: hover) and (pointer: fine)");
+          var EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+          // what the visitor has chosen. pos: where they left the print on each item, as a share of the print area
+          var st = { at: 0, text: "", font: "block", qty: 24, colour: {}, pos: {}, used: false };
+          var top = null, print = null, cur = { x: 0, y: 0 }, B = { x0: 0, x1: 0, y0: 0, y1: 0 }, seq = 0, mode = "idle", dirty = false;
+          var clamp = function (n, a, b) { return Math.max(a, Math.min(b, n)); }, pct = function (n) { return (n * 100).toFixed(2) + "%"; };
+          var colourOf = function (set, code) { return LevMock.pick(bySku[set.sku], [code || st.colour[set.sku] || set.colour]); };
+          var ready = function (img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); };
+
+          /* --- the printed design: the words, sized to fit the width, and a small line under them --- */
+          var pen = document.createElement("canvas").getContext("2d");
+          var FACE = { block: { face: "Anton", max: 26, gap: 0.6, caps: true }, varsity: { face: "Graduate", max: 19, gap: 0.8, caps: true }, script: { face: "Pacifico", max: 23, gap: 0, caps: false } };
+          var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+          var T = function (y, text, face, size, fill, gap) { return '<text x="50" y="' + y.toFixed(2) + '" text-anchor="middle" font-family="' + face + '" font-size="' + size.toFixed(2) + '" fill="' + fill + '" letter-spacing="' + gap + '">' + esc(text) + "</text>"; };
+          var R = function (x, y, w, fill) { return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) + '" height="1.3" fill="' + fill + '"/>'; };
+          function design(name, sub) {
+            var f = FACE[st.font], n, m, text = f.caps ? name.toUpperCase() : (name === name.toUpperCase() ? name.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) : name);
+            n = text.length; pen.font = "100px " + f.face; m = pen.measureText(text);
+            var em = m.width / 100 || n * 0.5, up = (m.actualBoundingBoxAscent || 72) / 100, down = (m.actualBoundingBoxDescent || 0) / 100;
+            var size = Math.min(f.max, (82 - f.gap * n) / em), w = em * size + f.gap * n;   // 82 of 100: room is left to move it sideways
+            var base = up * size + 0.6, foot = base + down * size;
+            pen.font = "100px Anton"; var sw = pen.measureText(sub).width / 100 * 6 + 1.8 * sub.length;
+            var subY = foot + (st.font === "block" ? 12.2 : 10.2), W = Math.max(w, sw + (st.font === "varsity" ? 26 : 0));
+            return {
+              h: subY + 2.4, box: { x: 50 - W / 2, y: 0.6, w: W, h: subY + 1 - 0.6 },
+              draw: function (ink, pop) {
+                var out = T(base, text, f.face, size, ink, f.gap) + T(subY, sub, "Anton", 6, pop, 1.8);
+                if (st.font === "block") out += R(33, foot + 2.8, 34, pop);
+                if (st.font === "varsity") out += R(50 - sw / 2 - 12, subY - 2.7, 8, pop) + R(50 + sw / 2 + 4, subY - 2.7, 8, pop);
+                return out;
+              }
+            };
+          }
+          // an item's picture with the print on it (printOnly: just the print, for when the picture is already on the page)
+          function made(set, code, printOnly) {
+            var p = bySku[set.sku], c = colourOf(set, code), d = design(st.text || set.sample, st.text ? "EST. 2026" : set.sub);
+            // a cap's front panel is dark on every colour but silver, whatever the mesh colour is
+            var m = LevMock.inner(p, { colour: c.code, draw: d, printOnly: printOnly, onDark: p.kind === "cap" ? !/^Silver/.test(c.name) : undefined });
+            m.design = d; m.set = set; return m;
+          }
+          // put the frame round the print, and work out how far the print may travel inside the print area
+          function frame(m) {
+            var f = m.fit, b = m.design.box, a = bySku[m.set.sku].views[0].area;
+            ["left", "top", "width", "height"].forEach(function (k) { area.style[k] = print.style[k]; });
+            var x = (f.tx + b.x * f.s) / 100, w = b.w * f.s / 100, y = (f.ty + b.y * f.s) / f.H, h = b.h * f.s / f.H;
+            handle.style.cssText = "left:" + pct(x) + ";top:" + pct(y) + ";width:" + pct(w) + ";height:" + pct(h);
+            B = { x0: Math.min(0, -x), x1: Math.max(0, 1 - x - w), y0: Math.min(0, -y), y1: Math.max(0, 1 - y - h) };
+            $("pt-size").textContent = (w * a.widthIn).toFixed(1) + " × " + (h * a.heightIn).toFixed(1) + " in";
+            cur.x = clamp(cur.x, B.x0, B.x1); cur.y = clamp(cur.y, B.y0, B.y1);
+          }
+          function place() { var t = "translate3d(" + (cur.x * 100).toFixed(3) + "%," + (cur.y * 100).toFixed(3) + "%,0)"; move.style.transform = t; if (print) print.style.transform = t; }
+          function settle() { reset.hidden = Math.abs(cur.x) < 0.004 && Math.abs(cur.y) < 0.004; guide.classList.remove("is-on"); }
+          // draw the print again on the item that is showing (the words, the lettering or the fonts changed)
+          function dress(pop) {
+            if (!top) return;
+            var m = made(top._m.set, top._m.colour.code, true), next = m.el.querySelector("svg");
+            if (print.style.opacity) next.style.opacity = print.style.opacity;
+            print.replaceWith(next); print = next; top._m.fit = m.fit; top._m.design = m.design; frame(top._m); place(); settle();
+            if (pop && !calm && print.animate) print.animate([{ scale: 1.07, opacity: 0.35 }, { scale: 1, opacity: 1 }], { duration: 260, easing: EASE });
+          }
+          /* --- showing a new picture. Colour: it spreads from the swatch that was pressed. Item: the old one slides
+                 off like a hanger on a rail and the new one slides in. Each new picture arrives decoded, so nothing blinks. --- */
+          function push(m, how, from) {
+            var el = m.el, old = top, first = shot.querySelector(".pt-first"); el._m = m; top = el; print = el.querySelector("svg"); layers.appendChild(el);
+            frame(m); place(); settle();
+            setTimeout(function () { if (top === el) shot.classList.remove("is-switching"); }, how === "slide" && !calm ? 320 : 0);
+            var tidy = function () { while (el.previousSibling) el.previousSibling.remove(); if (first) first.remove(); };
+            if (!old || !how || !el.animate) { tidy(); return; }
+            if (calm) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 }).onfinish = tidy; return; }
+            if (how === "slide") {
+              old.animate([{ transform: "none", opacity: 1 }, { transform: "translate3d(" + (-from * 22) + "%,0,0)", opacity: 0 }], { duration: 240, easing: "cubic-bezier(0.3, 0, 0.8, 0.15)", fill: "forwards" });
+              el.animate([{ transform: "translate3d(" + (from * 26) + "%,0,0)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: EASE }).onfinish = tidy;
+              return;
+            }
+            var r = shot.getBoundingClientRect(), x = from.x - r.left, y = from.y - r.top;
+            var near = Math.hypot(Math.max(-x, 0, x - r.width), Math.max(-y, 0, y - r.height)), far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 4;
+            var at = "px at " + x.toFixed(0) + "px " + y.toFixed(0) + "px)";
+            el.animate([{ clipPath: "circle(" + near.toFixed(0) + at }, { clipPath: "circle(" + far.toFixed(0) + at }], { duration: 640, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }).onfinish = tidy;
+          }
+
+          /* --- springs. One loop runs only while something is moving. --- */
+          function Spring(k, z, eps) { this.x = 0; this.v = 0; this.t = 0; this.w = Math.sqrt(k); this.z = z; this.eps = eps; }
+          Spring.prototype.step = function (dt) {
+            var h = 1 / 240, n = Math.max(1, Math.round(dt / h));
+            for (var i = 0; i < n; i++) { this.v += (this.w * this.w * (this.t - this.x) - 2 * this.z * this.w * this.v) * h; this.x += this.v * h; }
+            return Math.abs(this.v) > this.eps * 12 || Math.abs(this.t - this.x) > this.eps;
+          };
+          var jobs = [], raf = 0, last = 0;
+          function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+          function tick(now) { raf = 0; var dt = Math.min(0.05, Math.max(0.004, (now - last) / 1000)), busy = false; last = now; jobs.forEach(function (j) { if (j(dt)) busy = true; }); if (busy) raf = requestAnimationFrame(tick); }
+
+          // the print: follows the finger exactly while held, then a spring carries it to where it was thrown
+          var sx = new Spring(380, 0.8, 0.0006), sy = new Spring(380, 0.8, 0.0006);
+          jobs.push(function (dt) {
+            if (mode === "drag") { if (dirty) { dirty = false; place(); } return false; }
+            if (mode !== "spring") return false;
+            var a = sx.step(dt), b = sy.step(dt); cur.x = sx.x; cur.y = sy.x;
+            if (!a && !b) { cur.x = sx.t; cur.y = sy.t; mode = "idle"; settle(); }
+            place(); return mode === "spring";
+          });
+          function glide(x, y, vx, vy, ratio) {
+            x = clamp(x, B.x0, B.x1); y = clamp(y, B.y0, B.y1);
+            if (calm) { cur.x = x; cur.y = y; mode = "idle"; place(); settle(); return; }
+            sx.x = cur.x; sy.x = cur.y; sx.v = vx || 0; sy.v = vy || 0; sx.t = x; sy.t = y; sx.z = sy.z = ratio || 0.8; mode = "spring"; reset.hidden = true; run();
+          }
+          function touched() { if (st.used) return; st.used = true; hint.classList.add("is-used"); }
+          var g = null;
+          var band = function (v, lo, hi) { return v < lo ? lo - (lo - v) * 0.3 : v > hi ? hi + (v - hi) * 0.3 : v; };   // past the edge it pulls back, like elastic
+          handle.addEventListener("pointerdown", function (e) {
+            if (e.button) return; e.preventDefault(); endIntro(); handle.focus({ preventScroll: true });
+            try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+            var r = area.getBoundingClientRect(); mode = "idle";
+            g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, px: cur.x, py: cur.y, w: r.width || 1, h: r.height || 1, moved: false, trail: [] };
+          });
+          handle.addEventListener("pointermove", function (e) {
+            if (!g || e.pointerId !== g.id) return;
+            var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+            if (!g.moved) { if (Math.hypot(dx, dy) < (e.pointerType === "mouse" ? 3 : 8)) return; g.moved = true; mode = "drag"; touched(); shot.classList.add("is-drag"); reset.hidden = true; }
+            cur.x = band(g.px + dx / g.w, B.x0, B.x1); cur.y = band(g.py + dy / g.h, B.y0, B.y1);
+            g.trail.push({ t: e.timeStamp, x: e.clientX, y: e.clientY }); if (g.trail.length > 12) g.trail.shift();
+            guide.classList.toggle("is-on", Math.abs(cur.x) < 0.03);
+            dirty = true; run();
+          });
+          function drop(e) {
+            if (!g || e.pointerId !== g.id) return; var was = g; g = null; shot.classList.remove("is-drag");
+            if (!was.moved) { mode = "idle"; return; }
+            // speed from the last tenth of a second of movement, then aim for where it would come to rest
+            var now = e.timeStamp, tr = was.trail.filter(function (s) { return now - s.t < 100; }), vx = 0, vy = 0;
+            if (tr.length > 1) { var a = tr[0], b = tr[tr.length - 1], dt = Math.max(16, b.t - a.t) / 1000; vx = clamp((b.x - a.x) / dt, -2600, 2600) / was.w; vy = clamp((b.y - a.y) / dt, -2600, 2600) / was.h; }
+            vx = clamp(vx, -5, 5); vy = clamp(vy, -5, 5);
+            var tx = clamp(cur.x + vx * 0.14, B.x0, B.x1), ty = clamp(cur.y + vy * 0.14, B.y0, B.y1);
+            var centred = Math.abs(tx) < 0.08; if (centred) tx = 0; if (Math.abs(ty) < 0.05) ty = 0;
+            glide(tx, ty, vx, vy, 0.8);
+            if (centred && !calm) { guide.classList.add("is-on"); setTimeout(function () { if (mode !== "drag") guide.classList.remove("is-on"); }, 520); }
+            if (!drop.done && !calm && document.documentElement.classList.contains("mo")) {   // a small burst the first time the print is placed
+              drop.done = true;
+              for (var i = 0; i < 9; i++) { var bit = document.createElement("i"), ang = Math.PI * 2 * i / 9, far = 38 + Math.random() * 30; bit.className = "mo-bit"; bit.style.left = e.clientX + "px"; bit.style.top = e.clientY + "px"; bit.style.setProperty("--x", Math.cos(ang) * far + "px"); bit.style.setProperty("--y", Math.sin(ang) * far + "px"); bit.style.background = ["#ff5a1f", "#ffc83d", "#5b3df5"][i % 3]; document.body.appendChild(bit); (function (n) { setTimeout(function () { n.remove(); }, 700); })(bit); }
+            }
+          }
+          handle.addEventListener("pointerup", drop); handle.addEventListener("pointercancel", drop);
+          // the same move without dragging: arrow keys, and a button that puts the print back in the middle
+          handle.addEventListener("keydown", function (e) {
+            var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k && e.key !== "Home") return;
+            e.preventDefault(); endIntro(); touched();
+            var step = e.shiftKey ? 0.1 : 0.03, from = mode === "spring" ? { x: sx.t, y: sy.t } : cur;
+            if (k) glide(from.x + k[0] * step, from.y + k[1] * step, 0, 0, 1); else glide(0, 0, 0, 0, 1);
+          });
+          reset.addEventListener("click", function () { glide(0, 0, 0, 0, 0.8); });
+
+          // on a computer the card leans a little toward the mouse, with a soft light; it lies flat while the print is held
+          if (fine && !calm) {
+            var lean = { x: new Spring(170, 0.75, 0.02), y: new Spring(170, 0.75, 0.02), on: false };
+            jobs.push(function (dt) {
+              if (!lean.on) return false;
+              var a = lean.x.step(dt), b = lean.y.step(dt);
+              shot.style.transform = "rotateX(" + lean.x.x.toFixed(2) + "deg) rotateY(" + lean.y.x.toFixed(2) + "deg)";
+              if (!a && !b) { lean.on = false; if (!lean.x.t && !lean.y.t) shot.style.transform = ""; }
+              return a || b;
+            });
+            mat.addEventListener("pointermove", function (e) {
+              var r = mat.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, flat = !!g;
+              lean.x.t = flat ? 0 : -y * 9; lean.y.t = flat ? 0 : x * 11; lean.on = true;
+              shot.classList.toggle("is-tilt", !flat); shot.classList.add("is-hot");
+              glare.style.transform = "translate3d(" + (x * 50).toFixed(1) + "%," + (y * 50).toFixed(1) + "%,0)";
+              run();
+            }, { passive: true });
+            mat.addEventListener("pointerleave", function () { lean.x.t = lean.y.t = 0; lean.on = true; shot.classList.remove("is-tilt", "is-hot"); run(); });
+          } else shot.classList.add("is-hot");   // on a phone the frame is always shown, so it is clear the print can be moved
+
+          /* --- price for the chosen item and quantity --- */
+          var eachEl = $("pt-each"), lastUnit = 0;
+          function roll(el, text, dir) {
+            var old = el.getAttribute("aria-label") || ""; if (old === text) return; el.setAttribute("aria-label", text); el.innerHTML = "";
+            text.split("").forEach(function (ch, i) {
+              var s = document.createElement("span"); s.textContent = ch; s.setAttribute("aria-hidden", "true");
+              if (!calm && old && (old.length !== text.length || old.charAt(i) !== ch)) { s.className = dir < 0 ? "is-down" : "is-up"; s.style.animationDelay = i * 16 + "ms"; }
+              el.appendChild(s);
+            });
+          }
+          function price() {
+            var set = sets[st.at], p = bySku[set.sku], v = p.views[0], m = p.methods[0];
+            var q = P.quote(pricing, { blank: p.price, method: m, qty: st.qty, locations: [{ key: v.key, tier: v.maxTier === "s" ? "s" : "m" }] });
+            roll(eachEl, P.money(q.unit), q.unit < lastUnit ? -1 : 1); lastUnit = q.unit;
+            $("pt-qty").textContent = st.qty;
+            $("pt-total").textContent = P.money(q.total) + " for " + st.qty + ", setup included";
+            $("pt-tag").textContent = q.discountPct ? Math.round(q.discountPct) + "% bulk discount" : q.nextTier ? q.nextTier.add + " more: " + P.money(q.nextTier.unit) + " each" : "";
+            $("pt-less").disabled = st.qty <= minQty; $("pt-more").disabled = st.qty >= maxQty;
+            var on = 0; steps.forEach(function (n) { if (st.qty >= n) on = n; });
+            Array.prototype.forEach.call($("pt-chips").children, function (b) { var hit = +b.value === on; b.classList.toggle("is-on", hit); b.setAttribute("aria-pressed", hit); });
+          }
+          var minQty = pricing.minQty || 6, maxQty = pricing.maxQty || 999;
+          var steps = pricing.discountTiers.map(function (t) { return Math.max(t.from, minQty); }).filter(function (n, i, a) { return a.indexOf(n) === i && n <= 144; });
+          steps.forEach(function (n) {
+            var t = pricing.discountTiers.filter(function (d) { return d.from <= n; }).pop(), b = document.createElement("button");
+            b.type = "button"; b.className = "pt-chip t-num"; b.value = n; b.textContent = n; b.title = n + " pieces" + (t && t.pct ? ": " + Math.round(t.pct) + "% off" : "");
+            b.addEventListener("click", function () { endIntro(); st.qty = n; price(); }); $("pt-chips").appendChild(b);
+          });
+          // plus and minus: one press is one piece, holding it down keeps going
+          [["pt-less", -1], ["pt-more", 1]].forEach(function (x) {
+            var b = $(x[0]), hold = 0, count = 0;
+            var bump = function () { st.qty = clamp(st.qty + x[1] * (count > 14 ? 5 : 1), minQty, maxQty); count++; price(); };
+            var stop = function () { clearTimeout(hold); clearInterval(hold); hold = 0; };
+            b.addEventListener("pointerdown", function (e) { if (e.button) return; endIntro(); count = 0; stop(); hold = setTimeout(function () { hold = setInterval(bump, 70); }, 380); });
+            ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+            b.addEventListener("click", function () { if (count) { count = 0; return; } bump(); count = 0; });
+          });
+
+          /* --- the controls --- */
+          // the main button opens the studio on this item and colour, and takes the visitor's words with it
+          function link() { var set = sets[st.at]; $("pt-go").href = D.url.studio(set.sku, colourOf(set).code) + (st.text ? "&text=" + encodeURIComponent(st.text) + "&font=" + st.font : ""); }
+          // the mat takes the item's colour; white, black and grey items take the banner colour instead
+          function tint() {
+            var set = sets[st.at], hex = colourOf(set).hex.replace("#", ""), c = [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255; });
+            var hi = Math.max.apply(null, c), lo = Math.min.apply(null, c);
+            hero.style.setProperty("--tint", hi > 0.2 && (hi - lo) / hi > 0.3 ? "#" + hex : set.tint[0]);
+          }
+          function swatches() {
+            var set = sets[st.at], p = bySku[set.sku], v = p.views[0], rail = $("pt-colours"), on = colourOf(set);
+            var few = p.colours.filter(function (c) { return c.designable && c.images[v.image]; }).slice(0, 10); if (few.indexOf(on) < 0) few[few.length - 1] = on;
+            rail.innerHTML = ""; $("pt-colour-name").textContent = on.name;
+            few.forEach(function (c) {
+              var b = document.createElement("button"); b.type = "button"; b.className = "swatch" + (c.dark ? "" : " is-light") + (c === on ? " is-on" : "");
+              b.style.setProperty("--c", c.hex); b.title = c.name; b.setAttribute("aria-label", c.name); b.setAttribute("aria-pressed", c === on);
+              b.addEventListener("pointerenter", function () { new Image().src = p.base + c.images[v.image]; }, { once: true });   // fetch it before the click
+              b.addEventListener("click", function () {
+                if (colourOf(set) === c) return; endIntro(); st.colour[set.sku] = c.code;
+                Array.prototype.forEach.call(rail.children, function (o) { o.classList.toggle("is-on", o === b); o.setAttribute("aria-pressed", o === b); });
+                $("pt-colour-name").textContent = c.name; tint(); link();
+                var m = made(set, c.code), mine = ++seq, r = b.getBoundingClientRect(), from = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+                ready(m.el.querySelector("img")).then(function () { if (mine !== seq) return; push(m, "wipe", from); dress(); });
+              });
+              rail.appendChild(b);
+            });
+          }
+          function show(n, first) {
+            var set = sets[n], was = st.at; if (!set || (!first && n === was)) return;
+            st.at = n; mode = "idle"; cur = st.pos[set.sku] || (st.pos[set.sku] = { x: 0, y: 0 });
+            // the banner's button and headline word take the item's colour
+            hero.style.setProperty("--accent", set.tint[0]); hero.style.setProperty("--accent-hover", set.tint[1]); hero.style.setProperty("--accent-ink", set.tint[2]);
+            words.forEach(function (el) { var on = el.textContent === set.word; if (on) { el.classList.remove("is-out"); el.classList.add("is-on"); } else if (el.classList.contains("is-on")) { el.classList.remove("is-on"); el.classList.add("is-out"); setTimeout(function () { el.classList.remove("is-out"); }, 600); } });
+            Array.prototype.forEach.call($("pt-items").children, function (b, i) { b.classList.toggle("is-on", i === n); b.setAttribute("aria-pressed", i === n); });
+            input.placeholder = set.sample; $("pt-view").textContent = bySku[set.sku].views[0].label + " print";
+            swatches(); tint(); price(); link();
+            var m = made(set), mine = ++seq;
+            if (first) { push(m); return; }
+            shot.classList.add("is-switching");
+            ready(m.el.querySelector("img")).then(function () {
+              if (mine !== seq) return; push(m, "slide", n > was ? 1 : -1); dress();
+            });
+          }
+          // item buttons, each with the real item cut to fit a small square
+          sets.forEach(function (set, n) {
+            var p = bySku[set.sku], v = p.views[0], c = v.crop || { x: 0, y: 0, w: 100, h: 66.7 }, col = colourOf(set);
+            var w = Math.min(100 / c.w, 100 / (c.h * 1.5)) * 0.94, b = document.createElement("button");
+            b.type = "button"; b.className = "pt-item"; b.setAttribute("aria-pressed", "false");
+            b.innerHTML = '<i><img alt="" width="1200" height="1800" src="' + p.base + col.images[v.image] + '" style="width:' + (w * 100).toFixed(1) + "%;left:" + (50 - (c.x + c.w / 2) * w).toFixed(1) + "%;top:" + (50 - (c.y + c.h / 2) * 1.5 * w).toFixed(1) + '%"></i><span>' + set.label + "</span>";
+            b.addEventListener("click", function () { endIntro(); show(n); }); $("pt-items").appendChild(b);
+          });
+          Array.prototype.forEach.call($("pt-fonts").children, function (b) {
+            b.addEventListener("click", function () {
+              if (st.font === b.value) return; endIntro(); st.font = b.value;
+              Array.prototype.forEach.call($("pt-fonts").children, function (o) { o.classList.toggle("is-on", o === b); o.setAttribute("aria-pressed", o === b); });
+              dress(true); link();
+            });
+          });
+          input.addEventListener("input", function () { endIntro(); st.text = input.value.replace(/\s+/g, " ").trim().slice(0, 18); $("pt-count").textContent = input.value.length + "/18"; dress(); link(); });
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
+          // on a phone, bring the field to the top so the item under it stays in view above the keyboard
+          input.addEventListener("focus", function () { endIntro(); if (!fine) setTimeout(function () { $("pt-text").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); }, 280); });
+
+          /* --- opening: once the lettering fonts are in, the sample name is typed onto the item, one time.
+                 Then the print gives one small nudge to show it can be moved. Any touch of the controls ends it. --- */
+          var typing = 0, opened = false;
+          function endIntro() {
+            if (opened) return; opened = true; clearInterval(typing); typing = 0;
+            shot.classList.remove("is-intro"); if (print) print.style.opacity = ""; dress();
+          }
+          function intro() {
+            if (opened) return;
+            if (calm) { endIntro(); return; }
+            dress(); print.style.opacity = "1";
+            var tx = print.querySelector("text"), full = tx.textContent, n = 0; tx.textContent = "";
+            typing = setInterval(function () {
+              n++; tx.textContent = full.slice(0, n); if (n < full.length) return;
+              endIntro();
+              setTimeout(function () { if (st.used || mode !== "idle" || g) return; var far = B.x1 > 0.05 ? [0.06, 0] : [0, Math.min(0.08, B.y1)]; glide(far[0], far[1], 0, 0, 0.6); setTimeout(function () { if (!st.used && !g) glide(0, 0, 0, 0, 0.6); }, 240); }, 650);
+            }, 70);
+          }
+          show(0, true);
+          var fontsIn = document.fonts && document.fonts.load ? Promise.all(["Anton", "Graduate", "Pacifico"].map(function (f) { return document.fonts.load("20px " + f).catch(function () {}); })) : Promise.resolve();
+          Promise.race([fontsIn, new Promise(function (ok) { setTimeout(ok, 1600); })]).then(function () { if (opened) dress(); else setTimeout(intro, 350); });
+          fontsIn.then(function () { if (opened) dress(); });
+        })();
+
+        // best sellers rail
+        var rail = $("best-rail"), tabs = $("best-tabs");
+        var groups = ["All"].concat(index.map(function (i) { return i.category; }).filter(function (c, n, a) { return a.indexOf(c) === n; }));
+        function fill(group) {
+          rail.innerHTML = "";
+          var list = index.filter(function (i) { return group === "All" || i.category === group; });
+          if (group === "All") { var mix = [], pools = groups.slice(1).map(function (g) { return list.filter(function (i) { return i.category === g; }); }); for (var r = 0; mix.length < Math.min(list.length, 12); r++) pools.forEach(function (p) { if (p[r] && mix.length < 12) mix.push(p[r]); }); list = mix; }
+          list.slice(0, 12).forEach(function (item, n) { var c = LevCards.card(item, pricing, D.url, { badge: n === 0 && group === "All" ? "Most ordered" : "" }); c.style.animationDelay = n * 45 + "ms"; rail.appendChild(c); });
+          rail.scrollLeft = 0;
+        }
+        tabs.innerHTML = groups.map(function (g, n) { return '<button value="' + g + '"' + (n === 0 ? ' class="is-on"' : "") + ">" + (g === "Hoodies & Sweatshirts" ? "Hoodies" : g) + "</button>"; }).join("");
+        window.LevSite.seg(tabs); tabs.addEventListener("seg:change", function (e) { fill(e.detail); });
+        fill("All");
+        $("best-prev").addEventListener("click", function () { rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: "smooth" }); });
+        $("best-next").addEventListener("click", function () { rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: "smooth" }); });
+
+        // methods "from" prices
+        $("m-print").textContent = P.money(pricing.methods.dtf.tiers[0].price); $("m-emb").textContent = P.money(pricing.methods.emb.tiers[0].price);
+
+        // bulk slider + featured product (the Core Cotton Tee)
+        var tee = bySku.PC54;
+        if (tee) {
+          var range = $("bulk-range"), unit = $("bulk-unit"), ladder = $("bulk-ladder");
+          var draw = function () {
+            /* the track is split into one equal part per price step, so the handle always sits over the step that is lit */
+            var T = pricing.discountTiers, pos = +range.value, ti = Math.min(T.length - 1, Math.floor(pos / (700 / T.length))), part = 700 / T.length;
+            var lo = Math.max(6, T[ti].from), hi = T[ti + 1] ? T[ti + 1].from - 1 : 500;
+            var n = Math.round(lo + Math.min(1, (pos - ti * part) / part) * (hi - lo));
+            range.setAttribute("aria-valuetext", n + " pieces");
+            var q = P.quote(pricing, { blank: tee.price, method: "dtf", qty: n, locations: [{ key: "front", tier: "m" }] });
+            range.style.setProperty("--fill", (pos / 700) * 100 + "%");
+            if (unit.textContent !== P.money(q.unit)) { unit.textContent = P.money(q.unit); unit.classList.remove("is-swap"); void unit.offsetWidth; unit.classList.add("is-swap"); }
+            $("bulk-qty").textContent = n; $("bulk-total").textContent = P.money(q.total);
+            $("bulk-tag").textContent = q.discountPct ? Math.round(q.discountPct) + "% off every piece" : "Discounts start at 12 pieces";
+            ladder.innerHTML = pricing.discountTiers.map(function (t, i) { var nx = (pricing.discountTiers[i + 1] || {}).from, on = n >= t.from && (!nx || n < nx); return '<div data-i="' + i + '" class="pc-step' + (on ? " is-on" : "") + (n >= t.from ? " is-reached" : "") + '"><strong>' + (t.pct ? "-" + Math.round(t.pct) + "%" : "Base") + '</strong><span class="t-num">' + t.from + (nx ? "–" + (nx - 1) : "+") + "</span></div>"; }).join("");
+          };
+          range.addEventListener("input", draw); draw();
+          ladder.addEventListener("click", function (e) { var st = e.target.closest(".pc-step"); if (!st) return; var part = 700 / pricing.discountTiers.length; range.value = Math.round((+st.getAttribute("data-i") + 0.5) * part); draw(); });
+          $("bulk-cta").href = D.url.product("PC54") + "#calc";
+          var img = $("feat-img"), fdots = $("feat-dots");
+          var pickColour = function (c) {
+            var old = img.querySelector("img"); if (old) old.remove();
+            var el = document.createElement("img"); el.src = tee.base + c.images.model_front; el.alt = "Core Cotton Tee in " + c.name; img.appendChild(el);
+            $("feat-name").textContent = c.name;
+            fdots.querySelectorAll(".swatch").forEach(function (b) { b.classList.toggle("is-on", b.title === c.name); });
+            $("feat-design").href = D.url.studio("PC54", c.code); $("feat-view").href = D.url.product("PC54", c.code);
+          };
+          tee.colours.forEach(function (c) { if (!c.images.model_front) return; var b = document.createElement("button"); b.className = "swatch" + (c.dark ? "" : " is-light"); b.style.setProperty("--c", c.hex); b.title = c.name; b.setAttribute("aria-label", c.name); b.addEventListener("click", function () { pickColour(c); }); fdots.appendChild(b); });
+          pickColour(tee.colours.filter(function (c) { return c.code === "CarolinaBl"; })[0] || tee.colours[0]);
+          $("feat-price").textContent = P.money(P.quote(pricing, { blank: tee.price, method: "dtf", qty: 50, locations: [{ key: "front", tier: "m" }] }).unit);
+        }
+
+        // who we print for
+        var WHO = [
+          { name: "Small businesses", sku: "K110", view: "left_chest", colour: ["Navy", "True Navy", "Deep Black", "White"], design: "electric", title: "Staff that look the part.", text: "Polos and tees with your logo on the chest, in the same colour every time you reorder.", points: ["Embroidery or print", "Reorder the same design in a click", "Mixed sizes in one order"] },
+          { name: "Schools", sku: "PC54", colour: ["Navy"], design: "varsity", title: "Leavers tops, house shirts, sports days.", text: "Low minimums and bulk pricing that suit one class or the whole school.", points: ["Youth, toddler and adult sizes", "Names and numbers for teams", "Bulk discount from 12 pieces"] },
+          { name: "Sports clubs", sku: "PC78H", colour: ["Red", "Royal", "Navy"], design: "team", title: "Names and numbers, done once.", text: "Type the squad list in the studio and every hoodie or tee gets its own name and number.", points: ["Team list tool in the studio", "Hoodies, tees and caps to match", "Same design on several colours"] },
+          { name: "Events", sku: "64000", colour: ["White", "Natural", "Ash"], design: "fest", title: "Shirts that make the day.", text: "Fundraisers, festivals and conferences. Tell us the date and we will tell you what is possible.", points: ["Full-colour prints, no colour limit", "Free standard UK delivery", "Tell us your deadline"] },
+          { name: "Charities", sku: "PC54LS", colour: ["White", "Athletic Heather", "Ash"], design: "hope", title: "Stretch the budget further.", text: "Prices drop as the order grows, so fun-run and volunteer shirts cost less per person.", points: ["Up to 46% off in bulk", "Six-piece minimum", "A person checks every design"] },
+          { name: "Family get-togethers", sku: "PC54", colour: ["Gold", "Carolina Blue"], design: "reunion", title: "One design, every size.", text: "From infants to 5XL in matching colours, so the whole family is in the photo.", points: ["Infant, toddler and youth sizes", "Mix sizes freely", "Add the year or a name list"] },
+          { name: "Retail brands", sku: "BG424", colour: ["Natural"], design: "brand", title: "Your label, your merch.", text: "Totes and tees for small brands and shops, printed in short runs you can reorder.", points: ["Short runs from six pieces", "Two printable sides on totes", "Consistent reorders"] },
+          { name: "Creators", sku: "STC54", colour: ["Black / White", "BlkWhite"], design: "creator", onDark: true, title: "Merch for your people.", text: "Caps, hoodies and tees with your handle or logo, stitched or printed.", points: ["Embroidered caps", "Upload your own art", "No software to learn"] }
+        ];
+        products(WHO.map(function (x) { return x.sku; }).filter(function (s, n, a) { return a.indexOf(s) === n && !bySku[s]; })).then(function (more) {
+          more.forEach(function (p) { if (p) bySku[p.sku] = p; });
+          var list = $("who-list"), ok = WHO.filter(function (x) { return bySku[x.sku]; });
+          function pick(n) {
+            var x = ok[n], made = LevMock.inner(bySku[x.sku], { colour: x.colour, design: x.design, view: x.view, onDark: x.onDark });
+            var mock = $("who-mock"); mock.innerHTML = ""; mock.appendChild(made.el); mock.classList.remove("is-arriving"); void mock.offsetWidth; mock.classList.add("is-arriving");
+            $("who-title").textContent = x.title; $("who-text").textContent = x.text;
+            $("who-points").innerHTML = x.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+            $("who-design").href = D.url.studio(x.sku, made.colour.code); $("who-shop").href = D.url.product(x.sku, made.colour.code);
+            $("who-shop").textContent = "See the " + bySku[x.sku].title;
+            list.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("is-on", i === n); b.setAttribute("aria-selected", i === n ? "true" : "false"); });
+          }
+          ok.forEach(function (x, n) { var b = document.createElement("button"); b.setAttribute("role", "tab"); b.innerHTML = "<span>" + x.name + "</span>" + ARROW; b.addEventListener("click", function () { pick(n); }); b.addEventListener("mouseenter", function () { pick(n); }); list.appendChild(b); });
+          if (ok.length) pick(0);
+        });
+
+        // delivery timeline
+        var lt = pricing.leadTime, today = new Date(), dv = P.delivery(pricing, today);
+        var addDays = function (n) { var x = new Date(today.getTime()); while (n > 0) { x.setDate(x.getDate() + 1); var wd = x.getDay(); if (wd !== 0 && wd !== 6) n--; } return x; };
+        $("when-date").textContent = P.shortDate(dv.latest);
+        $("when-line").innerHTML = [
+          ["Today", "You order", "Design it online and check out."],
+          [P.shortDate(addDays(1)), "We check it", "A person reviews your design and confirms it."],
+          [P.shortDate(addDays(lt.productionDays)), "We make it", "Printed or stitched in London."],
+          [P.shortDate(dv.earliest) + " – " + P.shortDate(dv.latest), "It arrives", "Free standard UK delivery to your door."]
+        ].map(function (s, n) { return '<li class="reveal" style="--i:' + n + '"><span class="when__when t-num">' + s[0] + "</span><strong>" + s[1] + "</strong><p>" + s[2] + "</p></li>"; }).join("");
+
+        // brands that are really in the catalog
+        var brands = index.map(function (i) { return i.brand; }).filter(function (b, n, a) { return a.indexOf(b) === n; });
+        $("brands").innerHTML = brands.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+
+        window.LevResolveLinks && window.LevResolveLinks(document);
+        window.LevSite.reveal();
+      });
+    })();
+  </script>
+  <script>
+    /* sticker look: one small sticker after each section heading on the home page (drawings live in the banner, .bn-stk) */
+    (function () {
+      var K = ["coin", "bolt", "heart", "tick", "star"], F = { coin: "#ffd731", bolt: "#fb4903", heart: "#e9ccff", tick: "#55db9c", star: "#4da2ff" };
+      var X = { coin: '<circle cx="50" cy="50" r="29" fill="none" stroke="#000" stroke-width="3.5"/><text x="50" y="66" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#000">£</text>', tick: '<path d="m33 51 12 12 23-26" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' };
+      function art(k) { return '<use href="#stk-' + k + '" x="6" y="8" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><use href="#stk-' + k + '" fill="' + F[k] + '" stroke="#000" stroke-width="5" stroke-linejoin="round"/>' + (X[k] || ""); }
+      /* the small shapes lev-motion.js floats in the side margins become stickers on this page */
+      function margins() {
+        var d = document.querySelectorAll("main.stk-home .mo-deco:not(.is-stk)");
+        for (var j = 0; j < d.length; j++) {
+          var k = K[(j * 2 + 3) % K.length], el = d[j];
+          el.setAttribute("viewBox", "0 0 110 112"); el.innerHTML = art(k); el.classList.add("is-stk");
+          el.style.width = 46 + (j % 3) * 10 + "px"; el.style.rotate = (j % 2 ? 1 : -1) * (6 + (j % 3) * 4) + "deg"; el.style.setProperty("--d", (j % 4) * -1.1 + "s");
+        }
+        if (d.length) window.dispatchEvent(new Event("resize"));
+      }
+      window.addEventListener("load", function () { margins(); setTimeout(margins, 600); });
+      var hs = document.querySelectorAll("main.stk-home h2.t-h1");
+      for (var i = 0; i < hs.length; i++) {
+        var k = K[(i + 1) % K.length], s = document.createElement("span");
+        s.className = "stk-h"; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--d", (i % 3) * -1.3 + "s");
+        s.innerHTML = '<svg viewBox="0 0 110 112">' + art(k) + "</svg>";
+        var last = hs[i].lastChild, m = last && last.nodeType === 3 && /^([\s\S]*\s)?(\S+)\s*$/.exec(last.nodeValue);
+        if (m) { var w = document.createElement("span"); w.style.whiteSpace = "nowrap"; w.textContent = m[2]; last.nodeValue = m[1] || ""; w.appendChild(s); hs[i].appendChild(w); }
+        else hs[i].appendChild(s);
+      }
+      /* closing banner: four stickers in its corners, clear of the words */
+      var cs = document.querySelector("main.stk-home .closer__stk");
+      if (cs) cs.innerHTML = ["coin", "star", "heart", "tick"].map(function (k, n) { return '<span class="cstk cstk--' + (n + 1) + '"><svg viewBox="0 0 110 112">' + art(k) + "</svg></span>"; }).join("");
+    })();
+  </script>
+</body>
+</html>

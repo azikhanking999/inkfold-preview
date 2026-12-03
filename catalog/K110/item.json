@@ -1,0 +1,475 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "K110",
+  "handle": "437m-jerzees-dri-power-sport-shirt-copy",
+  "title": "Dry Zone UV Micro-Mesh Polo",
+  "brand": "Port Authority",
+  "category": "Shirts",
+  "sub": "Polo Shirts",
+  "kind": "polo",
+  "price": 28.47,
+  "min": 6,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL",
+    "5XL",
+    "6XL"
+  ],
+  "upcharges": {
+    "2XL": 1.1,
+    "3XL": 3.3,
+    "4XL": 3.3,
+    "5XL": 3.3,
+    "6XL": 3.3
+  },
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "100% Polyester",
+  "fit": "Unisex",
+  "tier": "Moderate",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port Authority Dry Zone UV Micro-Mesh Polo: a 100% polyester shirt we decorate in our Miami shop.",
+  "details": [
+    "100% Polyester",
+    "Unisex fit",
+    "Sizes S to 6XL",
+    "Style K110"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "flat_front",
+      "area": {
+        "x": 55.96,
+        "y": 24.67,
+        "w": 13.86,
+        "h": 9.24,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 4.63,
+        "w": 100.0,
+        "h": 77.4
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "flat_front",
+      "area": {
+        "x": 32.35,
+        "y": 24.67,
+        "w": 13.86,
+        "h": 9.24,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 4.63,
+        "w": 100.0,
+        "h": 77.4
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 31.91,
+        "y": 17.81,
+        "w": 36.52,
+        "h": 27.82,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 5.26,
+        "w": 100.0,
+        "h": 78.09
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 45.62,
+        "y": 31.88,
+        "w": 49.92,
+        "h": 33.28
+      },
+      "area": {
+        "x": 62.78,
+        "y": 43.32,
+        "w": 15.6,
+        "h": 10.4,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 38.6,
+            "y": 39.91,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 19.94,
+            "y": 27.47,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "DeepBlack": {
+          "area": {
+            "x": 62.49,
+            "y": 43.38,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.33,
+            "y": 31.94,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "TrueRoyal": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CarolinaBl": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Aquamarine": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "BrtKelGn": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Burgundy": {
+          "area": {
+            "x": 62.78,
+            "y": 43.32,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.62,
+            "y": 31.88,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CoastalBl": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CorlSplash": {
+          "area": {
+            "x": 62.49,
+            "y": 43.38,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.33,
+            "y": 31.94,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "DpForGrn": {
+          "area": {
+            "x": 62.54,
+            "y": 43.41,
+            "w": 15.55,
+            "h": 10.37,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.43,
+            "y": 32.01,
+            "w": 49.76,
+            "h": 33.18
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 45.62,
+        "y": 31.88,
+        "w": 49.92,
+        "h": 33.28
+      },
+      "area": {
+        "x": 62.78,
+        "y": 43.32,
+        "w": 15.6,
+        "h": 10.4,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 38.6,
+            "y": 39.91,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 19.94,
+            "y": 27.47,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "DeepBlack": {
+          "area": {
+            "x": 62.49,
+            "y": 43.38,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.33,
+            "y": 31.94,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "TrueRoyal": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CarolinaBl": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Aquamarine": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "BrtKelGn": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "Burgundy": {
+          "area": {
+            "x": 62.78,
+            "y": 43.32,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.62,
+            "y": 31.88,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CoastalBl": {
+          "area": {
+            "x": 62.53,
+            "y": 43.43,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.37,
+            "y": 31.99,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "CorlSplash": {
+          "area": {
+            "x": 62.49,
+            "y": 43.38,
+            "w": 15.6,
+            "h": 10.4,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.33,
+            "y": 31.94,
+            "w": 49.92,
+            "h": 33.28
+          }
+        },
+        "DpForGrn": {
+          "area": {
+            "x": 62.54,
+            "y": 43.41,
+            "w": 15.55,
+            "h": 10.37,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.43,
+            "y": 32.01,
+            "w": 49.76,
+            "h": 33.18
+          }
+        }
+      }
+    }
+  ]
+}

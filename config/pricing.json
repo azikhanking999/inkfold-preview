@@ -1,0 +1,160 @@
+{
+  "_note": "Website selling prices and rules for the UK store's calculator and design studio. The owner will adjust the numbers where UK costs differ.",
+  "currency": "GBP",
+  "minQty": 6,
+  "maxQty": 999,
+  "discountTiers": [
+    {
+      "from": 1,
+      "pct": 0
+    },
+    {
+      "from": 12,
+      "pct": 16.67
+    },
+    {
+      "from": 24,
+      "pct": 26.67
+    },
+    {
+      "from": 48,
+      "pct": 33.33
+    },
+    {
+      "from": 72,
+      "pct": 40
+    },
+    {
+      "from": 144,
+      "pct": 43.33
+    },
+    {
+      "from": 301,
+      "pct": 46.67
+    }
+  ],
+  "discountAppliesTo": {
+    "blank": true,
+    "decoration": true,
+    "setup": false,
+    "sizeUpcharge": false
+  },
+  "methods": {
+    "dtf": {
+      "label": "Printing",
+      "long": "Full-colour print (DTF)",
+      "blurb": "Unlimited colours, photos and gradients.",
+      "tiers": [
+        {
+          "key": "s",
+          "label": "Small",
+          "size": "Up to 5 x 5 in",
+          "w": 5,
+          "h": 5,
+          "price": 5.25,
+          "setup": 15
+        },
+        {
+          "key": "m",
+          "label": "Medium",
+          "size": "Up to 11 x 11 in",
+          "w": 11,
+          "h": 11,
+          "price": 7.05,
+          "setup": 15
+        },
+        {
+          "key": "l",
+          "label": "Large",
+          "size": "Up to 12 x 16 in",
+          "w": 12,
+          "h": 16,
+          "price": 9.9,
+          "setup": 15
+        },
+        {
+          "key": "xl",
+          "label": "Oversize",
+          "size": "Up to 14 x 19 in",
+          "w": 14,
+          "h": 19,
+          "price": 13.8,
+          "setup": 20
+        }
+      ]
+    },
+    "emb": {
+      "label": "Embroidery",
+      "long": "Embroidery",
+      "blurb": "Stitched thread, best for logos on polos, hats and jackets.",
+      "tiers": [
+        {
+          "key": "s",
+          "label": "Light stitch",
+          "size": "Up to 5 x 5 in",
+          "w": 5,
+          "h": 5,
+          "price": 15.75,
+          "setup": 25
+        },
+        {
+          "key": "m",
+          "label": "Medium stitch",
+          "size": "Up to 11 x 11 in",
+          "w": 11,
+          "h": 11,
+          "price": 19.5,
+          "setup": 35
+        },
+        {
+          "key": "l",
+          "label": "Heavy stitch",
+          "size": "Up to 12 x 16 in",
+          "w": 12,
+          "h": 16,
+          "price": 23.25,
+          "setup": 40
+        },
+        {
+          "key": "xl",
+          "label": "Full coverage",
+          "size": "Up to 14 x 19 in",
+          "w": 14,
+          "h": 19,
+          "price": 30,
+          "setup": 50
+        }
+      ],
+      "addons": [
+        {
+          "key": "name",
+          "label": "Name embroidery",
+          "price": 12,
+          "setup": 10
+        },
+        {
+          "key": "specialty",
+          "label": "Specialty thread finish",
+          "price": 8.25,
+          "setup": 10
+        },
+        {
+          "key": "metallic",
+          "label": "Metallic thread",
+          "price": 9,
+          "setup": 10
+        },
+        {
+          "key": "puff",
+          "label": "3D puff effect",
+          "price": 9.75,
+          "setup": 10
+        }
+      ]
+    }
+  },
+  "leadTime": {
+    "productionDays": 3,
+    "shippingDays": 6
+  }
+}

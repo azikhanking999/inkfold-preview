@@ -1,0 +1,81 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "BG424",
+  "handle": "bg424-cotton-canvas-tote",
+  "title": "Cotton Canvas Tote",
+  "brand": "Port Authority",
+  "category": "Bags",
+  "sub": "Tote Bags",
+  "kind": "bag",
+  "price": 10.23,
+  "min": 6,
+  "sizes": [
+    "One size"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "100% Cotton",
+  "fit": "",
+  "tier": "Moderate",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port Authority Cotton Canvas Tote: a 100% cotton bag we decorate in our Miami shop.",
+  "details": [
+    "100% Cotton",
+    "Sizes One size",
+    "Style BG424"
+  ],
+  "views": [
+    {
+      "key": "side1",
+      "label": "Side 1",
+      "image": "flat_straight",
+      "area": {
+        "x": 20.84,
+        "y": 40.92,
+        "w": 56.49,
+        "h": 37.66,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 2.56,
+        "y": 0.0,
+        "w": 93.21,
+        "h": 93.82
+      }
+    },
+    {
+      "key": "side2",
+      "label": "Side 2",
+      "image": "flat_straight",
+      "area": {
+        "x": 20.84,
+        "y": 40.92,
+        "w": 56.49,
+        "h": 37.66,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 2.56,
+        "y": 0.0,
+        "w": 93.21,
+        "h": 93.82
+      }
+    }
+  ],
+  "cardImage": "flat_straight",
+  "cardCrop": {
+    "x": 11.58,
+    "y": 7.39,
+    "w": 75.17,
+    "h": 77.17
+  }
+}

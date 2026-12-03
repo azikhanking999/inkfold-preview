@@ -1,0 +1,376 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "OG138",
+  "handle": "og138-ogio-limit-polo",
+  "title": "Limit Polo",
+  "brand": "OGIO",
+  "category": "Shirts",
+  "sub": "Polo Shirts",
+  "kind": "polo",
+  "price": 54.51,
+  "min": 6,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "upcharges": {
+    "2XL": 1.1,
+    "3XL": 4.4,
+    "4XL": 4.4
+  },
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Unisex",
+  "tier": "Premium",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "OGIO Limit Polo: a poly-cotton blend shirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Unisex fit",
+    "Sizes XS to 4XL",
+    "Style OG138"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "model_front",
+      "area": {
+        "x": 55.5,
+        "y": 32,
+        "w": 10,
+        "h": 6.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "model_front",
+      "area": {
+        "x": 34.5,
+        "y": 32,
+        "w": 10,
+        "h": 6.67,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "model_back",
+      "area": {
+        "x": 36,
+        "y": 27,
+        "w": 28,
+        "h": 21.33,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 12,
+        "y": 13,
+        "w": 76,
+        "h": 60
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 45.67,
+        "y": 28.58,
+        "w": 48.2,
+        "h": 32.14
+      },
+      "area": {
+        "x": 62.24,
+        "y": 39.62,
+        "w": 15.06,
+        "h": 10.04,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "Blacktop": {
+          "area": {
+            "x": 46.85,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.19,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "BrtWhite": {
+          "area": {
+            "x": 54.66,
+            "y": 43.87,
+            "w": 17.35,
+            "h": 11.57,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 35.57,
+            "y": 31.15,
+            "w": 55.54,
+            "h": 37.02
+          }
+        },
+        "DieselGrey": {
+          "area": {
+            "x": 46.85,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.19,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "ForceBlue": {
+          "area": {
+            "x": 46.87,
+            "y": 37.88,
+            "w": 16.77,
+            "h": 11.18,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.42,
+            "y": 25.58,
+            "w": 53.66,
+            "h": 35.78
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 46.86,
+            "y": 37.81,
+            "w": 16.87,
+            "h": 11.24,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.3,
+            "y": 25.44,
+            "w": 53.98,
+            "h": 35.98
+          }
+        },
+        "SignalRed": {
+          "area": {
+            "x": 46.77,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.11,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "GritGreen": {
+          "area": {
+            "x": 62.24,
+            "y": 39.62,
+            "w": 15.06,
+            "h": 10.04,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.67,
+            "y": 28.58,
+            "w": 48.2,
+            "h": 32.14
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 45.67,
+        "y": 28.58,
+        "w": 48.2,
+        "h": 32.14
+      },
+      "area": {
+        "x": 62.24,
+        "y": 39.62,
+        "w": 15.06,
+        "h": 10.04,
+        "widthIn": 4,
+        "heightIn": 4
+      },
+      "maxTier": "s",
+      "byColour": {
+        "Blacktop": {
+          "area": {
+            "x": 46.85,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.19,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "BrtWhite": {
+          "area": {
+            "x": 54.66,
+            "y": 43.87,
+            "w": 17.35,
+            "h": 11.57,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 35.57,
+            "y": 31.15,
+            "w": 55.54,
+            "h": 37.02
+          }
+        },
+        "DieselGrey": {
+          "area": {
+            "x": 46.85,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.19,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "ForceBlue": {
+          "area": {
+            "x": 46.87,
+            "y": 37.88,
+            "w": 16.77,
+            "h": 11.18,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.42,
+            "y": 25.58,
+            "w": 53.66,
+            "h": 35.78
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 46.86,
+            "y": 37.81,
+            "w": 16.87,
+            "h": 11.24,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.3,
+            "y": 25.44,
+            "w": 53.98,
+            "h": 35.98
+          }
+        },
+        "SignalRed": {
+          "area": {
+            "x": 46.77,
+            "y": 37.75,
+            "w": 16.96,
+            "h": 11.31,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 28.11,
+            "y": 25.3,
+            "w": 54.29,
+            "h": 36.19
+          }
+        },
+        "GritGreen": {
+          "area": {
+            "x": 62.24,
+            "y": 39.62,
+            "w": 15.06,
+            "h": 10.04,
+            "widthIn": 4,
+            "heightIn": 4
+          },
+          "crop": {
+            "x": 45.67,
+            "y": 28.58,
+            "w": 48.2,
+            "h": 32.14
+          }
+        }
+      }
+    }
+  ]
+}

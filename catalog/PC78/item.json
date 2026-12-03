@@ -1,0 +1,450 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "PC78",
+  "handle": "core-fleece-crewneck-sweatshirt",
+  "title": "Core Fleece Crewneck Sweatshirt",
+  "brand": "Port & Company",
+  "category": "Hoodies & Sweatshirts",
+  "sub": "Sweatshirts",
+  "kind": "crew",
+  "price": 19.86,
+  "min": 6,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "upcharges": {
+    "2XL": 2.86,
+    "3XL": 3.88,
+    "4XL": 3.88
+  },
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Unisex",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Core Fleece Crewneck Sweatshirt: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Unisex fit",
+    "Sizes S to 4XL",
+    "Style PC78"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 29.75,
+        "y": 25.69,
+        "w": 40.42,
+        "h": 30.8,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 7.6,
+        "w": 100.0,
+        "h": 77.9
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 30.55,
+        "y": 20.59,
+        "w": 41.07,
+        "h": 31.29,
+        "widthIn": 14,
+        "heightIn": 16
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 7.7,
+        "w": 100.0,
+        "h": 80.2
+      }
+    },
+    {
+      "key": "right_sleeve",
+      "label": "Right sleeve",
+      "image": "model_side",
+      "crop": {
+        "x": 0.6,
+        "y": 23.67,
+        "w": 70.0,
+        "h": 46.67
+      },
+      "area": {
+        "x": 31.35,
+        "y": 38.5,
+        "w": 8.5,
+        "h": 17.0,
+        "widthIn": 3.5,
+        "heightIn": 10.5
+      },
+      "maxTier": "m",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 30.94,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.19,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "JetBlack": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Royal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "TrueRoyal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Red": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "AthlHthr": {
+          "area": {
+            "x": 31.44,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.69,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Charcoal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DkHtGry": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DarkGreen": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        }
+      }
+    },
+    {
+      "key": "left_sleeve",
+      "label": "Left sleeve",
+      "image": "model_side",
+      "mirror": true,
+      "crop": {
+        "x": 0.6,
+        "y": 23.67,
+        "w": 70.0,
+        "h": 46.67
+      },
+      "area": {
+        "x": 31.35,
+        "y": 38.5,
+        "w": 8.5,
+        "h": 17.0,
+        "widthIn": 3.5,
+        "heightIn": 10.5
+      },
+      "maxTier": "m",
+      "byColour": {
+        "White": {
+          "area": {
+            "x": 30.94,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.19,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "JetBlack": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Navy": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Royal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "TrueRoyal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Red": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "AthlHthr": {
+          "area": {
+            "x": 31.44,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.69,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "Charcoal": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DkHtGry": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        },
+        "DarkGreen": {
+          "area": {
+            "x": 31.35,
+            "y": 38.5,
+            "w": 8.5,
+            "h": 17.0,
+            "widthIn": 3.5,
+            "heightIn": 10.5
+          },
+          "crop": {
+            "x": 0.6,
+            "y": 23.67,
+            "w": 70.0,
+            "h": 46.67
+          }
+        }
+      }
+    }
+  ]
+}

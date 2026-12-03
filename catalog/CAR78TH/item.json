@@ -1,0 +1,77 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "CAR78TH",
+  "handle": "toddler-core-fleece-pullover-hooded-sweatshirt",
+  "title": "Toddler Core Fleece Pullover Hoodie",
+  "brand": "Port & Company",
+  "category": "Hoodies & Sweatshirts",
+  "sub": "Kids Sweatshirts & Hoodies",
+  "kind": "toddler-hoodie",
+  "price": 19.11,
+  "min": 6,
+  "sizes": [
+    "2T",
+    "3T",
+    "4T"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Toddler",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Toddler Core Fleece Pullover Hoodie: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Toddler fit",
+    "Sizes 2T to 4T",
+    "Style CAR78TH"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 36.85,
+        "y": 31.02,
+        "w": 26.55,
+        "h": 14.75,
+        "widthIn": 6,
+        "heightIn": 5
+      },
+      "crop": {
+        "x": 5.11,
+        "y": 4.33,
+        "w": 89.69,
+        "h": 74.73
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 32.7,
+        "y": 35.58,
+        "w": 34.51,
+        "h": 23.0,
+        "widthIn": 7,
+        "heightIn": 7
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 9.69,
+        "w": 100.0,
+        "h": 65.89
+      }
+    }
+  ]
+}

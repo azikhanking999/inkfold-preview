@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product · Inkfold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../theme/assets/lev-base.css">
+  <link rel="stylesheet" href="../theme/assets/lev-site.css">
+  <link rel="stylesheet" href="../theme/assets/lev-product.css">
+  <script src="data.js"></script>
+  <script src="shell.js"></script>
+  <script src="../theme/assets/lev-site.js"></script>
+  <script src="../theme/assets/lev-pricing.js"></script>
+  <script src="../theme/assets/lev-product.js"></script>
+  <link rel="stylesheet" href="../theme/assets/lev-motion.css">
+  <script src="../theme/assets/lev-motion.js"></script>
+</head>
+<body class="has-pbar">
+  <main class="wrap">
+    <ol class="crumbs">
+      <li><a data-link="catalog" href="#">All products</a></li>
+      <li><a href="#" id="crumb-cat">Shirts</a></li>
+      <li id="crumb-sub">Short Sleeve T-Shirts</li>
+    </ol>
+
+    <section class="pdp">
+      <div class="pg" id="gallery"></div>
+      <div class="pdp__buy" id="buy"></div>
+    </section>
+
+    <section id="calc" class="section" style="padding-top:0"></section>
+
+    <section class="section" style="padding-top:0">
+      <div class="ptabs">
+        <div class="seg" id="tabs" data-auto>
+          <button class="is-on" value="about">About this item</button>
+          <button value="sizes">Sizes</button>
+          <button value="decor">Print &amp; embroidery</button>
+          <button value="faq">Questions</button>
+        </div>
+
+        <div class="ptab is-on" data-tab="about">
+          <h2 class="t-h2">About this item</h2>
+          <p class="t-lead" style="margin:14px 0 22px" id="desc"></p>
+          <ul class="dots" id="details"></ul>
+          <div class="spec" id="spec"></div>
+        </div>
+
+        <div class="ptab" data-tab="sizes">
+          <h2 class="t-h2">Sizes</h2>
+          <p class="t-lead" style="margin:14px 0 22px">Larger sizes cost a little more because the blank item does. The extra is shown under each size.</p>
+          <div class="spec" id="sizespec"></div>
+          <p class="t-small t-muted" style="margin-top:16px">The full measurement chart from the maker goes here in the store version.</p>
+        </div>
+
+        <div class="ptab" data-tab="decor">
+          <h2 class="t-h2">How we decorate it</h2>
+          <p class="t-lead" style="margin:14px 0 22px"><span id="decor-text">We print this item with full-colour transfers (DTF). Use as many colours as you like: the price depends on the size of the print and how many places you print, not on colours.</span></p>
+          <div class="spec" id="tierspec"></div>
+          <p class="t-small t-muted" style="margin-top:16px">Ordering a large run in one or two colours? Ask us about screen printing: <span data-b="email"></span>.</p>
+        </div>
+
+        <div class="ptab faq" data-tab="faq">
+          <h2 class="t-h2" style="margin-bottom:10px">Questions</h2>
+          <details><summary>What is the minimum order?</summary><p>Six pieces for this item. You can mix sizes freely, and add more colours of the same shirt to one order.</p></details>
+          <details><summary>How does the bulk discount work?</summary><p>The price per piece drops as the quantity goes up: at 12, 24, 48, 72, 144 and 301 pieces. The discount covers both the shirt and the print. The calculator above shows the exact price.</p></details>
+          <details><summary>Can I upload my own design?</summary><p>Yes. Open the design studio and upload a PNG, JPG or SVG, or build a design there with text and art. A person on our team checks every design before it prints.</p></details>
+          <details><summary>When will it arrive?</summary><p>Standard delivery is free. The date shown near the top of this page is the current estimate. If you have a deadline, call us and we will tell you what is possible.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="pbar">
+    <div><div class="t-micro t-muted">from</div><strong class="t-num" id="pbar-price"></strong></div>
+    <a class="btn btn--accent" data-studio-link href="#">Start designing</a>
+  </div>
+
+  <script>
+    (async function () {
+      const q = new URLSearchParams(location.search), D = window.LEV_DATA, sku = q.get("sku") || (window.LEV_PAGE && window.LEV_PAGE.sku) || "PC54";
+      const [product, pricing] = await Promise.all([
+        fetch(D.product(sku)).then(r => r.json()),
+        fetch(D.pricing).then(r => r.json())
+      ]);
+      const P = window.LevPricing;
+      document.getElementById("desc").textContent = product.description;
+      document.getElementById("details").innerHTML = product.details.map(d => "<li>" + d + "</li>").join("");
+      document.getElementById("spec").innerHTML = [["Material", product.material], ["Fit", product.fit], ["Brand", product.brand], ["Style", product.sku]].map(s => "<div><span>" + s[0] + "</span><strong>" + s[1] + "</strong></div>").join("");
+      document.getElementById("sizespec").innerHTML = product.sizes.map(z => "<div><span>" + (product.upcharges[z] ? "+" + P.money(product.upcharges[z]) : "standard price") + "</span><strong>" + z + "</strong></div>").join("");
+      document.title = product.title + " · " + window.LEV_DATA.brand.name;
+      document.getElementById("crumb-cat").textContent = product.category; document.getElementById("crumb-cat").href = D.url.catalog(product.category);
+      document.getElementById("crumb-sub").textContent = product.sub || product.title;
+      const firstView = product.views[0], firstTier = firstView.maxTier === "s" ? "s" : "m";
+      document.getElementById("tierspec").innerHTML = product.methods.map(m => pricing.methods[m].tiers.map(t => "<div><span>" + pricing.methods[m].label + " · " + t.size.toLowerCase() + "</span><strong>" + t.label + " · +" + P.money(t.price) + "</strong></div>").join("")).join("");
+      if (product.methods.indexOf("emb") >= 0) document.getElementById("decor-text").textContent = "This item can be printed in full colour (DTF) or embroidered. Print is priced by the size of the design; embroidery by the size of the stitched area. Pick either in the calculator above.";
+      const page = LevProduct.mount({ product, pricing, colour: q.get("color"), gallery: document.getElementById("gallery"), buy: document.getElementById("buy"), calc: document.getElementById("calc"), studioUrl: D.url.studio(sku) });
+      document.getElementById("pbar-price").textContent = P.money(P.quote(pricing, { blank: product.price, method: product.methods[0], qty: 50, locations: [{ key: firstView.key, tier: firstTier }] }).unit);
+      const tabs = document.getElementById("tabs");
+      tabs.addEventListener("seg:change", e => document.querySelectorAll(".ptab").forEach(t => t.classList.toggle("is-on", t.dataset.tab === e.detail)));
+    })();
+  </script>
+</body>
+</html>

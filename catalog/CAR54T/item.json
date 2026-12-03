@@ -1,0 +1,76 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "CAR54T",
+  "handle": "port-co\u2122-toddler-core-cotton-tee",
+  "title": "Toddler Core Cotton Tee",
+  "brand": "Port & Company",
+  "category": "Shirts",
+  "sub": "Kids Shirts & Baby Onesies",
+  "kind": "toddler-tee",
+  "price": 6.42,
+  "min": 6,
+  "sizes": [
+    "2T",
+    "3T",
+    "4T"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf"
+  ],
+  "material": "100% Cotton",
+  "fit": "Toddler",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Toddler Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "details": [
+    "100% Cotton",
+    "Toddler fit",
+    "Sizes 2T to 4T",
+    "Style CAR54T"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 32.28,
+        "y": 24.28,
+        "w": 36.27,
+        "h": 27.63,
+        "widthIn": 7,
+        "heightIn": 8
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 7.02,
+        "w": 100.0,
+        "h": 74.36
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 31.29,
+        "y": 17.61,
+        "w": 37.34,
+        "h": 28.45,
+        "widthIn": 7,
+        "heightIn": 8
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 6.79,
+        "w": 100.0,
+        "h": 71.31
+      }
+    }
+  ]
+}

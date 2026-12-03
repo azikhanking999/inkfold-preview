@@ -1,0 +1,201 @@
+{
+  "sku": "CAR78IZH",
+  "handle": "infant-core-fleece-full-zip-hooded-sweatshirt",
+  "title": "Infant Core Fleece Full-Zip Hoodie",
+  "brand": "Port & Company",
+  "category": "Hoodies & Sweatshirts",
+  "sub": "Kids Sweatshirts & Hoodies",
+  "kind": "infant-zip-hoodie",
+  "price": 22.2,
+  "min": 6,
+  "sizes": [
+    "6M",
+    "12M",
+    "18M"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Infant",
+  "tier": "Budget",
+  "description": "Port & Company Infant Core Fleece Full-Zip Hoodie: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Infant fit",
+    "Sizes 6M to 18M",
+    "Style CAR78IZH"
+  ],
+  "views": [
+    {
+      "key": "left_chest",
+      "label": "Left chest",
+      "image": "flat_front",
+      "area": {
+        "x": 55.21,
+        "y": 31.63,
+        "w": 11.6,
+        "h": 7.73,
+        "widthIn": 2.5,
+        "heightIn": 2.5
+      },
+      "crop": {
+        "x": 0.18,
+        "y": 0.0,
+        "w": 99.21,
+        "h": 88.61
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "right_chest",
+      "label": "Right chest",
+      "image": "flat_front",
+      "area": {
+        "x": 33.11,
+        "y": 31.63,
+        "w": 11.6,
+        "h": 7.73,
+        "widthIn": 2.5,
+        "heightIn": 2.5
+      },
+      "crop": {
+        "x": 0.18,
+        "y": 0.0,
+        "w": 99.21,
+        "h": 88.61
+      },
+      "maxTier": "s"
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 34.03,
+        "y": 40.07,
+        "w": 32.6,
+        "h": 21.73,
+        "widthIn": 5,
+        "heightIn": 5
+      },
+      "crop": {
+        "x": 0.29,
+        "y": 12.71,
+        "w": 98.84,
+        "h": 69.63
+      },
+      "maxTier": "s"
+    }
+  ],
+  "colours": [
+    {
+      "code": "White",
+      "name": "White",
+      "hex": "#e8e8e8",
+      "dark": false,
+      "swatch": "img/White-swatch.gif",
+      "images": {
+        "model_front": "img/White-model_front.jpg",
+        "model_back": "img/White-model_back.jpg",
+        "flat_front": "img/White-flat_front.jpg",
+        "flat_back": "img/White-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "JetBlack",
+      "name": "Jet Black",
+      "hex": "#242424",
+      "dark": true,
+      "swatch": "img/JetBlack-swatch.gif",
+      "images": {
+        "model_front": "img/JetBlack-model_front.jpg",
+        "model_back": "img/JetBlack-model_back.jpg",
+        "model_side": "img/JetBlack-model_side.jpg",
+        "flat_front": "img/JetBlack-flat_front.jpg",
+        "flat_back": "img/JetBlack-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "AthlHthr",
+      "name": "Athletic Heather",
+      "hex": "#9e9fa2",
+      "dark": false,
+      "swatch": "img/AthlHthr-swatch.gif",
+      "images": {
+        "model_front": "img/AthlHthr-model_front.jpg",
+        "model_back": "img/AthlHthr-model_back.jpg",
+        "model_side": "img/AthlHthr-model_side.jpg",
+        "flat_front": "img/AthlHthr-flat_front.jpg",
+        "flat_back": "img/AthlHthr-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "CandyPink",
+      "name": "Candy Pink",
+      "hex": "#e78fb7",
+      "dark": false,
+      "swatch": "img/CandyPink-swatch.gif",
+      "images": {
+        "model_front": "img/CandyPink-model_front.jpg",
+        "model_back": "img/CandyPink-model_back.jpg",
+        "model_side": "img/CandyPink-model_side.jpg",
+        "flat_front": "img/CandyPink-flat_front.jpg",
+        "flat_back": "img/CandyPink-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Navy",
+      "name": "Navy",
+      "hex": "#272e3e",
+      "dark": true,
+      "swatch": "img/Navy-swatch.gif",
+      "images": {
+        "model_front": "img/Navy-model_front.jpg",
+        "model_back": "img/Navy-model_back.jpg",
+        "model_side": "img/Navy-model_side.jpg",
+        "flat_front": "img/Navy-flat_front.jpg",
+        "flat_back": "img/Navy-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Red",
+      "name": "Red",
+      "hex": "#c23138",
+      "dark": true,
+      "swatch": "img/Red-swatch.gif",
+      "images": {
+        "model_front": "img/Red-model_front.jpg",
+        "model_back": "img/Red-model_back.jpg",
+        "model_side": "img/Red-model_side.jpg",
+        "flat_front": "img/Red-flat_front.jpg",
+        "flat_back": "img/Red-flat_back.jpg"
+      },
+      "designable": true
+    },
+    {
+      "code": "Royal",
+      "name": "Royal",
+      "hex": "#1f54a4",
+      "dark": true,
+      "swatch": "img/Royal-swatch.gif",
+      "images": {
+        "model_front": "img/Royal-model_front.jpg",
+        "model_back": "img/Royal-model_back.jpg",
+        "model_side": "img/Royal-model_side.jpg",
+        "flat_front": "img/Royal-flat_front.jpg",
+        "flat_back": "img/Royal-flat_back.jpg"
+      },
+      "designable": true
+    }
+  ],
+  "coloursOnSanmar": 7,
+  "base": "../catalog/CAR78IZH/"
+}

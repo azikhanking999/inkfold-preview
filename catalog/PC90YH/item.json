@@ -1,0 +1,79 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "PC90YH",
+  "handle": "pc90yh-youth-core-fleece-pullover-hooded-sweatshirt",
+  "title": "Youth Core Fleece Pullover Hoodie",
+  "brand": "Port & Company",
+  "category": "Hoodies & Sweatshirts",
+  "sub": "Kids Sweatshirts & Hoodies",
+  "kind": "youth-hoodie",
+  "price": 31.65,
+  "min": 6,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf",
+    "emb"
+  ],
+  "material": "Poly-Cotton Blend",
+  "fit": "Youth",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Youth Core Fleece Pullover Hoodie: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "details": [
+    "Poly-Cotton Blend",
+    "Youth fit",
+    "Sizes XS to XL",
+    "Style PC90YH"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 35.85,
+        "y": 28.85,
+        "w": 29.97,
+        "h": 16.65,
+        "widthIn": 9,
+        "heightIn": 7.5
+      },
+      "crop": {
+        "x": 3.12,
+        "y": 0.0,
+        "w": 96.88,
+        "h": 85.79
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 32.88,
+        "y": 42.97,
+        "w": 35.75,
+        "h": 23.83,
+        "widthIn": 10,
+        "heightIn": 10
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 14.64,
+        "w": 100.0,
+        "h": 72.12
+      }
+    }
+  ]
+}

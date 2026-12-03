@@ -1,0 +1,78 @@
+{
+  "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
+  "sku": "PC54Y",
+  "handle": "pc54y-youth-core-cotton-tee",
+  "title": "Youth Core Cotton Tee",
+  "brand": "Port & Company",
+  "category": "Shirts",
+  "sub": "Kids Shirts & Baby Onesies",
+  "kind": "youth-tee",
+  "price": 7.38,
+  "min": 6,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "upcharges": {},
+  "methods": [
+    "dtf"
+  ],
+  "material": "100% Cotton",
+  "fit": "Youth",
+  "tier": "Budget",
+  "rating": {
+    "value": 5.0,
+    "count": 94,
+    "source": ""
+  },
+  "description": "Port & Company Youth Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "details": [
+    "100% Cotton",
+    "Youth fit",
+    "Sizes XS to XL",
+    "Style PC54Y"
+  ],
+  "views": [
+    {
+      "key": "front",
+      "label": "Front",
+      "image": "flat_front",
+      "area": {
+        "x": 32.77,
+        "y": 24.89,
+        "w": 36.63,
+        "h": 29.31,
+        "widthIn": 10,
+        "heightIn": 12
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 8.29,
+        "w": 100.0,
+        "h": 74.36
+      }
+    },
+    {
+      "key": "back",
+      "label": "Back",
+      "image": "flat_back",
+      "area": {
+        "x": 31.63,
+        "y": 18.68,
+        "w": 37.57,
+        "h": 30.05,
+        "widthIn": 10,
+        "heightIn": 12
+      },
+      "crop": {
+        "x": 0.0,
+        "y": 8.7,
+        "w": 100.0,
+        "h": 69.81
+      }
+    }
+  ]
+}
