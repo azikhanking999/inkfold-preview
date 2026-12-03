@@ -119,7 +119,7 @@
     if (!fine) return;
     all(".btn--lg, .lev-header .btn--accent").forEach(function (b) {
       b.classList.add("mo-magnet");
-      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.04).toFixed(1) + "px"); b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.07).toFixed(1) + "px"); });
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); var cap = function (v, m) { return Math.max(-m, Math.min(m, v)); }; b.style.setProperty("--mx", cap((e.clientX - r.left - r.width / 2) * 0.04, 3).toFixed(1) + "px"); b.style.setProperty("--my", cap((e.clientY - r.top - r.height / 2) * 0.07, 2).toFixed(1) + "px"); });
       b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
     });
   }
