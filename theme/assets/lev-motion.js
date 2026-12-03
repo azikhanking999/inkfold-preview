@@ -114,12 +114,12 @@
     document.addEventListener("pointerleave", function () { if (tiltCards.on) { reset(tiltCards.on); tiltCards.on = null; } });
   }
 
-  /* ---------- big buttons pull toward the mouse ---------- */
+  /* ---------- big buttons lean a little toward the mouse (2026-12-04: was 5x stronger and read as a shake) ---------- */
   function magnets() {
     if (!fine) return;
     all(".btn--lg, .lev-header .btn--accent").forEach(function (b) {
       b.classList.add("mo-magnet");
-      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + "px"); b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px"); });
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.04).toFixed(1) + "px"); b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.07).toFixed(1) + "px"); });
       b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
     });
   }
