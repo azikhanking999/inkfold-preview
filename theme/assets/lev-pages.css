@@ -1,0 +1,138 @@
+/* Sticker look on the pages that are not the home page (2026-12-05): All products, category, product and the design studio.
+   Same colours, black outlines, pills and hard shadows as the home page (lev-home.css, "Sticker look").
+   Scoped to <main class="stk-page"> and to .ls (the studio), so taking this file away gives the old look back.
+   Pages before this: prototype/_old/*.pages-v1.html */
+
+main.stk-page, .ls { --accent: #fb4903; --accent-hover: #ff5f1f; --accent-soft: #ffe4d8; --violet: #5c4ade; --violet-soft: #f1e2ff; --sun: #ffd731; --blue: #4da2ff; --good-soft: #cdf5e1; }
+
+/* ---------- shared pieces ---------- */
+/* small labels are pills */
+main.stk-page .t-eyebrow:not(.pc__right .t-eyebrow):not(.cat-method .t-eyebrow):not(.talk__way .t-eyebrow):not(.pb-eyebrow .t-eyebrow) { display: inline-flex; align-items: center; width: fit-content; justify-self: start; padding: 6px 13px; border-radius: var(--r-pill); background: var(--wash, #ffd731); border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink); color: var(--ink); opacity: 1; font-weight: 700; letter-spacing: 0.07em; }
+main.stk-page section { --wash: #ffd731; }
+main.stk-page section:nth-of-type(5n+2) { --wash: #55db9c; }
+main.stk-page section:nth-of-type(5n+3) { --wash: #e9ccff; }
+main.stk-page section:nth-of-type(5n+4) { --wash: #4da2ff; }
+main.stk-page section:nth-of-type(5n) { --wash: #ffd731; }
+/* product tiles: black outline, hard shadow on hover, no glare */
+main.stk-page .pcard__img { border: 1.5px solid var(--ink); transition: box-shadow var(--d-medium) var(--ease-out), transform var(--d-medium) var(--ease-out); }
+main.stk-page .pcard:hover .pcard__img { box-shadow: 0 5px 0 var(--ink); }
+html.mo main.stk-page .btn--accent::before, html.mo main.stk-page .pcard__img::after { display: none; }
+html.mo main.stk-page .mo-deco { opacity: 0; }
+/* filter pills: white with a black outline, the chosen one yellow */
+main.stk-page .chip { background: #fff; border: 1.5px solid var(--ink); color: var(--ink); transition: background-color var(--d-fast), box-shadow var(--d-fast), transform var(--d-fast) var(--ease-out); }
+main.stk-page .chip:hover { background: #fff3b8; }
+main.stk-page .chip.is-on { background: #ffd731; color: var(--ink); border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+main.stk-page .chip.is-on .t-num { opacity: 0.7; }
+main.stk-page .select { border: 1.5px solid var(--ink); border-radius: var(--r-pill); background-color: #fff; }
+main.stk-page .seg { border: 1.5px solid var(--ink); background: #fff; }
+main.stk-page .btn--ghost { --bg: #fff; --bd: var(--ink); border: 1.5px solid var(--ink); background: #fff; }
+main.stk-page .btn--ghost:hover { background: #ffd731; }
+/* questions */
+main.stk-page .faq details { border: 1.5px solid var(--ink); transition: background-color var(--d-fast), box-shadow var(--d-fast); }
+main.stk-page .faq details[open] { background: #fff3b8; box-shadow: 0 4px 0 var(--ink); }
+main.stk-page .faq details[open] summary::before { color: var(--ink); }
+
+/* ---------- All products ---------- */
+main.stk-page .shop-count { justify-items: center; padding: 14px 24px 12px; border-radius: 26px; background: #ffd731; border: 1.5px solid var(--ink); box-shadow: 0 5px 0 var(--ink); rotate: 4deg; }
+main.stk-page .shop-count strong { font-size: clamp(44px, 5.4vw, 76px); }
+main.stk-page .shop-count span { color: var(--ink); font-weight: 600; }
+main.stk-page .shop-bar { border-block: 1.5px solid var(--ink); }
+main.stk-page .shop-sub.is-on::after { background: #fb4903; height: 3px; }
+main.stk-page .shop-help { background: #dceeff; border: 1.5px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+main.stk-page .shop-help .btn:not(.btn--accent):not(.btn--ghost) { box-shadow: 0 3px 0 rgba(14, 14, 16, 0.3); }
+
+/* ---------- Category ---------- */
+main.stk-page .cat-hero .t-eyebrow { background: #fff; }
+main.stk-page .cat-hero .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+main.stk-page .cat-hero .btn--ghost:hover { background: rgba(255, 255, 255, 0.16); }
+main.stk-page .cat-sub { border: 1.5px solid var(--ink); background: #fff; }
+main.stk-page .cat-sub:hover { border-color: var(--ink); background: #fff3b8; }
+main.stk-page .cat-sub.is-on { background: #ffd731; box-shadow: 0 4px 0 var(--ink); }
+main.stk-page .cat-sub.is-on .cat-sub__txt em { color: var(--ink); opacity: 0.72; }
+main.stk-page .cat-sub__img { border: 1.5px solid var(--ink); }
+main.stk-page .cat-check input { accent-color: #fb4903; }
+main.stk-page .cat-deco { background: #fff; border: 1.5px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+main.stk-page .cat-spots li { border: 1.5px solid var(--ink); background: #dceeff; transition: transform var(--d-medium) var(--ease-out), box-shadow var(--d-medium) var(--ease-out); }
+main.stk-page .cat-spots li:nth-child(4n+2) { background: #fff3b8; }
+main.stk-page .cat-spots li:nth-child(4n+3) { background: #eedbff; }
+main.stk-page .cat-spots li:nth-child(4n) { background: #cdf5e1; }
+main.stk-page .cat-spots li:hover { transform: translateY(-3px); box-shadow: 0 4px 0 var(--ink); border-color: var(--ink); }
+main.stk-page .cat-spots li:nth-child(4n+1):hover { background: #dceeff; }
+main.stk-page .cat-spots li:nth-child(4n+2):hover { background: #fff3b8; }
+main.stk-page .cat-spots li:nth-child(4n+3):hover { background: #eedbff; }
+main.stk-page .cat-spots li:nth-child(4n):hover { background: #cdf5e1; }
+main.stk-page .cat-spots span { color: rgba(14, 14, 16, 0.7); }
+main.stk-page .cat-method { background: #4da2ff; color: var(--ink); border: 1.5px solid var(--ink); }
+main.stk-page .cat-method:nth-child(2n) { background: #ffd731; }
+main.stk-page .cat-method .t-eyebrow, main.stk-page .cat-method strong small, main.stk-page .cat-method p { color: rgba(14, 14, 16, 0.76); }
+main.stk-page .cat-others .cat { border: 1.5px solid var(--ink); }
+
+/* ---------- Product ---------- */
+main.stk-page .pg-main { border: 1.5px solid var(--ink); }
+main.stk-page .pg-thumb { border: 1.5px solid var(--ink); opacity: 0.72; }
+main.stk-page .pg-thumb:hover, main.stk-page .pg-thumb.is-on { opacity: 1; border-color: var(--ink); }
+main.stk-page .pg-count { border: 1.5px solid var(--ink); background: #fff; }
+main.stk-page .pb-ship__card { border: 1.5px solid var(--ink); background: #dceeff; }
+main.stk-page .pb-ship__card:nth-child(2) { background: #fff3b8; }
+main.stk-page .pb-ship__card .t-muted, main.stk-page .pb-ship__card span { color: rgba(14, 14, 16, 0.7); }
+main.stk-page .pb-trust { border-top: 1.5px solid var(--ink); }
+main.stk-page .tag--good { background: #cdf5e1; color: var(--ink); border: 1.5px solid var(--ink); }
+/* calculator: each discount step has its own colour, the price is yellow on black */
+main.stk-page .pc-step { --c: #e9ccff; background: color-mix(in srgb, var(--c) 26%, #fff); color: rgba(14, 14, 16, 0.72); border: 1.5px solid color-mix(in srgb, var(--c) 70%, #0e0e10 12%); border-radius: 12px; cursor: pointer; }
+main.stk-page .pc-step:nth-child(2) { --c: #4da2ff; }
+main.stk-page .pc-step:nth-child(3) { --c: #55db9c; }
+main.stk-page .pc-step:nth-child(4) { --c: #ffd731; }
+main.stk-page .pc-step:nth-child(5) { --c: #fb4903; }
+main.stk-page .pc-step:nth-child(6) { --c: #8f7dff; }
+main.stk-page .pc-step:nth-child(7) { --c: #ff8fc7; }
+main.stk-page .pc-step:hover { background: color-mix(in srgb, var(--c) 44%, #fff); }
+main.stk-page .pc-step.is-reached { background: var(--c); color: var(--ink); border-color: var(--c); }
+main.stk-page .pc-step.is-on { background: var(--c); color: var(--ink); border-color: var(--ink); transform: none; box-shadow: 0 3px 0 var(--ink); }
+main.stk-page .pc-ladder { gap: 6px; margin-top: 16px; }
+main.stk-page .pc-qty { border: 1.5px solid var(--ink); }
+main.stk-page .pc-unit { color: #ffd731; }
+main.stk-page .pc-incl li::before { color: #ffd731; }
+main.stk-page .pc-loc.is-on .select { background-color: #fff3b8; }
+main.stk-page .spec div { border: 1.5px solid var(--ink); background: #dceeff; }
+main.stk-page .spec div:nth-child(4n+2) { background: #fff3b8; }
+main.stk-page .spec div:nth-child(4n+3) { background: #eedbff; }
+main.stk-page .spec div:nth-child(4n) { background: #cdf5e1; }
+main.stk-page .spec span { color: rgba(14, 14, 16, 0.7); }
+main.stk-page .ptab ul.dots li::before { background: #fb4903; }
+/* the big price on a black panel is yellow (the home page's orange panel keeps its white price) */
+main.stk-page .bulk__num { color: #ffd731; }
+
+/* ---------- Design studio (light touch: outlines, pills and the sticker colours; the layout and tools are unchanged) ---------- */
+.ls-top { border-bottom: 1.5px solid var(--ink); box-shadow: none; }
+.ls-top .btn--white { border: 1.5px solid var(--ink); background: #fff; }
+.ls-top .btn--white:hover { background: #ffd731; }
+.ls-help { padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: #fff; }
+.ls-steps button.is-on i { background: #ffd731; color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.ls-steps button.is-done i { background: #55db9c; color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.ls-rail { border-right: 1.5px solid var(--ink); }
+.ls-rail button { border: 1.5px solid transparent; }
+.ls-rail button:hover { background: #fff3b8; }
+.ls-rail button.is-on { background: #ffd731; color: var(--ink); border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.ls-panel { border-right: 1.5px solid var(--ink); }
+.ls-prod { border: 1.5px solid var(--ink); box-shadow: none; background: #dceeff; }
+.ls-method { border-color: var(--ink); }
+.ls-method.is-on { background: #fff3b8; }
+.ls-chipbtn, .ls .chip { border: 1.5px solid var(--ink); background: #fff; }
+.ls .chip.is-on { background: #ffd731; color: var(--ink); border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+.ls-tools { border: 1.5px solid var(--ink); background: #fff; }
+.ls-view { border-color: var(--ink); box-shadow: none; opacity: 0.8; }
+.ls-view:hover { opacity: 1; }
+.ls-view.is-on { opacity: 1; background: #fff3b8; box-shadow: 0 3px 0 var(--ink); }
+.ls-status { border-top: 1.5px solid var(--ink); }
+.ls-ladder__step { --c: #e9ccff; background: color-mix(in srgb, var(--c) 26%, #fff); color: rgba(14, 14, 16, 0.72); border: 1.5px solid color-mix(in srgb, var(--c) 70%, #0e0e10 12%); border-radius: 10px; }
+.ls-ladder__step:nth-child(2) { --c: #4da2ff; }
+.ls-ladder__step:nth-child(3) { --c: #55db9c; }
+.ls-ladder__step:nth-child(4) { --c: #ffd731; }
+.ls-ladder__step:nth-child(5) { --c: #fb4903; }
+.ls-ladder__step:nth-child(6) { --c: #8f7dff; }
+.ls-ladder__step:nth-child(7) { --c: #ff8fc7; }
+.ls-ladder__step.is-reached { background: var(--c); color: var(--ink); border-color: var(--c); }
+.ls-ladder__step.is-on { background: var(--c); color: var(--ink); border-color: var(--ink); transform: none; box-shadow: 0 2px 0 var(--ink); }
+.ls .t-eyebrow { color: var(--ink); }
+.ls .select, .ls .input { border: 1.5px solid var(--ink); }
+.ls-sizecard { border: 1.5px solid var(--ink); }
