@@ -169,3 +169,31 @@ main.stk-page .all-hero .t-eyebrow { background: #ffd731; }
   .all-hero__stage { aspect-ratio: 1 / 0.8; max-width: 520px; width: 100%; justify-self: center; }
 }
 @media (max-width: 480px) { .all-card { border-radius: 16px; box-shadow: 0 4px 0 var(--ink); } .all-tag { font-size: 12px; padding: 5px 10px; } .all-facts li { padding: 0 14px; } }
+
+/* 2026-12-05: more air around the group tiles and the filter bar (his ask: "fix the spacing in this section") */
+main.stk-page .cat-subs { padding-block: clamp(28px, 3.4vw, 44px) clamp(18px, 2vw, 26px); }
+main.stk-page .cat-subs__row { gap: 14px; padding: 2px 2px 8px; }
+main.stk-page .cat-sub { grid-template-columns: 56px auto; gap: 14px; padding: 10px 24px 10px 10px; }
+main.stk-page .cat-sub__img { width: 56px; height: 64px; }
+main.stk-page .cat-sub__txt { gap: 3px; }
+main.stk-page .shop-bar { padding: 16px 0; gap: 20px; }
+main.stk-page .shop-cats { gap: 10px; padding: 2px 2px 5px; }
+main.stk-page .shop-cats .chip { min-height: 42px; padding: 0 18px; }
+main.stk-page .cat-bar__left { gap: 22px; }
+main.stk-page .cat-bar__right { gap: 20px; }
+main.stk-page .cat-grid, main.stk-page .shop-bar + .shop-subs + .pgrid { padding-top: 32px; }
+@media (max-width: 900px) {
+  main.stk-page .cat-bar__left { gap: 12px; }
+  main.stk-page .shop-bar { padding: 14px 0; gap: 12px; }
+  main.stk-page .cat-sub { padding: 8px 18px 8px 8px; gap: 12px; }
+  main.stk-page .cat-subs__row { gap: 10px; }
+}
+/* on a wide screen the tiles share one row in equal widths (a long name goes onto two lines) instead of being cut at the edge */
+@media (min-width: 1320px) {
+  main.stk-page .cat-subs__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; overflow: visible; }
+  main.stk-page .cat-sub { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 10px 14px 10px 10px; }
+  main.stk-page .cat-sub__img { width: 52px; height: 60px; }
+  main.stk-page .cat-sub__txt { min-width: 0; }
+  main.stk-page .cat-sub__txt strong { white-space: normal; text-wrap: balance; line-height: 1.15; }
+  main.stk-page .cat-sub__txt em { white-space: nowrap; }
+}
