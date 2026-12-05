@@ -1036,21 +1036,55 @@
       if (it.type === "art") return "Art" + (it.name ? ": " + it.name : " from our library");
       return "Your picture" + (it.name ? ": " + it.name : "");
     }
-    function downloadPdf() {
-      var old = document.title;
-      document.title = ((opts.brand || {}).name || "Order") + " order preview" + (st.designName ? " - " + st.designName : "") + " - " + product.title;
-      var back = function () { document.title = old; window.removeEventListener("afterprint", back); };
-      window.addEventListener("afterprint", back);
-      toast("Choose “Save as PDF” in the window that opens.");
-      setTimeout(function () { window.print(); }, 350);
+    /* The preview as one HTML file the customer keeps: pictures are packed inside it, so it opens anywhere. */
+    var PREVIEW_CSS = "*{box-sizing:border-box}body{margin:0;padding:32px 20px 48px;background:#f4f1ea;color:#111;font:15px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}" +
+      ".page{max-width:860px;margin:0 auto;padding:36px 40px;background:#fff;border:1.5px solid #111;border-radius:18px}" +
+      ".ls-prev>*{margin:0 0 28px}.ls-prev>*:last-child{margin-bottom:0}" +
+      ".ls-prev__printhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;margin-bottom:24px;border-bottom:2px solid #111;font-size:14px}.ls-prev__printhead strong{font-size:24px}" +
+      "h2,h3{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;margin:0;line-height:1.1}h2{font-size:34px}h3{font-size:20px}" +
+      ".t-muted{color:#6b6b6b}.t-micro{font-size:12px}.t-small{font-size:13px}.t-num{font-variant-numeric:tabular-nums}" +
+      ".ls-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 28px;padding:20px 22px;border:1.5px solid #111;border-radius:14px}.ls-fact{display:grid;gap:2px}" +
+      ".ls-prev__design{padding-top:22px;border-top:2px solid #111}.ls-prev__design>*{margin:0 0 20px}.ls-prev__design>*:last-child{margin-bottom:0}.ls-prev__design>h3{margin-bottom:10px}" +
+      ".ls-designhead{display:flex;align-items:baseline;gap:8px}" +
+      ".ls-prev__locs{border:1.5px solid #111;border-radius:12px;overflow:hidden}.ls-prev__row{display:grid;grid-template-columns:110px 120px 210px 1fr;gap:14px;padding:10px 14px;font-size:14px;border-top:1px solid #d9d5cc}.ls-prev__row.is-3{grid-template-columns:2fr 1fr 1fr}.ls-prev__row.is-head{border-top:0;background:#f4f1ea;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}" +
+      ".ls-prev__colour{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto 1fr;column-gap:28px;row-gap:12px;padding-top:20px;border-top:1px dashed #bdb8ad}" +
+      ".ls-prev__colourhead{grid-column:1;display:flex;align-items:center;gap:8px;font-size:17px}.ls-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);border:1px solid #111}" +
+      ".ls-prev__sizes{grid-column:1;display:flex;flex-wrap:wrap;align-content:start;gap:8px}.ls-prev__size{display:inline-flex;gap:6px;padding:4px 12px;border:1.5px solid #111;border-radius:999px;font-size:14px}" +
+      ".ls-mocks{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.ls-mock{margin:0;padding:8px;border:1.5px solid #111;border-radius:12px}.ls-mock svg{display:block;width:100%;height:auto}.ls-mock figcaption{padding:8px 4px 2px;font-size:13px}" +
+      ".tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff1cc;font-size:13px}.ls-prev__foot{padding-top:16px;border-top:1px solid #bdb8ad}" +
+      "@media(max-width:700px){.page{padding:22px 18px}.ls-facts{grid-template-columns:1fr 1fr}.ls-prev__row,.ls-prev__row.is-3{grid-template-columns:1fr 1fr}.ls-prev__row.is-head{display:none}.ls-prev__colour{grid-template-columns:1fr}.ls-mocks{grid-column:1;grid-row:auto}}" +
+      "@media print{body{padding:0;background:#fff}.page{border:0;padding:0;max-width:none}.ls-prev__colour,.ls-prev__locs,.ls-facts,.ls-mock{break-inside:avoid}}";
+    function asDataUrl(url) {
+      return fetch(url).then(function (r) { return r.blob(); }).then(function (b) { return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.onerror = function () { ok(url); }; fr.readAsDataURL(b); }); }).catch(function () { return url; });
+    }
+    function downloadPreview() {
+      var src = el.stepBody.querySelector(".ls-prev"); if (!src) return;
+      var node = src.cloneNode(true);
+      node.querySelectorAll(".ls-prev__actions, .t-eyebrow, .t-lead").forEach(function (x) { x.remove(); });
+      node.removeAttribute("style"); node.className = "ls-prev";
+      var imgs = [].slice.call(node.querySelectorAll("image")), urls = {};
+      imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) urls[new URL(u, location.href).href] = null; });
+      var list = Object.keys(urls);
+      toast("Making your preview…");
+      Promise.all(list.map(asDataUrl)).then(function (data) {
+        list.forEach(function (u, i) { urls[u] = data[i]; });
+        imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) im.setAttribute("href", urls[new URL(u, location.href).href]); });
+        var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+        var brand = (opts.brand || {}).name || "Order", title = brand + " order preview" + (st.designName ? " - " + st.designName : "") + " - " + product.title;
+        var fonts = [].slice.call(document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]')).map(function (l) { return '<link rel="stylesheet" href="' + esc(l.href) + '">'; }).join("");
+        var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + fonts + "<style>" + PREVIEW_CSS + '</style></head><body><div class="page">' + node.outerHTML + "</div></body></html>";
+        var a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: title.replace(/[^A-Za-z0-9 _-]/g, "").replace(/[\s-]+/g, "-").toLowerCase() + ".html" });
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+        toast("Preview downloaded. Open the file in any browser.");
+      });
     }
     function stepPreview() {
       var q = quote(), many = q.groups.length > 1, d = P.delivery(pricing), wrap = h("div", { class: "ls-step ls-prev" });
       var today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
       wrap.appendChild(h("div", { class: "ls-prev__printhead" }, [h("strong", { text: (opts.brand || {}).name || "" }), h("span", { text: "Order preview · " + today })]));
-      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 3 of 4" }), h("h2", { class: "t-h1", text: "Check your order" }), h("p", { class: "t-lead", text: "Everything you chose, on one page. Check it, then download it as a PDF to keep or share." })]));
+      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 3 of 4" }), h("h2", { class: "t-h1", text: "Check your order" }), h("p", { class: "t-lead", text: "Everything you chose, on one page. Check it, then download it to keep or share." })]));
       wrap.appendChild(h("div", { class: "ls-prev__actions" }, [
-        h("button", { class: "btn btn--white", html: icon("save", 18) + "<span>Download preview as PDF</span>", onclick: downloadPdf }),
+        h("button", { class: "btn btn--white", html: icon("save", 18) + "<span>Download preview</span>", onclick: downloadPreview }),
         h("button", { class: "btn btn--accent", html: "<span>See my price</span>" + icon("arrow", 18), onclick: next }),
         h("button", { class: "btn btn--ghost", text: "Edit the design", onclick: function () { go("design"); } }),
         h("button", { class: "btn btn--ghost", text: "Change sizes", onclick: function () { go("quantity"); } })
