@@ -1054,8 +1054,19 @@
       ".ls-prev__sizes{grid-column:1;display:flex;flex-wrap:wrap;align-content:start;gap:8px}.ls-prev__size{display:inline-flex;gap:6px;padding:4px 12px;border:1.5px solid #111;border-radius:999px;font-size:14px}" +
       ".ls-mocks{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.ls-mock{margin:0;padding:8px;border:1.5px solid #111;border-radius:12px}.ls-mock svg{display:block;width:100%;height:auto}.ls-mock figcaption{padding:8px 4px 2px;font-size:13px}" +
       ".tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff1cc;font-size:13px}.ls-prev__foot{padding-top:16px;border-top:1px solid #bdb8ad}" +
-      "@media(max-width:700px){.page{padding:22px 18px}.ls-facts{grid-template-columns:1fr 1fr}.ls-prev__row,.ls-prev__row.is-3{grid-template-columns:1fr 1fr}.ls-prev__row.is-head{display:none}.ls-prev__colour{grid-template-columns:1fr}.ls-mocks{grid-column:1;grid-row:auto}}" +
-      "@media print{body{padding:0;background:#fff}.page{border:0;padding:0;max-width:none}.ls-prev__colour,.ls-prev__locs,.ls-facts,.ls-mock{break-inside:avoid}}";
+      ".contact{display:grid;grid-template-columns:132px 1fr;gap:28px;align-items:center;padding:22px;border:1.5px solid #111;border-radius:14px;background:#f4f1ea}.contact__qr{display:grid;gap:6px;justify-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.contact__qr svg{display:block;width:132px;height:132px;border-radius:8px}" +
+      ".contact h3{margin-bottom:12px}.contact__list{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin:0}.contact__list div{display:grid;gap:1px}.contact__list dt{font-size:12px;color:#6b6b6b}.contact__list dd{margin:0;font-weight:700;word-break:break-word}.contact a{color:inherit}" +
+      "@media(max-width:700px){.contact{grid-template-columns:1fr;justify-items:start}.contact__list{grid-template-columns:1fr}.page{padding:22px 18px}.ls-facts{grid-template-columns:1fr 1fr}.ls-prev__row,.ls-prev__row.is-3{grid-template-columns:1fr 1fr}.ls-prev__row.is-head{display:none}.ls-prev__colour{grid-template-columns:1fr}.ls-mocks{grid-column:1;grid-row:auto}}" +
+      "@media print{body{padding:0;background:#fff}.page{border:0;padding:0;max-width:none}.ls-prev__colour,.ls-prev__locs,.ls-facts,.ls-mock,.contact{break-inside:avoid}}";
+    /* the shop's own details, closing the downloaded preview: QR code to the website, phone, WhatsApp, email, social names */
+    function contactBlock(qrSvg) {
+      var B = opts.brand || {}, esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+      function row(label, text, href) { return text ? "<div><dt>" + esc(label) + "</dt><dd>" + (href ? '<a href="' + esc(href) + '">' + esc(text) + "</a>" : esc(text)) + "</dd></div>" : ""; }
+      var rows = row("Website", B.website, B.websiteUrl) + row("Phone", B.phone, B.tel ? "tel:" + B.tel : "") + row("WhatsApp", B.whatsappShown || (B.whatsapp ? "+" + B.whatsapp : ""), B.whatsapp ? "https://wa.me/" + B.whatsapp : "") + row("Email", B.email, B.email ? "mailto:" + B.email : "");
+      (B.social || []).forEach(function (x) { rows += row(x.name, x.handle, x.url); });
+      if (!rows) return "";
+      return '<section class="contact">' + (qrSvg ? '<div class="contact__qr">' + qrSvg + "<span>Scan for our website</span></div>" : "<div></div>") + "<div><h3>Questions about this order? Talk to " + esc(B.name || "us") + '</h3><dl class="contact__list">' + rows + "</dl></div></section>";
+    }
     function asDataUrl(url) {
       return fetch(url).then(function (r) { return r.blob(); }).then(function (b) { return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.onerror = function () { ok(url); }; fr.readAsDataURL(b); }); }).catch(function () { return url; });
     }
@@ -1068,13 +1079,15 @@
       imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) urls[new URL(u, location.href).href] = null; });
       var list = Object.keys(urls);
       toast("Making your preview…");
-      Promise.all(list.map(asDataUrl)).then(function (data) {
+      var qrUrl = (opts.brand || {}).qr, getQr = qrUrl ? fetch(qrUrl).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { return t.indexOf("<svg") >= 0 ? t.slice(t.indexOf("<svg")) : ""; }).catch(function () { return ""; }) : Promise.resolve("");
+      Promise.all([getQr].concat(list.map(asDataUrl))).then(function (data) {
+        var qrSvg = data.shift();
         list.forEach(function (u, i) { urls[u] = data[i]; });
         imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) im.setAttribute("href", urls[new URL(u, location.href).href]); });
         var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
         var brand = (opts.brand || {}).name || "Order", title = brand + " order preview" + (st.designName ? " - " + st.designName : "") + " - " + product.title;
         var fonts = [].slice.call(document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]')).map(function (l) { return '<link rel="stylesheet" href="' + esc(l.href) + '">'; }).join("");
-        var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + fonts + "<style>" + PREVIEW_CSS + '</style></head><body><div class="page">' + node.outerHTML + "</div></body></html>";
+        var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + fonts + "<style>" + PREVIEW_CSS + '</style></head><body><div class="page">' + node.outerHTML.replace(/<\/div>\s*$/, contactBlock(qrSvg) + "</div>") + "</div></body></html>";
         var a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: title.replace(/[^A-Za-z0-9 _-]/g, "").replace(/[\s-]+/g, "-").toLowerCase() + ".html" });
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
         toast("Preview downloaded. Open the file in any browser.");

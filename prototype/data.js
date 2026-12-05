@@ -10,7 +10,18 @@ window.LEV_DATA = {
     phone: "020 7946 0123",
     tel: "+442079460123",
     whatsapp: "442079460123",
-    email: "hello@yourdomain.co.uk"
+    email: "hello@yourdomain.co.uk",
+    /* Placeholders until the business has its own address and accounts.
+       The QR picture is made from websiteUrl: when that changes, remake theme/assets/site-qr.svg (README "Contact block"). */
+    website: "azikhanking999.github.io/inkfold-preview",
+    websiteUrl: "https://azikhanking999.github.io/inkfold-preview/",
+    whatsappShown: "+44 20 7946 0123",
+    qr: "../theme/assets/site-qr.svg",
+    social: [
+      { name: "Instagram", handle: "@yourhandle" },
+      { name: "Facebook", handle: "@yourhandle" },
+      { name: "TikTok", handle: "@yourhandle" }
+    ]
   },
   index: "../catalog/index.json",
   pricing: "../config/pricing.json",
