@@ -1,4 +1,4 @@
-/* design studio. Reads tokens from lev-base.css. */
+/* Design studio. Reads tokens from lev-base.css. */
 
 .ls { display: grid; grid-template-rows: auto 1fr; height: 100dvh; background: var(--paper); overflow: hidden; }
 .ls[data-step="quantity"], .ls[data-step="review"] { height: auto; min-height: 100dvh; overflow: visible; }
@@ -191,7 +191,7 @@
   .ls-sum { position: static; }
 }
 
-/* ---- Studio polish (2026-11-14): pattern behind the studio, the item on a white board, calm motion ---- */
+/* ---- Studio polish (2026-11-14): the owner's pattern behind the studio, the item on a white board, calm motion ---- */
 .ls-stage { background: #fff; }
 .ls-stepbody { background: var(--paper); min-height: calc(100dvh - 64px); }
 .ls-canvas { padding: 26px 22px 20px; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
@@ -289,3 +289,15 @@
   .ls-top .btn--accent svg { width: 15px; height: 15px; }
 }
 @media (max-width: 350px) { .ls-steps li + li::before { display: none; } .ls-top .btn--accent svg { display: none; } }
+
+/* same design or its own (asked when a colour is added) */
+.ls-designnote { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; color: var(--ink-2); }
+.ls-choice { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; width: 100%; padding: 10px 14px 10px 10px; text-align: left; background: #fff; border: 1.5px solid var(--ink); border-radius: var(--r-md, 14px); cursor: pointer; transition: transform var(--d-fast, 0.15s) var(--ease-out, ease), box-shadow var(--d-fast, 0.15s) var(--ease-out, ease); }
+.ls-choice:hover, .ls-choice:focus-visible { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--ink); outline: none; }
+.ls-choice.is-on { background: var(--accent-soft, #fff1e9); }
+.ls-choice__pic { display: grid; place-items: center; width: 64px; height: 80px; overflow: hidden; border-radius: 10px; background: #f4f1ea; }
+.ls-choice__pic .ls-static { width: 100%; height: 100%; }
+.ls-choice__blank { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px dashed var(--ink); border-radius: 50%; }
+.ls-choice__txt { display: grid; gap: 2px; }
+.ls-designhead { display: flex; align-items: baseline; gap: 8px; }
+.ls-line.is-head:first-child { padding-top: 0; border-top: 0; }

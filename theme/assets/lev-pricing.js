@@ -54,6 +54,8 @@
        upcharges   { "2XL": 2.13, "3XL": 3.54 }
        locations   [ { key: "front", label: "Front", tier: "m" } ]
        addons      [ "puff" ]  (embroidery add-ons, charged per piece)
+       discountQty number, optional: pieces in the whole order, when this quote is one
+                   design of several (the bulk discount then counts them all)
   */
   function quote(cfg, input) {
     var sizes = input.sizes || {};
@@ -91,7 +93,8 @@
     });
 
     var blank = Number(input.blank) || 0;
-    var tier = tierForQty(cfg, qty);
+    var dq = Math.max(qty, parseInt(input.discountQty, 10) || 0);
+    var tier = tierForQty(cfg, dq);
     var rules = cfg.discountAppliesTo || { blank: true, decoration: true };
     var factor = 1 - tier.pct / 100;
     var unitBefore = round2(blank + deco);
@@ -105,7 +108,7 @@
     if (tier.next) {
       var nf = 1 - tier.next.pct / 100;
       var nUnit = round2((rules.blank ? blank * nf : blank) + (rules.decoration ? deco * nf : deco));
-      nextTier = { from: tier.next.from, pct: tier.next.pct, add: tier.next.from - qty, unit: nUnit };
+      nextTier = { from: tier.next.from, pct: tier.next.pct, add: tier.next.from - dq, unit: nUnit };
     }
 
     return {

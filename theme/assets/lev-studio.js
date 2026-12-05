@@ -113,7 +113,9 @@
       colours: [firstColour.code],
       colour: firstColour.code,
       view: product.views[0].key,
-      items: {},
+      items: {},          // the main design
+      extra: {},          // more designs, by id, when a colour gets its own
+      use: {},            // colour code -> id in extra (missing = the main design)
       sel: null,
       panel: window.matchMedia("(max-width: 900px)").matches ? null : "product",
       sizes: {},
@@ -148,7 +150,26 @@
     /* ---------- lookups ---------- */
     function viewCfg(key) { key = key || st.view; for (var i = 0; i < product.views.length; i++) if (product.views[i].key === key) return product.views[i]; }
     function colourCfg(code) { code = code || st.colour; for (var i = 0; i < product.colours.length; i++) if (product.colours[i].code === code) return product.colours[i]; }
-    function items(key) { return st.items[key || st.view]; }
+    function designId(code) { var id = st.use[code || st.colour]; return id && st.extra[id] ? id : "main"; }
+    function designFor(code) { var id = designId(code); return id === "main" ? st.items : st.extra[id]; }
+    function items(key, code) { return designFor(code)[key || st.view]; }
+    function blankDesign() { var d = {}; product.views.forEach(function (v) { d[v.key] = []; }); return d; }
+    /* colours grouped by the design they carry, in the order the colours were added */
+    function designGroups() {
+      var out = [], at = {};
+      st.colours.forEach(function (c) { var id = designId(c); if (at[id] == null) { at[id] = out.length; out.push({ id: id, colours: [] }); } out[at[id]].colours.push(c); });
+      return out;
+    }
+    function colourNames(codes) { var n = codes.map(function (c) { return colourCfg(c).name; }); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; }
+    /* drop designs no colour uses; if nothing uses the main design, the first colour's design becomes the main one */
+    function tidyDesigns() {
+      var k; for (k in st.use) if (st.colours.indexOf(k) < 0 || !st.extra[st.use[k]]) delete st.use[k];
+      var used = {}; st.colours.forEach(function (c) { used[designId(c)] = true; });
+      if (!used.main && st.colours.length) { var id = st.use[st.colours[0]]; st.items = st.extra[id]; for (k in st.use) if (st.use[k] === id) delete st.use[k]; delete used[id]; }
+      for (k in st.extra) if (!used[k]) delete st.extra[k];
+    }
+    function setDesign(code, id) { if (id === "main") delete st.use[code]; else { if (id === "new") { id = "d" + uid(); st.extra[id] = blankDesign(); } st.use[code] = id; } tidyDesigns(); }
+    function showColour(code) { st.colour = code; st.sel = null; clearNodes(); }
     function selected() { var l = items(); for (var i = 0; i < l.length; i++) if (l[i].id === st.sel) return l[i]; return null; }
     function geom(v, colourCode) {
       // Sleeves are shown on a model, who stands a little differently in each
@@ -165,7 +186,7 @@
     function inkDefault() { return colourCfg().dark ? "#ffffff" : "#000000"; }
 
     /* ---------- history ---------- */
-    function snapshot() { return JSON.stringify({ items: st.items, method: st.method, names: st.names }); }
+    function snapshot() { return JSON.stringify({ items: st.items, extra: st.extra, use: st.use, method: st.method, names: st.names }); }
     function commit() {
       var snap = snapshot();
       if (hist[histAt] === snap) return;
@@ -175,7 +196,7 @@
     }
     function restore(snap) {
       var d = JSON.parse(snap);
-      st.items = d.items; st.method = d.method; st.names = d.names; st.sel = null;
+      st.items = d.items; st.extra = d.extra || {}; st.use = d.use || {}; st.method = d.method; st.names = d.names; st.sel = null;
       clearNodes(); renderAll(); persist();
     }
     function undo() { if (histAt > 0) restore(hist[--histAt]); }
@@ -185,7 +206,7 @@
 
     function persist() {
       try {
-        localStorage.setItem(storeKey, JSON.stringify({ v: 1, at: Date.now(), items: st.items, method: st.method, colours: st.colours, colour: st.colour, sizes: st.sizes, names: st.names, notes: st.notes, designName: st.designName, email: st.email, unlocked: st.unlocked }));
+        localStorage.setItem(storeKey, JSON.stringify({ v: 1, at: Date.now(), items: st.items, extra: st.extra, use: st.use, method: st.method, colours: st.colours, colour: st.colour, sizes: st.sizes, names: st.names, notes: st.notes, designName: st.designName, email: st.email, unlocked: st.unlocked }));
       } catch (e) { /* storage full (large pictures): the design still lives in this tab */ }
     }
     function loadSaved() {
@@ -198,6 +219,7 @@
         st.items = d.items; st.method = product.methods.indexOf(d.method) >= 0 ? d.method : st.method;
         var ok = (d.colours || []).filter(function (c) { var cc = colourCfg(c); return cc && cc.designable; });
         if (ok.length && !opts.colour) { st.colours = ok; st.colour = ok.indexOf(d.colour) >= 0 ? d.colour : ok[0]; }
+        if (d.extra && d.use) { for (var id in d.extra) { product.views.forEach(function (v) { d.extra[id][v.key] = d.extra[id][v.key] || []; }); } st.extra = d.extra; st.use = d.use; tidyDesigns(); }
         st.sizes = d.sizes || {}; st.names = d.names || st.names; st.notes = d.notes || ""; st.designName = d.designName || ""; st.email = d.email || ""; st.unlocked = !!d.unlocked;
         return true;
       } catch (e) { return false; }
@@ -255,21 +277,21 @@
       var a = (it.rot || 0) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
       return [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]].map(function (p) { return [it.x + p[0] * c - p[1] * sn, it.y + p[0] * sn + p[1] * c]; });
     }
-    function viewBounds(key) {
-      var list = items(key); if (!list.length) return null;
-      var g = geom(viewCfg(key)), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, out = false;
+    function viewBounds(key, code) {
+      var list = items(key, code); if (!list.length) return null;
+      var g = geom(viewCfg(key), code), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, out = false;
       list.forEach(function (it) { corners(it).forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); });
       if (x0 < -1 || y0 < -1 || x1 > g.W + 1 || y1 > g.H + 1) out = true;
       x0 = clamp(x0, 0, g.W); x1 = clamp(x1, 0, g.W); y0 = clamp(y0, 0, g.H); y1 = clamp(y1, 0, g.H);
       return { w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0), out: out };
     }
-    function locationInfo(key) {
-      var b = viewBounds(key); if (!b) return null;
+    function locationInfo(key, code) {
+      var b = viewBounds(key, code); if (!b) return null;
       var v = viewCfg(key), tiers = pricing.methods[st.method].tiers;
       var t = P.tierForSize(pricing, st.method, b.w / U, b.h / U, v.maxTier) || tiers[tiers.length - 1];
       return { key: key, label: v.label, tier: t.key, tierLabel: t.label, size: t.size, wIn: b.w / U, hIn: b.h / U, out: b.out };
     }
-    function locations() { return product.views.map(function (v) { return locationInfo(v.key); }).filter(Boolean); }
+    function locations(code) { return product.views.map(function (v) { return locationInfo(v.key, code); }).filter(Boolean); }
 
     /* ---------- stage ---------- */
     function clearNodes() { for (var k in nodes) { nodes[k].remove(); } nodes = {}; }
@@ -437,7 +459,7 @@
     }
     function removeSel() {
       var it = selected(); if (!it) return;
-      st.items[st.view] = items().filter(function (x) { return x.id !== it.id; });
+      designFor()[st.view] = items().filter(function (x) { return x.id !== it.id; });
       st.sel = null; renderStage(); renderPanel(); commit();
     }
     function duplicateSel() {
@@ -517,8 +539,9 @@
       var grid = h("div", { class: "ls-swatches" });
       designable.forEach(function (c) {
         grid.appendChild(h("button", { class: "swatch" + (c.code === st.colour ? " is-on" : "") + (c.dark ? "" : " is-light"), style: { "--c": c.hex }, title: c.name, "aria-label": c.name, onclick: function () {
-          var i = st.colours.indexOf(st.colour); if (st.colours.indexOf(c.code) < 0) st.colours[i] = c.code; st.colour = c.code;
-          retintForGarment(); renderAll(); persist();
+          var i = st.colours.indexOf(st.colour), old = st.colour;
+          if (st.colours.indexOf(c.code) < 0) { st.colours[i] = c.code; if (st.use[old]) { st.use[c.code] = st.use[old]; delete st.use[old]; } if (st.sizes[old]) { st.sizes[c.code] = st.sizes[old]; delete st.sizes[old]; } }
+          showColour(c.code); retintForGarment(); renderAll(); persist();
         } }));
       });
       box.appendChild(grid);
@@ -528,15 +551,20 @@
         st.colours.forEach(function (code) {
           var c = colourCfg(code);
           chips.appendChild(h("span", { class: "chip" + (code === st.colour ? " is-on" : "") }, [
-            h("button", { class: "ls-chipbtn", onclick: function () { st.colour = code; renderAll(); } }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), c.name]),
-            h("button", { class: "ls-chipx", "aria-label": "Remove " + c.name, html: icon("close", 14), onclick: function () { st.colours = st.colours.filter(function (x) { return x !== code; }); delete st.sizes[code]; if (st.colour === code) st.colour = st.colours[0]; renderAll(); persist(); } })
+            h("button", { class: "ls-chipbtn", onclick: function () { showColour(code); renderAll(); } }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), c.name]),
+            h("button", { class: "ls-chipx", "aria-label": "Remove " + c.name, html: icon("close", 14), onclick: function () { st.colours = st.colours.filter(function (x) { return x !== code; }); delete st.sizes[code]; tidyDesigns(); showColour(st.colour === code ? st.colours[0] : st.colour); renderAll(); commit(); persist(); } })
           ]));
         });
         box.appendChild(chips);
+        var groups = designGroups(), mine = groups.filter(function (g) { return g.colours.indexOf(st.colour) >= 0; })[0];
+        box.appendChild(h("div", { class: "ls-designnote" }, [
+          h("span", { class: "t-small", text: groups.length === 1 ? "One design on all " + st.colours.length + " colours." : mine.colours.length > 1 ? "Same design on " + colourNames(mine.colours) + "." : col.name + " has its own design." }),
+          h("button", { class: "ls-link", text: "Change", onclick: function () { designChoice(st.colour, false); } })
+        ]));
       }
       box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", html: icon("plus", 16) + "Add another colour", onclick: function () {
         var next = designable.filter(function (c) { return st.colours.indexOf(c.code) < 0; })[0]; if (!next) return;
-        st.colours.push(next.code); st.colour = next.code; renderAll(); persist(); toast("Pick the second colour above. The same design goes on both.");
+        designChoice(next.code, true);
       } }));
 
       box.appendChild(h("div", { class: "ls-label", text: "How we decorate it" }));
@@ -733,7 +761,7 @@
           : { type: "text", nn: "number", font: "Graduate", size: Math.round(Math.min(800, g.H * 0.44)), colour: inkDefault(), arc: 0, spacing: 0, outline: "", outlineW: 0, y: g.H * 0.44 });
         ensureFont("Graduate", function () { renderStage(); });
       } else if (!on && cur[part]) {
-        var vk = cur[part + "View"]; st.items[vk] = items(vk).filter(function (x) { return x !== cur[part]; }); st.sel = null; commit();
+        var vk = cur[part + "View"]; designFor()[vk] = items(vk).filter(function (x) { return x !== cur[part]; }); st.sel = null; commit();
       }
       st.names.on = !!(nnItems().name || nnItems().number);
       renderAll();
@@ -784,6 +812,41 @@
     function renderRail() {
       el.rail.querySelectorAll("button").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-panel") === st.panel && st.step === "design"); });
     }
+    /* Same design or its own? Asked when a colour is added, and again from "Change" under the colour list. */
+    function designChoice(code, adding) {
+      var c = colourCfg(code), groups = designGroups().map(function (g) { return { id: g.id, colours: g.colours.filter(function (x) { return x !== code; }) }; }).filter(function (g) { return g.colours.length; });
+      var now = adding ? null : designId(code), alone = !adding && designGroups().filter(function (g) { return g.id === now; })[0].colours.length === 1;
+      var modal = h("div", { class: "modal", onclick: function (e) { if (e.target === modal) modal.remove(); } });
+      function pick(id) {
+        modal.remove();
+        if (adding) st.colours.push(code);
+        setDesign(code, id); showColour(code);
+        if (id !== "new") retintForGarment();
+        renderAll(); commit(); persist();
+        toast(id === "new" ? (adding ? "Pick the colour above, then design it. It starts blank." : c.name + " now has its own blank design.") : (adding ? "Pick the colour above. The same design goes on it." : c.name + " now carries the shared design."));
+      }
+      function option(id, title, note, g) {
+        var b = h("button", { class: "ls-choice" + (id === now ? " is-on" : ""), type: "button", onclick: function () { if (id === now) { modal.remove(); return; } pick(id); } }, [
+          h("span", { class: "ls-choice__pic" }, g ? [staticView(product.views[0].key, g.colours[0], "c" + g.id)] : [h("span", { class: "ls-choice__blank", html: icon("plus", 22) })]),
+          h("span", { class: "ls-choice__txt" }, [h("strong", { text: title }), h("span", { class: "t-small t-muted", text: note })])
+        ]);
+        return b;
+      }
+      var kids = [
+        h("div", { class: "t-eyebrow", text: adding ? "Adding a colour" : c.name }),
+        h("h2", { class: "t-h2", text: adding ? "Same design, or a different one?" : "Which design goes on " + c.name + "?" }),
+        h("p", { class: "t-small t-muted", text: adding ? "Choose what goes on the new colour. You can change this later." : alone ? "If you switch, the design made only for " + c.name + " is removed." : "You can change this at any time." })
+      ];
+      groups.forEach(function (g) {
+        kids.push(option(g.id, groups.length === 1 && adding ? "Same design as my other colour" + (g.colours.length > 1 ? "s" : "") : "Same design as " + colourNames(g.colours), "One design, printed on " + (g.colours.length > 1 ? "all of them" : "both") + ". Edit it once and every colour updates.", g));
+      });
+      if (!alone) kids.push(option("new", "Different design for this colour", "Design this colour on its own, starting from a blank item. It has its own print setup.", null));
+      else kids.push(option(now, c.name + " keeps its own design", "Leave it as it is.", { id: now, colours: [code] }));
+      kids.push(h("button", { class: "btn btn--ghost btn--block", type: "button", text: "Cancel", onclick: function () { modal.remove(); } }));
+      modal.appendChild(h("div", { class: "modal__box stack", role: "dialog", "aria-modal": "true" }, kids));
+      document.body.appendChild(modal);
+      var first = modal.querySelector(".ls-choice"); if (first) first.focus();
+    }
     function retintForGarment() {
       // when the garment flips between light and dark, keep pure black/white art readable
       var want = inkDefault(), other = want === "#ffffff" ? "#000000" : "#ffffff";
@@ -811,7 +874,7 @@
       if (g.mirrorX != null) im.setAttribute("transform", "translate(" + g.mirrorX + " 0) scale(-1 1)");
       svg.appendChild(im);
       var layer = s("g", { "clip-path": "url(#" + cid + ")" });
-      items(key).forEach(function (it) { layer.appendChild(s("g", { transform: itemTransform(it) }, [buildInner(it, "-" + (suffix || "s") + key)])); });
+      items(key, colourCode).forEach(function (it) { layer.appendChild(s("g", { transform: itemTransform(it) }, [buildInner(it, "-" + (suffix || "s") + key)])); });
       svg.appendChild(s("g", { transform: "translate(" + g.ax + " " + g.ay + ") scale(" + g.sx + " " + g.sy + ")" }, [layer]));
       return svg;
     }
@@ -841,7 +904,24 @@
     /* ---------- quantity + review ---------- */
     function totalQty() { var n = 0; st.colours.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) n += parseInt(z[k], 10) || 0; }); return n; }
     function mergedSizes() { var out = {}; st.colours.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) out[k] = (out[k] || 0) + (parseInt(z[k], 10) || 0); }); return out; }
-    function quote() { return P.quote(pricing, { blank: product.price, method: st.method, sizes: mergedSizes(), upcharges: product.upcharges, locations: locations(), min: product.min }); }
+    function sizesOf(codes) { var out = {}; codes.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) out[k] = (out[k] || 0) + (parseInt(z[k], 10) || 0); }); return out; }
+    /* One price for the whole order. Every design is priced by its own print locations and
+       carries its own setup; the bulk discount counts all the pieces in the order together. */
+    function quote() {
+      var groups = designGroups(), all = totalQty();
+      groups.forEach(function (g) { g.locations = locations(g.colours[0]); g.quote = P.quote(pricing, { blank: product.price, method: st.method, sizes: sizesOf(g.colours), upcharges: product.upcharges, locations: g.locations, min: product.min, discountQty: all }); });
+      var q;
+      if (groups.length === 1) q = groups[0].quote;
+      else {
+        var f = groups[0].quote, sum = function (k) { return P.round2(groups.reduce(function (n, g) { return n + g.quote[k]; }, 0)); };
+        q = { qty: all, min: f.min, meetsMin: all >= f.min, method: f.method, blank: f.blank, discountPct: f.discountPct, unit: null, goods: sum("goods"), setup: sum("setup"), upcharge: sum("upcharge"), total: sum("total"), listTotal: sum("listTotal"), locations: [].concat.apply([], groups.map(function (g) { return g.quote.locations; })), addons: [], nextTier: f.nextTier ? { from: f.nextTier.from, pct: f.nextTier.pct, add: f.nextTier.add, unit: null } : null };
+        q.saved = P.round2(q.listTotal - q.total); q.perPiece = all ? P.round2(q.total / all) : 0;
+      }
+      q.groups = groups;
+      q.empty = groups.filter(function (g) { return !g.locations.length; });   // designs with nothing on them yet
+      return q;
+    }
+    function designLabel(code) { var gs = designGroups(); for (var i = 0; i < gs.length; i++) if (gs[i].colours.indexOf(code) >= 0) return "Design " + (i + 1); return ""; }
     function ladder(q) {
       var wrap = h("div", { class: "ls-ladder" });
       pricing.discountTiers.forEach(function (t, i) {
@@ -869,7 +949,7 @@
       st.colours.forEach(function (code) {
         var c = colourCfg(code); st.sizes[code] = st.sizes[code] || {};
         var card = h("div", { class: "ls-sizecard card" });
-        card.appendChild(h("div", { class: "ls-sizecard__head" }, [h("div", { class: "ls-thumb" }, [staticView(product.views[0].key, code, "q" + code)]), h("div", {}, [h("div", { class: "ls-prod__title", text: product.title }), h("div", { class: "t-small t-muted" }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), " " + c.name])])]));
+        card.appendChild(h("div", { class: "ls-sizecard__head" }, [h("div", { class: "ls-thumb" }, [staticView(product.views[0].key, code, "q" + code)]), h("div", {}, [h("div", { class: "ls-prod__title", text: product.title }), h("div", { class: "t-small t-muted" }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), " " + c.name + (designGroups().length > 1 ? " · " + designLabel(code) : "")])])]));
         var row = h("div", { class: "ls-sizes" });
         product.sizes.forEach(function (z) {
           row.appendChild(h("label", { class: "ls-size" }, [h("span", { text: z }), h("input", { class: "input t-num", type: "number", min: 0, max: 999, inputmode: "numeric", placeholder: "0", value: st.sizes[code][z] || "", oninput: function (e) { var n = clamp(parseInt(e.target.value, 10) || 0, 0, 999); if (n) st.sizes[code][z] = n; else delete st.sizes[code][z]; drawSide(); persist(); } }), h("em", { class: "t-micro t-num", text: product.upcharges[z] ? "+" + P.money(product.upcharges[z]) : "" })]));
@@ -886,29 +966,44 @@
       var q = quote(), wrap = h("div", { class: "ls-step" }), d = P.delivery(pricing);
       wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 3 of 3" }), h("h2", { class: "t-h1", text: st.designName ? "“" + st.designName + "” is ready" : "Your order" }), h("p", { class: "t-lead", text: "Check the preview and the price. We review every design by hand before it prints." })]));
       var grid = h("div", { class: "ls-step__grid" }), left = h("div", { class: "stack", style: { "--gap": "16px" } });
-      var mocks = h("div", { class: "ls-mocks" }), locs = locations(), shown = locs.length ? locs.map(function (l) { return l.key; }) : [product.views[0].key];
-      shown.forEach(function (key) { var l = locationInfo(key); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, st.colour, "r"), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in · " + l.tierLabel }) : null])])); });
-      left.appendChild(mocks);
+      var many = q.groups.length > 1;
+      q.groups.forEach(function (g, gi) {
+        var code = many ? g.colours[0] : st.colour, mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
+        if (many) left.appendChild(h("div", { class: "ls-designhead" }, [h("strong", { text: "Design " + (gi + 1) }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
+        shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm · " + l.tierLabel }) : null])])); });
+        left.appendChild(mocks);
+      });
       left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 8 cm below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
       left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
       var rows = h("div", { class: "ls-lines" });
       function line(a, b, cls) { rows.appendChild(h("div", { class: "ls-line " + (cls || "") }, [h("span", { text: a }), h("span", { class: "t-num", text: b })])); }
-      line(product.title + " × " + q.qty, P.money(q.blank) + " each");
-      q.locations.forEach(function (l) { line(l.label + " · " + l.tierLabel.toLowerCase() + " (" + l.size.toLowerCase() + ")", "+" + P.money(l.price) + " each"); });
-      if (q.discountPct) line("Bulk discount, " + q.qty + " pieces", "-" + q.discountPct + "%", "is-good");
-      line("Price per piece", P.money(q.unit), "is-strong");
-      line("Pieces", "× " + q.qty);
-      if (q.setup) line("One-time setup (" + q.locations.length + " location" + (q.locations.length === 1 ? "" : "s") + ")", P.money(q.setup));
+      if (!many) {
+        line(product.title + " × " + q.qty, P.money(q.blank) + " each");
+        q.locations.forEach(function (l) { line(l.label + " · " + l.tierLabel.toLowerCase() + " (" + l.size.toLowerCase() + ")", "+" + P.money(l.price) + " each"); });
+        if (q.discountPct) line("Bulk discount, " + q.qty + " pieces", "-" + q.discountPct + "%", "is-good");
+        line("Price per piece", P.money(q.unit), "is-strong");
+        line("Pieces", "× " + q.qty);
+      } else {
+        q.groups.forEach(function (g, gi) {
+          line("Design " + (gi + 1) + " · " + colourNames(g.colours), "× " + g.quote.qty, "is-strong is-head");
+          line(product.title, P.money(q.blank) + " each");
+          g.quote.locations.forEach(function (l) { line(l.label + " · " + l.tierLabel.toLowerCase() + " (" + l.size.toLowerCase() + ")", "+" + P.money(l.price) + " each"); });
+          line("Price per piece" + (q.discountPct ? " after discount" : ""), P.money(g.quote.unit));
+        });
+        if (q.discountPct) line("Bulk discount, " + q.qty + " pieces across all designs", "-" + q.discountPct + "%", "is-good");
+        line("Pieces", "× " + q.qty, "is-strong");
+      }
+      if (q.setup) line("One-time setup (" + q.locations.length + " location" + (q.locations.length === 1 ? "" : "s") + (many ? ", " + q.groups.length + " designs" : "") + ")", P.money(q.setup));
       if (q.upcharge) line("Larger sizes", P.money(q.upcharge));
       var side = h("aside", { class: "ls-sum card" }, [
-        h("div", { class: "ls-price" }, [h("span", { class: "t-eyebrow", text: "Total" }), h("strong", { class: "t-num", text: P.money(q.total) }), h("span", { class: "t-small t-muted t-num", text: P.money(q.perPiece) + " per piece, all in" })]),
+        h("div", { class: "ls-price" }, [h("span", { class: "t-eyebrow", text: "Total" }), h("strong", { class: "t-num", text: P.money(q.total) }), h("span", { class: "t-small t-muted t-num", text: P.money(q.perPiece) + (many ? " per piece on average, all in" : " per piece, all in") })]),
         q.saved > 0 ? h("p", { class: "tag tag--good", text: "You save " + P.money(q.saved) + " with the bulk discount" }) : null,
         rows,
         h("div", { class: "ls-deliver" }, [h("strong", { text: "Free standard delivery" }), h("span", { class: "t-num", text: "Arrives " + P.shortDate(d.earliest) + " – " + P.shortDate(d.latest) })]),
-        h("button", { class: "btn btn--accent btn--block btn--lg", disabled: !q.meetsMin || !q.locations.length, html: "<span>Add to cart</span>" + icon("arrow", 18), onclick: addToCart }),
-        !q.locations.length ? h("p", { class: "tag tag--warn", text: "Your design is empty. Go back and add text or art." }) : null,
+        h("button", { class: "btn btn--accent btn--block btn--lg", disabled: !q.meetsMin || !!q.empty.length, html: "<span>Add to cart</span>" + icon("arrow", 18), onclick: addToCart }),
+        q.empty.length ? h("p", { class: "tag tag--warn", text: many ? "The design for " + colourNames(q.empty[0].colours) + " is empty. Go back and add text or art." : "Your design is empty. Go back and add text or art." }) : null,
         h("button", { class: "btn btn--ghost btn--block", text: "Email me this quote", onclick: function () { toast(st.email ? "We'll send this quote to " + st.email + " once the store is connected." : "Save your design first so we know where to send it."); } }),
-        q.nextTier ? h("p", { class: "t-micro t-muted", text: "Tip: " + q.nextTier.add + " more pieces brings the price to " + P.money(q.nextTier.unit) + " each." }) : null
+        q.nextTier ? h("p", { class: "t-micro t-muted", text: "Tip: " + q.nextTier.add + " more pieces " + (q.nextTier.unit == null ? "takes " + Math.round(q.nextTier.pct) + "% off every piece." : "brings the price to " + P.money(q.nextTier.unit) + " each.") }) : null
       ]);
       grid.appendChild(left); grid.appendChild(side); wrap.appendChild(grid);
       return wrap;
@@ -935,7 +1030,7 @@
     }
     function cartPayload() {
       var q = quote();
-      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, notes: st.notes, colours: st.colours.map(function (c) { return { code: c, name: colourCfg(c).name, sizes: st.sizes[c] || {} }; }), locations: locations(), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
+      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, notes: st.notes, colours: st.colours.map(function (c) { return { code: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
     }
     function addToCart() {
       var payload = cartPayload();
@@ -949,7 +1044,14 @@
     }
     function go(step) {
       if (step === st.step) return;
-      if (step !== "design" && !locations().length) { toast("Add text or art first."); return; }
+      if (step !== "design") {
+        var blank = designGroups().filter(function (g) { return !locations(g.colours[0]).length; })[0];
+        if (blank) {
+          if (designGroups().length > 1) { st.step = "design"; showColour(blank.colours[0]); renderAll(); toast("Add text or art to the " + colourNames(blank.colours) + " design first."); }
+          else toast("Add text or art first.");
+          return;
+        }
+      }
       if (step === "review") {
         if (totalQty() < product.min) { st.step = "quantity"; renderAll(); toast("Enter at least " + product.min + " pieces."); return; }
         if (!st.unlocked) { gate(function () { st.step = "review"; st.sel = null; renderAll(); window.scrollTo(0, 0); }); return; }
@@ -981,8 +1083,8 @@
       el.views = h("div", { class: "ls-views" });
       var stageWrap = h("div", { class: "ls-stage" }, [
         h("div", { class: "ls-tools" }, [el.undo, el.redo, h("button", { class: "ls-iconbtn", title: "Start over", "aria-label": "Start over", html: icon("rotate", 20), onclick: function () {
-          if (!locations().length) return; if (!window.confirm("Clear the whole design and start over?")) return;
-          product.views.forEach(function (v) { st.items[v.key] = []; }); st.sel = null; st.names = { on: false, rows: [{ name: "", number: "", size: "" }] }; clearNodes(); renderAll(); commit();
+          if (!locations().length) return; if (!window.confirm("Clear this design and start over?")) return;
+          product.views.forEach(function (v) { designFor()[v.key] = []; }); st.sel = null; st.names = { on: false, rows: [{ name: "", number: "", size: "" }] }; clearNodes(); renderAll(); commit();
         } }), h("button", { class: "ls-iconbtn", title: "Zoom to the print area", "aria-label": "Zoom", html: icon("zoom", 20), onclick: function (e) { st.zoom = !st.zoom; e.currentTarget.classList.toggle("is-on", st.zoom); renderStage(); } })]),
         h("div", { class: "ls-canvas" }, [buildStage()]),
         el.views,
