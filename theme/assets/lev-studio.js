@@ -129,6 +129,7 @@
     product.views.forEach(function (v) { st.items[v.key] = []; });
     if (opts.panel && ["product", "text", "upload", "art", "names"].indexOf(opts.panel) >= 0) st.panel = opts.panel;
 
+    var STEPS = ["design", "quantity", "preview", "review"];
     var hist = [], histAt = -1;
     var nodes = {};          // id -> svg group on the live stage
     var el = {};             // named chrome elements
@@ -888,8 +889,8 @@
     }
     function renderChrome() {
       el.undo.disabled = histAt <= 0; el.redo.disabled = histAt >= hist.length - 1;
-      el.steps.querySelectorAll("button").forEach(function (b) { var k = b.getAttribute("data-step"); b.classList.toggle("is-on", k === st.step); b.classList.toggle("is-done", ["design", "quantity", "review"].indexOf(k) < ["design", "quantity", "review"].indexOf(st.step)); });
-      var label = st.step === "design" ? "Next: sizes" : st.step === "quantity" ? "See my price" : "Add to cart";
+      el.steps.querySelectorAll("button").forEach(function (b) { var k = b.getAttribute("data-step"); b.classList.toggle("is-on", k === st.step); b.classList.toggle("is-done", STEPS.indexOf(k) < STEPS.indexOf(st.step)); });
+      var label = st.step === "design" ? "Next: sizes" : st.step === "quantity" ? "Preview my order" : st.step === "preview" ? "See my price" : "Add to cart";
       el.next.querySelector("span").textContent = label;
       root.setAttribute("data-step", st.step);
       renderViews();
@@ -936,7 +937,7 @@
     }
     function stepQuantity() {
       var wrap = h("div", { class: "ls-step" });
-      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 2 of 3" }), h("h2", { class: "t-h1", text: "How many do you need?" }), h("p", { class: "t-lead", text: "Enter a quantity for each size. The more you order, the lower the price per piece." })]));
+      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 2 of 4" }), h("h2", { class: "t-h1", text: "How many do you need?" }), h("p", { class: "t-lead", text: "Enter a quantity for each size. The more you order, the lower the price per piece." })]));
       var grid = h("div", { class: "ls-step__grid" }), left = h("div", { class: "stack", style: { "--gap": "16px" } });
       var side = h("aside", { class: "ls-sum card" });
       function drawSide() {
@@ -946,7 +947,7 @@
           ladder(q),
           q.qty < product.min ? h("p", { class: "tag tag--warn", text: "Add " + (product.min - q.qty) + " more to reach the minimum of " + product.min }) :
             q.nextTier ? h("p", { class: "tag tag--accent", text: "Add " + q.nextTier.add + " more for " + Math.round(q.nextTier.pct) + "% off every piece" }) : h("p", { class: "tag tag--good", text: "You have our best bulk price" }),
-          h("button", { class: "btn btn--accent btn--block btn--lg", disabled: q.qty < product.min, html: "<span>See my price</span>" + icon("arrow", 18), onclick: next }),
+          h("button", { class: "btn btn--accent btn--block btn--lg", disabled: q.qty < product.min, html: "<span>Preview my order</span>" + icon("arrow", 18), onclick: next }),
           h("p", { class: "t-micro t-muted", text: "Free design check on every order. Nothing is charged at this step." })
         ]);
       }
@@ -968,7 +969,7 @@
     }
     function stepReview() {
       var q = quote(), wrap = h("div", { class: "ls-step" }), d = P.delivery(pricing);
-      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 3 of 3" }), h("h2", { class: "t-h1", text: st.designName ? "“" + st.designName + "” is ready" : "Your order" }), h("p", { class: "t-lead", text: "Check the preview and the price. We review every design by hand before it prints." })]));
+      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 4 of 4" }), h("h2", { class: "t-h1", text: st.designName ? "“" + st.designName + "” is ready" : "Your order" }), h("p", { class: "t-lead", text: "Check the preview and the price. We review every design by hand before it prints." })]));
       var grid = h("div", { class: "ls-step__grid" }), left = h("div", { class: "stack", style: { "--gap": "16px" } });
       var many = q.groups.length > 1;
       q.groups.forEach(function (g, gi) {
@@ -1013,9 +1014,79 @@
       grid.appendChild(left); grid.appendChild(side); wrap.appendChild(grid);
       return wrap;
     }
+    /* ---------- preview: the whole order on one page, printable as a PDF ---------- */
+    function describeItem(it) {
+      if (it.type === "text") return (it.nn ? (it.nn === "name" ? "Names (one per piece)" : "Numbers (one per piece)") : "Text: “" + String(it.text || "").replace(/\n/g, " / ") + "”") + (it.font ? " · " + it.font : "");
+      if (it.type === "art") return "Art" + (it.name ? ": " + it.name : " from our library");
+      return "Your picture" + (it.name ? ": " + it.name : "");
+    }
+    function downloadPdf() {
+      var old = document.title;
+      document.title = ((opts.brand || {}).name || "Order") + " order preview" + (st.designName ? " - " + st.designName : "") + " - " + product.title;
+      var back = function () { document.title = old; window.removeEventListener("afterprint", back); };
+      window.addEventListener("afterprint", back);
+      toast("Choose “Save as PDF” in the window that opens.");
+      setTimeout(function () { window.print(); }, 350);
+    }
+    function stepPreview() {
+      var q = quote(), many = q.groups.length > 1, d = P.delivery(pricing), wrap = h("div", { class: "ls-step ls-prev" });
+      var today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      wrap.appendChild(h("div", { class: "ls-prev__printhead" }, [h("strong", { text: (opts.brand || {}).name || "" }), h("span", { text: "Order preview · " + today })]));
+      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 3 of 4" }), h("h2", { class: "t-h1", text: "Check your order" }), h("p", { class: "t-lead", text: "Everything you chose, on one page. Check it, then download it as a PDF to keep or share." })]));
+      wrap.appendChild(h("div", { class: "ls-prev__actions" }, [
+        h("button", { class: "btn btn--white", html: icon("save", 18) + "<span>Download preview as PDF</span>", onclick: downloadPdf }),
+        h("button", { class: "btn btn--accent", html: "<span>See my price</span>" + icon("arrow", 18), onclick: next }),
+        h("button", { class: "btn btn--ghost", text: "Edit the design", onclick: function () { go("design"); } }),
+        h("button", { class: "btn btn--ghost", text: "Change sizes", onclick: function () { go("quantity"); } })
+      ]));
+      function fact(a, b) { return h("div", { class: "ls-fact" }, [h("span", { class: "t-micro t-muted", text: a }), h("strong", { text: b })]); }
+      var facts = h("div", { class: "ls-facts card" }, [
+        fact("Item", product.title), fact("Brand and code", product.brand + " · " + product.sku), fact("Decoration", pricing.methods[st.method].label),
+        fact("Colours", colourNames(st.colours)), fact("Pieces in total", String(q.qty)), fact("Designs", many ? q.groups.length + " different designs" : "One design" + (st.colours.length > 1 ? " on every colour" : "")),
+        st.designName ? fact("Design name", st.designName) : null, fact("Estimated delivery", P.shortDate(d.earliest) + " – " + P.shortDate(d.latest)), fact("Preview made", today)
+      ]);
+      wrap.appendChild(facts);
+      q.groups.forEach(function (g, gi) {
+        var sec = h("section", { class: "ls-prev__design card" });
+        sec.appendChild(h("div", { class: "ls-designhead" }, [h("h3", { class: "t-h3", text: many ? "Design " + (gi + 1) : "Your design" }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
+        var table = h("div", { class: "ls-prev__locs" });
+        table.appendChild(h("div", { class: "ls-prev__row is-head" }, [h("span", { text: "Print position" }), h("span", { text: "Print size" }), h("span", { text: "Price band" }), h("span", { text: "What is printed" })]));
+        g.locations.forEach(function (l) {
+          table.appendChild(h("div", { class: "ls-prev__row" }, [
+            h("strong", { text: l.label }), h("span", { class: "t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm" }),
+            h("span", { text: l.tierLabel + " (" + l.size.toLowerCase() + ")" }),
+            h("span", { text: items(l.key, g.colours[0]).map(describeItem).join("; ") + (l.out ? " (part of it sits outside the print area and will be cut off)" : "") })
+          ]));
+        });
+        sec.appendChild(table);
+        g.colours.forEach(function (code) {
+          var c = colourCfg(code), z = st.sizes[code] || {}, n = 0, chips = h("div", { class: "ls-prev__sizes" });
+          product.sizes.forEach(function (size) { var v = parseInt(z[size], 10) || 0; if (v) { n += v; chips.appendChild(h("span", { class: "ls-prev__size" }, [h("strong", { text: size }), h("span", { class: "t-num", text: "× " + v })])); } });
+          if (!n) chips.appendChild(h("span", { class: "tag tag--warn", text: "No sizes entered for this colour" }));
+          var mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
+          shown.forEach(function (key) { mocks.appendChild(h("figure", { class: "ls-mock" }, [staticView(key, code, "p" + code), h("figcaption", {}, [h("strong", { text: viewCfg(key).label })])])); });
+          sec.appendChild(h("div", { class: "ls-prev__colour" }, [
+            h("div", { class: "ls-prev__colourhead" }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), h("strong", { text: c.name }), h("span", { class: "t-small t-muted t-num", text: n + " piece" + (n === 1 ? "" : "s") })]),
+            chips, mocks
+          ]));
+        });
+        wrap.appendChild(sec);
+      });
+      if (st.names.on) {
+        var rows = st.names.rows.filter(function (r) { return r.name || r.number; }), nt = h("div", { class: "ls-prev__locs" });
+        nt.appendChild(h("div", { class: "ls-prev__row is-head is-3" }, [h("span", { text: "Name" }), h("span", { text: "Number" }), h("span", { text: "Size" })]));
+        rows.forEach(function (r) { nt.appendChild(h("div", { class: "ls-prev__row is-3" }, [h("strong", { text: r.name || "–" }), h("span", { class: "t-num", text: r.number || "–" }), h("span", { text: r.size || "–" })])); });
+        wrap.appendChild(h("section", { class: "ls-prev__design card" }, [h("h3", { class: "t-h3", text: "Names and numbers (" + rows.length + ")" }), rows.length ? nt : h("p", { class: "t-small t-muted", text: "The list is still empty." })]));
+      }
+      if (st.notes) wrap.appendChild(h("section", { class: "ls-prev__design card" }, [h("h3", { class: "t-h3", text: "Your notes for our art team" }), h("p", { text: st.notes })]));
+      if (printFiles.length) wrap.appendChild(h("section", { class: "ls-prev__design card" }, [h("h3", { class: "t-h3", text: "Print files you attached" }), h("p", { text: printFiles.map(function (f) { return f.name; }).join(", ") })]));
+      wrap.appendChild(h("p", { class: "t-small t-muted ls-prev__foot", text: "This is a preview, not the final proof. Colours on screen can differ a little from the printed item. We check every design by hand before it prints. The price is on the next step." }));
+      return wrap;
+    }
     function renderStepBody() {
       el.stepBody.innerHTML = "";
       if (st.step === "quantity") el.stepBody.appendChild(stepQuantity());
+      if (st.step === "preview") el.stepBody.appendChild(stepPreview());
       if (st.step === "review") el.stepBody.appendChild(stepReview());
     }
     function gate(then) {
@@ -1057,13 +1128,13 @@
           return;
         }
       }
-      if (step === "review") {
+      if (step === "review" || step === "preview") {
         if (totalQty() < product.min) { st.step = "quantity"; renderAll(); toast("Enter at least " + product.min + " pieces."); return; }
-        if (!st.unlocked) { gate(function () { st.step = "review"; st.sel = null; renderAll(); window.scrollTo(0, 0); }); return; }
+        if (step === "review" && !st.unlocked) { gate(function () { st.step = "review"; st.sel = null; renderAll(); window.scrollTo(0, 0); }); return; }
       }
       st.step = step; st.sel = null; renderAll(); window.scrollTo(0, 0);
     }
-    function next() { if (st.step === "design") go("quantity"); else if (st.step === "quantity") go("review"); else addToCart(); }
+    function next() { if (st.step === "design") go("quantity"); else if (st.step === "quantity") go("preview"); else if (st.step === "preview") go("review"); else addToCart(); }
 
     /* ---------- build the chrome ---------- */
     function build() {
@@ -1071,7 +1142,7 @@
       var rail = [["product", "Product"], ["text", "Text"], ["upload", "Upload"], ["art", "Art"], ["names", "Names"]];
       el.rail = h("nav", { class: "ls-rail", "aria-label": "Design tools" }, rail.map(function (r) { return h("button", { "data-panel": r[0], onclick: function () { if (st.step !== "design") { st.step = "design"; } openPanel(st.panel === r[0] && root.classList.contains("has-panel") ? null : r[0]); renderChrome(); renderStepBody(); }, html: icon(r[0] === "names" ? "names" : r[0], 24) + "<span>" + r[1] + "</span>" }); }));
       el.panel = h("aside", { class: "ls-panel", "aria-label": "Tool options" });
-      el.steps = h("ol", { class: "ls-steps" }, [["design", "Design"], ["quantity", "Sizes"], ["review", "Price"]].map(function (x, i) { return h("li", {}, [h("button", { "data-step": x[0], onclick: function () { go(x[0]); } }, [h("i", { text: i + 1 }), h("span", { text: x[1] })])]); }));
+      el.steps = h("ol", { class: "ls-steps" }, [["design", "Design"], ["quantity", "Sizes"], ["preview", "Preview"], ["review", "Price"]].map(function (x, i) { return h("li", {}, [h("button", { "data-step": x[0], onclick: function () { go(x[0]); } }, [h("i", { text: i + 1 }), h("span", { text: x[1] })])]); }));
       el.undo = h("button", { class: "ls-iconbtn", title: "Undo (Ctrl+Z)", "aria-label": "Undo", html: icon("undo", 20), onclick: undo });
       el.redo = h("button", { class: "ls-iconbtn", title: "Redo (Ctrl+Y)", "aria-label": "Redo", html: icon("redo", 20), onclick: redo });
       el.next = h("button", { class: "btn btn--accent", html: "<span>Next: sizes</span>" + icon("arrow", 18), onclick: next });
