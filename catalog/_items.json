@@ -274,10 +274,10 @@
       "sanmar": "3986",
       "kind": "youth-tee",
       "handle": "pc54y-youth-core-cotton-tee",
-      "title": "Youth Core Cotton Tee",
+      "title": "Kids Core Cotton Tee",
       "brand": "Port & Company",
       "category": "Shirts",
-      "sub": "Kids Shirts & Baby Onesies",
+      "sub": "Kids Shirts & Baby Bodysuits",
       "price": 7.38,
       "sizes": "XS-XL",
       "up2": 0,
@@ -286,7 +286,7 @@
         "dtf"
       ],
       "material": "100% Cotton",
-      "fit": "Youth",
+      "fit": "Kids",
       "tier": "Budget"
     },
     {
@@ -297,7 +297,7 @@
       "title": "Toddler Core Cotton Tee",
       "brand": "Port & Company",
       "category": "Shirts",
-      "sub": "Kids Shirts & Baby Onesies",
+      "sub": "Kids Shirts & Baby Bodysuits",
       "price": 6.42,
       "sizes": "2T-4T",
       "up2": 0,
@@ -317,7 +317,7 @@
       "title": "Infant Core Cotton Tee",
       "brand": "Port & Company",
       "category": "Shirts",
-      "sub": "Kids Shirts & Baby Onesies",
+      "sub": "Kids Shirts & Baby Bodysuits",
       "price": 5.49,
       "sizes": "06M-18M",
       "up2": 0,
@@ -356,7 +356,7 @@
       "sanmar": "4179",
       "kind": "crew",
       "handle": "core-fleece-crewneck-sweatshirt",
-      "title": "Core Fleece Crewneck Sweatshirt",
+      "title": "Core Fleece Crew Neck Sweatshirt",
       "brand": "Port & Company",
       "category": "Hoodies & Sweatshirts",
       "sub": "Sweatshirts",
@@ -398,7 +398,7 @@
       "sanmar": "80574",
       "kind": "youth-hoodie",
       "handle": "pc90yh-youth-core-fleece-pullover-hooded-sweatshirt",
-      "title": "Youth Core Fleece Pullover Hoodie",
+      "title": "Kids Core Fleece Pullover Hoodie",
       "brand": "Port & Company",
       "category": "Hoodies & Sweatshirts",
       "sub": "Kids Sweatshirts & Hoodies",
@@ -411,7 +411,7 @@
         "emb"
       ],
       "material": "Poly-Cotton Blend",
-      "fit": "Youth",
+      "fit": "Kids",
       "tier": "Budget"
     },
     {
@@ -419,7 +419,7 @@
       "sanmar": "80573",
       "kind": "youth-crew",
       "handle": "pc90y-youth-core-fleece-crewneck-sweatshirt",
-      "title": "Youth Core Fleece Crewneck Sweatshirt",
+      "title": "Kids Core Fleece Crew Neck Sweatshirt",
       "brand": "Port & Company",
       "category": "Hoodies & Sweatshirts",
       "sub": "Kids Sweatshirts & Hoodies",
@@ -432,7 +432,7 @@
         "emb"
       ],
       "material": "Poly-Cotton Blend",
-      "fit": "Youth",
+      "fit": "Kids",
       "tier": "Budget"
     },
     {
@@ -440,7 +440,7 @@
       "sanmar": "80576",
       "kind": "youth-zip-hoodie",
       "handle": "youth-core-fleece-full-zip-hooded-sweatshirt",
-      "title": "Youth Core Fleece Full-Zip Hoodie",
+      "title": "Kids Core Fleece Full-Zip Hoodie",
       "brand": "Port & Company",
       "category": "Hoodies & Sweatshirts",
       "sub": "Kids Sweatshirts & Hoodies",
@@ -453,7 +453,7 @@
         "emb"
       ],
       "material": "Poly-Cotton Blend",
-      "fit": "Youth",
+      "fit": "Kids",
       "tier": "Budget"
     },
     {
@@ -527,7 +527,7 @@
       "title": "Retro Trucker 5-Panel Cap",
       "brand": "Sport-Tek",
       "category": "Hats",
-      "sub": "Trucker Hats",
+      "sub": "Trucker Caps",
       "price": 15.06,
       "sizes": "OSFA",
       "up2": 0,

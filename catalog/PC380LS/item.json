@@ -1,7 +1,7 @@
 {
   "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
   "sku": "PC380LS",
-  "handle": "pc380ls-port-co\u2122-long-sleeve-performance-tee",
+  "handle": "pc380ls-port-co™-long-sleeve-performance-tee",
   "title": "Long Sleeve Performance Tee",
   "brand": "Port & Company",
   "category": "Shirts",
@@ -35,7 +35,7 @@
     "count": 94,
     "source": ""
   },
-  "description": "Port & Company Long Sleeve Performance Tee: a 100% polyester shirt we decorate in our Miami shop.",
+  "description": "Port & Company Long Sleeve Performance Tee: a 100% polyester shirt we decorate in our London shop.",
   "details": [
     "100% Polyester",
     "Unisex fit",

@@ -48,7 +48,7 @@
         {
           "key": "s",
           "label": "Small",
-          "size": "Up to 5 x 5 in",
+          "size": "Up to 13 x 13 cm",
           "w": 5,
           "h": 5,
           "price": 5.25,
@@ -57,7 +57,7 @@
         {
           "key": "m",
           "label": "Medium",
-          "size": "Up to 11 x 11 in",
+          "size": "Up to 28 x 28 cm",
           "w": 11,
           "h": 11,
           "price": 7.05,
@@ -66,7 +66,7 @@
         {
           "key": "l",
           "label": "Large",
-          "size": "Up to 12 x 16 in",
+          "size": "Up to 30 x 41 cm",
           "w": 12,
           "h": 16,
           "price": 9.9,
@@ -75,7 +75,7 @@
         {
           "key": "xl",
           "label": "Oversize",
-          "size": "Up to 14 x 19 in",
+          "size": "Up to 36 x 48 cm",
           "w": 14,
           "h": 19,
           "price": 13.8,
@@ -91,7 +91,7 @@
         {
           "key": "s",
           "label": "Light stitch",
-          "size": "Up to 5 x 5 in",
+          "size": "Up to 13 x 13 cm",
           "w": 5,
           "h": 5,
           "price": 15.75,
@@ -100,7 +100,7 @@
         {
           "key": "m",
           "label": "Medium stitch",
-          "size": "Up to 11 x 11 in",
+          "size": "Up to 28 x 28 cm",
           "w": 11,
           "h": 11,
           "price": 19.5,
@@ -109,7 +109,7 @@
         {
           "key": "l",
           "label": "Heavy stitch",
-          "size": "Up to 12 x 16 in",
+          "size": "Up to 30 x 41 cm",
           "w": 12,
           "h": 16,
           "price": 23.25,
@@ -118,7 +118,7 @@
         {
           "key": "xl",
           "label": "Full coverage",
-          "size": "Up to 14 x 19 in",
+          "size": "Up to 36 x 48 cm",
           "w": 14,
           "h": 19,
           "price": 30,

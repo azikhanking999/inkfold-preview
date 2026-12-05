@@ -1,11 +1,11 @@
 {
   "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
   "sku": "CAR54T",
-  "handle": "port-co\u2122-toddler-core-cotton-tee",
+  "handle": "port-co™-toddler-core-cotton-tee",
   "title": "Toddler Core Cotton Tee",
   "brand": "Port & Company",
   "category": "Shirts",
-  "sub": "Kids Shirts & Baby Onesies",
+  "sub": "Kids Shirts & Baby Bodysuits",
   "kind": "toddler-tee",
   "price": 6.42,
   "min": 6,
@@ -26,7 +26,7 @@
     "count": 94,
     "source": ""
   },
-  "description": "Port & Company Toddler Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "description": "Port & Company Toddler Core Cotton Tee: a 100% cotton shirt we decorate in our London shop.",
   "details": [
     "100% Cotton",
     "Toddler fit",

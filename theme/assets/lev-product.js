@@ -99,7 +99,7 @@
       h("div", {}, [h("div", { class: "pb-label" }, ["Colour: ", colourName, h("span", { class: "t-muted", text: (product.coloursOnSanmar || 0) > product.colours.length ? " · " + product.colours.length + " of " + product.coloursOnSanmar + " colours shown" : " · " + product.colours.length + " colours" })]), swatches]),
       h("div", {}, [h("div", { class: "pb-label", text: "Decoration" }), methodSeg, h("p", { class: "t-small t-muted", style: { "margin-top": "8px" }, text: "Minimum " + product.min + " pieces. " + (oneSize ? "One size." : "Sizes " + product.sizes[0] + " to " + product.sizes[product.sizes.length - 1] + ".") })]),
       h("div", { class: "stack", style: { "--gap": "10px" } }, [cta, uploadCta]),
-      h("ul", { class: "pb-trust" }, ["A person checks every design before it prints", "Bulk discount from 12 pieces, up to 46% off", "Text, your own art, clipart, names and numbers"].map(function (t) { return h("li", { text: t }); }))
+      h("ul", { class: "pb-trust" }, ["A person checks every design before it prints", "Bulk discount from 12 pieces, up to 46% off", "Text, your own art, clip art, names and numbers"].map(function (t) { return h("li", { text: t }); }))
     ]));
     var methodSegApi = window.LevSite.seg(methodSeg);
     methodSeg.addEventListener("seg:change", function (e) { st.method = e.detail; drawSwatches(); if (calcMethod) { calcMethod.querySelectorAll("button").forEach(function (b) { b.classList.toggle("is-on", b.value === st.method); }); calcSeg.place(); } drawCalc(); });

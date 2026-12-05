@@ -2,7 +2,7 @@
   "_note": "Made by tools/make_items.py from catalog/_items.json. Set \"locked\": true to keep hand edits.",
   "sku": "PC90Y",
   "handle": "pc90y-youth-core-fleece-crewneck-sweatshirt",
-  "title": "Youth Core Fleece Crewneck Sweatshirt",
+  "title": "Kids Core Fleece Crew Neck Sweatshirt",
   "brand": "Port & Company",
   "category": "Hoodies & Sweatshirts",
   "sub": "Kids Sweatshirts & Hoodies",
@@ -22,17 +22,17 @@
     "emb"
   ],
   "material": "Poly-Cotton Blend",
-  "fit": "Youth",
+  "fit": "Kids",
   "tier": "Budget",
   "rating": {
     "value": 5.0,
     "count": 94,
     "source": ""
   },
-  "description": "Port & Company Youth Core Fleece Crewneck Sweatshirt: a poly-cotton blend sweatshirt we decorate in our Miami shop.",
+  "description": "Port & Company Kids Core Fleece Crew Neck Sweatshirt: a poly-cotton blend sweatshirt we decorate in our London shop.",
   "details": [
     "Poly-Cotton Blend",
-    "Youth fit",
+    "Kids fit",
     "Sizes XS to XL",
     "Style PC90Y"
   ],

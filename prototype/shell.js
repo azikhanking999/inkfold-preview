@@ -25,9 +25,9 @@ window.LevSiteManual = true;
   ];
   var SUB_NOTE = {
     "Short Sleeve T-Shirts": "The everyday classics", "Long Sleeve Shirts": "Cooler days, more print room", "Polo Shirts": "Staff and golf days",
-    "Performance Shirts": "Moisture-wicking polyester", "Kids Shirts & Baby Onesies": "Youth, toddler and infant", "Tank Tops & Sleeveless": "Gyms and summer events", "Premium Shirts": "Softer fabrics, retail fit",
-    "Hoodies": "Pullover fleece", "Sweatshirts": "Crewneck fleece", "Zip Up Hoodies": "Full-zip layers", "Quarter Zips": "A step up for teams", "Kids Sweatshirts & Hoodies": "Youth, toddler and infant",
-    "Baseball Hats": "Six-panel classics", "Trucker Hats": "Mesh backs, snap closure", "Beanies": "Knit caps for winter",
+    "Performance Shirts": "Moisture-wicking polyester", "Kids Shirts & Baby Bodysuits": "Kids, toddler and baby", "Vests & Sleeveless": "Gyms and summer events", "Premium Shirts": "Softer fabrics, retail fit",
+    "Hoodies": "Pullover fleece", "Sweatshirts": "Crew neck fleece", "Zip Up Hoodies": "Full-zip layers", "Quarter Zips": "A step up for teams", "Kids Sweatshirts & Hoodies": "Kids, toddler and baby",
+    "Baseball Caps": "Six-panel classics", "Trucker Caps": "Mesh backs, snapback fastening", "Beanies": "Knitted hats for winter",
     "Tote Bags": "Cotton and canvas", "Drawstring Bags": "Light and low cost", "Backpacks": "School and travel"
   };
   var ticker = ["Free UK delivery on every order", "Bulk discounts start at 12 pieces", "Printed and stitched in London", "Minimum order 6 pieces", "Every design checked by a person", "Prices shown in pounds, setup included"];

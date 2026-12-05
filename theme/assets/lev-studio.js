@@ -89,7 +89,7 @@
   }
   function uid() { return "i" + Math.random().toString(36).slice(2, 9); }
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
-  function inches(units) { return (units / U).toFixed(1).replace(/\.0$/, ""); }
+  function inches(units) { return (units / U * 2.54).toFixed(1).replace(/\.0$/, ""); } // shown in centimetres
   function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
   function fontOf(name) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].n === name) return FONTS[i]; return FONTS[0]; }
 
@@ -491,7 +491,7 @@
       el.panel.querySelectorAll("input[type=range][data-key]").forEach(function (inp) {
         if (document.activeElement === inp) return;
         var key = inp.getAttribute("data-key"); inp.value = it[key] || 0; fill(inp);
-        var out = inp.parentNode.querySelector("output"); if (out) out.textContent = key === "size" ? inches(it.size) + " in" : key === "rot" ? Math.round(it.rot) + "°" : Math.round(it[key] || 0);
+        var out = inp.parentNode.querySelector("output"); if (out) out.textContent = key === "size" ? inches(it.size) + " cm" : key === "rot" ? Math.round(it.rot) + "°" : Math.round(it[key] || 0);
       });
     }
     function actionBar(it) {
@@ -601,7 +601,7 @@
       box.appendChild(h("div", { class: "ls-label", text: "Outline" }));
       box.appendChild(colourRow(it.outline, function (c, live) { var s0 = selected(); s0.outline = c; if (c && !s0.outlineW) s0.outlineW = 6; if (!c) s0.outlineW = 0; renderStage(); live ? commitSoon() : (commit(), renderPanel()); }, true));
       if (it.outline) box.appendChild(slider("Outline width", "outlineW", 1, 20, 1, function (v) { return Math.round(v); }));
-      box.appendChild(slider("Size", "size", 12, Math.round(geom(viewCfg()).H * 0.8), 1, function (v) { return inches(v) + " in"; }));
+      box.appendChild(slider("Size", "size", 12, Math.round(geom(viewCfg()).H * 0.8), 1, function (v) { return inches(v) + " cm"; }));
       box.appendChild(slider("Arc", "arc", -100, 100, 1, function (v) { return Math.round(v); }));
       box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
       box.appendChild(slider("Spacing", "spacing", -10, 60, 1, function (v) { return Math.round(v); }));
@@ -682,7 +682,7 @@
       box.appendChild(drop); box.appendChild(input);
       if (it) {
         var dpi = Math.round(it.natW / (it.w / U));
-        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "May print blurry at this size" }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
+        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " cm on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "May print blurry at this size" }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
         box.appendChild(actionBar(it));
         box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
         if (!it.cut && !/svg/.test(it.src.slice(0, 30))) box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", text: "Remove white background", onclick: function () { knockOutWhite(it); } }));
@@ -798,7 +798,7 @@
       if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); return; }
       locs.forEach(function (l) {
         el.status.appendChild(h("button", { class: "ls-stat" + (l.key === st.view ? " is-on" : ""), onclick: function () { st.view = l.key; st.sel = null; clearNodes(); renderAll(); } }, [
-          h("strong", { text: l.label }), h("span", { class: "t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in" }), h("span", { class: "tag " + (l.out ? "tag--warn" : "tag--violet"), text: l.out ? "Outside the box is cut off" : l.tierLabel + " " + pricing.methods[st.method].label.toLowerCase() })
+          h("strong", { text: l.label }), h("span", { class: "t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm" }), h("span", { class: "tag " + (l.out ? "tag--warn" : "tag--violet"), text: l.out ? "Outside the box is cut off" : l.tierLabel + " " + pricing.methods[st.method].label.toLowerCase() })
         ]));
       });
     }
@@ -889,7 +889,7 @@
       var mocks = h("div", { class: "ls-mocks" }), locs = locations(), shown = locs.length ? locs.map(function (l) { return l.key; }) : [product.views[0].key];
       shown.forEach(function (key) { var l = locationInfo(key); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, st.colour, "r"), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in · " + l.tierLabel }) : null])])); });
       left.appendChild(mocks);
-      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 3 inches below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
+      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 8 cm below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
       left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
       var rows = h("div", { class: "ls-lines" });
       function line(a, b, cls) { rows.appendChild(h("div", { class: "ls-line " + (cls || "") }, [h("span", { text: a }), h("span", { class: "t-num", text: b })])); }

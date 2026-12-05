@@ -1,10 +1,10 @@
 {
   "sku": "PC54Y",
   "handle": "pc54y-youth-core-cotton-tee",
-  "title": "Youth Core Cotton Tee",
+  "title": "Kids Core Cotton Tee",
   "brand": "Port & Company",
   "category": "Shirts",
-  "sub": "Kids Shirts & Baby Onesies",
+  "sub": "Kids Shirts & Baby Bodysuits",
   "kind": "youth-tee",
   "price": 7.38,
   "min": 6,
@@ -20,12 +20,12 @@
     "dtf"
   ],
   "material": "100% Cotton",
-  "fit": "Youth",
+  "fit": "Kids",
   "tier": "Budget",
-  "description": "Port & Company Youth Core Cotton Tee: a 100% cotton shirt we decorate in our Miami shop.",
+  "description": "Port & Company Kids Core Cotton Tee: a 100% cotton shirt we decorate in our London shop.",
   "details": [
     "100% Cotton",
-    "Youth fit",
+    "Kids fit",
     "Sizes XS to XL",
     "Style PC54Y"
   ],
