@@ -124,7 +124,9 @@
       zoom: false,
       unlocked: false,
       designName: "",
-      email: ""
+      email: "",
+      phone: "",          // required: we may need to call about the order or the design
+      whatsapp: ""        // optional
     };
     product.views.forEach(function (v) { st.items[v.key] = []; });
     if (opts.panel && ["product", "text", "upload", "art", "names"].indexOf(opts.panel) >= 0) st.panel = opts.panel;
@@ -211,7 +213,7 @@
 
     function persist() {
       try {
-        localStorage.setItem(storeKey, JSON.stringify({ v: 1, at: Date.now(), items: st.items, extra: st.extra, use: st.use, method: st.method, colours: st.colours, colour: st.colour, sizes: st.sizes, names: st.names, notes: st.notes, designName: st.designName, email: st.email, unlocked: st.unlocked }));
+        localStorage.setItem(storeKey, JSON.stringify({ v: 1, at: Date.now(), items: st.items, extra: st.extra, use: st.use, method: st.method, colours: st.colours, colour: st.colour, sizes: st.sizes, names: st.names, notes: st.notes, designName: st.designName, email: st.email, phone: st.phone, whatsapp: st.whatsapp, unlocked: st.unlocked }));
       } catch (e) { /* storage full (large pictures): the design still lives in this tab */ }
     }
     function loadSaved() {
@@ -225,7 +227,7 @@
         var ok = (d.colours || []).filter(function (c) { var cc = colourCfg(c); return cc && cc.designable; });
         if (ok.length && !opts.colour) { st.colours = ok; st.colour = ok.indexOf(d.colour) >= 0 ? d.colour : ok[0]; }
         if (d.extra && d.use) { for (var id in d.extra) { product.views.forEach(function (v) { d.extra[id][v.key] = d.extra[id][v.key] || []; }); } st.extra = d.extra; st.use = d.use; tidyDesigns(); }
-        st.sizes = d.sizes || {}; st.names = d.names || st.names; st.notes = d.notes || ""; st.designName = d.designName || ""; st.email = d.email || ""; st.unlocked = !!d.unlocked;
+        st.sizes = d.sizes || {}; st.names = d.names || st.names; st.notes = d.notes || ""; st.designName = d.designName || ""; st.email = d.email || ""; st.phone = d.phone || ""; st.whatsapp = d.whatsapp || ""; st.unlocked = !!d.unlocked && !!st.phone;
         return true;
       } catch (e) { return false; }
     }
@@ -1093,7 +1095,7 @@
       var facts = h("div", { class: "ls-facts card" }, [
         fact("Item", product.title), fact("Brand and code", product.brand + " · " + product.sku), fact("Decoration", pricing.methods[st.method].label),
         fact("Colours", colourNames(st.colours)), fact("Pieces in total", String(q.qty)), fact("Designs", many ? q.groups.length + " different designs" : "One design" + (st.colours.length > 1 ? " on every colour" : "")),
-        st.designName ? fact("Design name", st.designName) : null, fact("Estimated delivery", P.shortDate(d.earliest) + " – " + P.shortDate(d.latest)), fact("Preview made", today)
+        st.designName ? fact("Design name", st.designName) : null, st.email ? fact("Email", st.email) : null, st.phone ? fact("Phone", st.phone) : null, st.whatsapp ? fact("WhatsApp", st.whatsapp) : null, fact("Estimated delivery", P.shortDate(d.earliest) + " – " + P.shortDate(d.latest)), fact("Preview made", today)
       ]);
       wrap.appendChild(facts);
       q.groups.forEach(function (g, gi) {
@@ -1142,13 +1144,18 @@
     function gate(then) {
       var name = h("input", { class: "input", placeholder: "Example: Spring fundraiser tees", maxlength: 40, value: st.designName, required: true });
       var email = h("input", { class: "input", type: "email", placeholder: "you@example.com", value: st.email, required: true, autocomplete: "email" });
+      var telRule = "[0-9+ \\(\\)\\.\\-]{7,20}";
+      var phone = h("input", { class: "input", type: "tel", placeholder: "07123 456789", value: st.phone, required: true, autocomplete: "tel", inputmode: "tel", pattern: telRule, title: "A phone number, digits only (spaces and + are fine)" });
+      var whats = h("input", { class: "input", type: "tel", placeholder: "Same number, or a different one", value: st.whatsapp, autocomplete: "off", inputmode: "tel", pattern: telRule, title: "A WhatsApp number, digits only (spaces and + are fine)" });
       var modal = h("div", { class: "modal" }, [h("form", { class: "modal__box stack", onsubmit: function (e) {
-        e.preventDefault(); st.designName = name.value.trim(); st.email = email.value.trim(); st.unlocked = true; persist(); modal.remove(); toast("Design saved."); then();
+        e.preventDefault(); st.designName = name.value.trim(); st.email = email.value.trim(); st.phone = phone.value.trim(); st.whatsapp = whats.value.trim(); st.unlocked = true; persist(); modal.remove(); toast("Design saved."); then();
       } }, [
         h("div", { class: "t-eyebrow", text: "Almost there" }), h("h2", { class: "t-h2", text: "Save your design to see the price" }),
         h("p", { class: "t-small t-muted", text: "We keep it so you can pick it up later on any device, and so our art team can check it." }),
         h("label", { class: "field" }, [h("span", { text: "Name your design" }), name]),
         h("label", { class: "field" }, [h("span", { text: "Email" }), email]),
+        h("label", { class: "field" }, [h("span", { text: "Phone number" }), phone, h("small", { class: "t-micro t-muted", text: "Only used if we need to ask about your order or design." })]),
+        h("label", { class: "field" }, [h("span", { text: "WhatsApp number (optional, but preferred)" }), whats, h("small", { class: "t-micro t-muted", text: "The quickest way for us to send you a proof or a question." })]),
         h("button", { class: "btn btn--accent btn--block btn--lg", type: "submit", html: "<span>Save and see my price</span>" + icon("arrow", 18) }),
         h("button", { class: "btn btn--ghost btn--block", type: "button", text: "Not now", onclick: function () { modal.remove(); } })
       ])]);
@@ -1156,7 +1163,7 @@
     }
     function cartPayload() {
       var q = quote();
-      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, notes: st.notes, colours: st.colours.map(function (c) { return { code: baseOf(c), key: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
+      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, phone: st.phone, whatsapp: st.whatsapp, notes: st.notes, colours: st.colours.map(function (c) { return { code: baseOf(c), key: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
     }
     function addToCart() {
       var payload = cartPayload();
