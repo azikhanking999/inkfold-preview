@@ -840,7 +840,7 @@
       groups.forEach(function (g) {
         kids.push(option(g.id, groups.length === 1 && adding ? "Same design as my other colour" + (g.colours.length > 1 ? "s" : "") : "Same design as " + colourNames(g.colours), "One design, printed on " + (g.colours.length > 1 ? "all of them" : "both") + ". Edit it once and every colour updates.", g));
       });
-      if (!alone) kids.push(option("new", "Different design for this colour", "Design this colour on its own, starting from a blank item. It has its own print setup.", null));
+      if (!alone) kids.push(option("new", "Different design for this colour", "Design this colour on its own, starting from a blank item.", null));
       else kids.push(option(now, c.name + " keeps its own design", "Leave it as it is.", { id: now, colours: [code] }));
       kids.push(h("button", { class: "btn btn--ghost btn--block", type: "button", text: "Cancel", onclick: function () { modal.remove(); } }));
       modal.appendChild(h("div", { class: "modal__box stack", role: "dialog", "aria-modal": "true" }, kids));
@@ -905,8 +905,9 @@
     function totalQty() { var n = 0; st.colours.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) n += parseInt(z[k], 10) || 0; }); return n; }
     function mergedSizes() { var out = {}; st.colours.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) out[k] = (out[k] || 0) + (parseInt(z[k], 10) || 0); }); return out; }
     function sizesOf(codes) { var out = {}; codes.forEach(function (c) { var z = st.sizes[c] || {}; for (var k in z) out[k] = (out[k] || 0) + (parseInt(z[k], 10) || 0); }); return out; }
-    /* One price for the whole order. Every design is priced by its own print locations and
-       carries its own setup; the bulk discount counts all the pieces in the order together. */
+    /* One price for the whole order. Every design is priced by its own print locations; the bulk
+       discount counts all the pieces in the order together. Setup is charged once for the order,
+       not once per design: each print location is counted one time (the dearest, if they differ). */
     function quote() {
       var groups = designGroups(), all = totalQty();
       groups.forEach(function (g) { g.locations = locations(g.colours[0]); g.quote = P.quote(pricing, { blank: product.price, method: st.method, sizes: sizesOf(g.colours), upcharges: product.upcharges, locations: g.locations, min: product.min, discountQty: all }); });
@@ -915,6 +916,9 @@
       else {
         var f = groups[0].quote, sum = function (k) { return P.round2(groups.reduce(function (n, g) { return n + g.quote[k]; }, 0)); };
         q = { qty: all, min: f.min, meetsMin: all >= f.min, method: f.method, blank: f.blank, discountPct: f.discountPct, unit: null, goods: sum("goods"), setup: sum("setup"), upcharge: sum("upcharge"), total: sum("total"), listTotal: sum("listTotal"), locations: [].concat.apply([], groups.map(function (g) { return g.quote.locations; })), addons: [], nextTier: f.nextTier ? { from: f.nextTier.from, pct: f.nextTier.pct, add: f.nextTier.add, unit: null } : null };
+        var setupBy = {}; q.locations.forEach(function (l) { setupBy[l.key] = Math.max(setupBy[l.key] || 0, l.setup); });
+        var once = 0, nSetup = 0; for (var sk in setupBy) { once += setupBy[sk]; nSetup++; }
+        once = P.round2(once); q.total = P.round2(q.total - q.setup + once); q.listTotal = P.round2(q.listTotal - q.setup + once); q.setup = once; q.setupLocations = nSetup;
         q.saved = P.round2(q.listTotal - q.total); q.perPiece = all ? P.round2(q.total / all) : 0;
       }
       q.groups = groups;
@@ -993,7 +997,8 @@
         if (q.discountPct) line("Bulk discount, " + q.qty + " pieces across all designs", "-" + q.discountPct + "%", "is-good");
         line("Pieces", "× " + q.qty, "is-strong");
       }
-      if (q.setup) line("One-time setup (" + q.locations.length + " location" + (q.locations.length === 1 ? "" : "s") + (many ? ", " + q.groups.length + " designs" : "") + ")", P.money(q.setup));
+      var nSet = many ? q.setupLocations : q.locations.length;
+      if (q.setup) line("One-time setup (" + nSet + " location" + (nSet === 1 ? "" : "s") + (many ? ", once for all designs" : "") + ")", P.money(q.setup));
       if (q.upcharge) line("Larger sizes", P.money(q.upcharge));
       var side = h("aside", { class: "ls-sum card" }, [
         h("div", { class: "ls-price" }, [h("span", { class: "t-eyebrow", text: "Total" }), h("strong", { class: "t-num", text: P.money(q.total) }), h("span", { class: "t-small t-muted t-num", text: P.money(q.perPiece) + (many ? " per piece on average, all in" : " per piece, all in") })]),
