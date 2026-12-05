@@ -1141,7 +1141,11 @@
       if (st.step === "preview") el.stepBody.appendChild(stepPreview());
       if (st.step === "review") el.stepBody.appendChild(stepReview());
     }
-    function gate(then) {
+    /* mode "price": asked before the price, can be skipped with "Not now".
+       mode "cart": asked again at "Add to cart" when there is still no phone number; cannot be skipped. */
+    var skippedGate = false;
+    function gate(then, mode) {
+      var cart = mode === "cart";
       var name = h("input", { class: "input", placeholder: "Example: Spring fundraiser tees", maxlength: 40, value: st.designName, required: true });
       var email = h("input", { class: "input", type: "email", placeholder: "you@example.com", value: st.email, required: true, autocomplete: "email" });
       var telRule = "[0-9+ \\(\\)\\.\\-]{7,20}";
@@ -1150,14 +1154,14 @@
       var modal = h("div", { class: "modal" }, [h("form", { class: "modal__box stack", onsubmit: function (e) {
         e.preventDefault(); st.designName = name.value.trim(); st.email = email.value.trim(); st.phone = phone.value.trim(); st.whatsapp = whats.value.trim(); st.unlocked = true; persist(); modal.remove(); toast("Design saved."); then();
       } }, [
-        h("div", { class: "t-eyebrow", text: "Almost there" }), h("h2", { class: "t-h2", text: "Save your design to see the price" }),
-        h("p", { class: "t-small t-muted", text: "We keep it so you can pick it up later on any device, and so our art team can check it." }),
+        h("div", { class: "t-eyebrow", text: cart ? "One last thing" : "Almost there" }), h("h2", { class: "t-h2", text: cart ? "Your phone number, then the cart" : mode === "price" ? "Save your design to see the price" : "Save your design" }),
+        h("p", { class: "t-small t-muted", text: cart ? "We need a phone number before we take the order, in case we have a question about it or about your design." : "We keep it so you can pick it up later on any device, and so our art team can check it." }),
         h("label", { class: "field" }, [h("span", { text: "Name your design" }), name]),
         h("label", { class: "field" }, [h("span", { text: "Email" }), email]),
         h("label", { class: "field" }, [h("span", { text: "Phone number" }), phone, h("small", { class: "t-micro t-muted", text: "Only used if we need to ask about your order or design." })]),
         h("label", { class: "field" }, [h("span", { text: "WhatsApp number (optional, but preferred)" }), whats, h("small", { class: "t-micro t-muted", text: "The quickest way for us to send you a proof or a question." })]),
-        h("button", { class: "btn btn--accent btn--block btn--lg", type: "submit", html: "<span>Save and see my price</span>" + icon("arrow", 18) }),
-        h("button", { class: "btn btn--ghost btn--block", type: "button", text: "Not now", onclick: function () { modal.remove(); } })
+        h("button", { class: "btn btn--accent btn--block btn--lg", type: "submit", html: "<span>" + (cart ? "Save and add to cart" : mode === "price" ? "Save and see my price" : "Save my design") + "</span>" + icon("arrow", 18) }),
+        h("button", { class: "btn btn--ghost btn--block", type: "button", text: cart ? "Back to my order" : "Not now", onclick: function () { modal.remove(); if (mode === "price") { skippedGate = true; then(); } } })
       ])]);
       document.body.appendChild(modal); name.focus();
     }
@@ -1166,6 +1170,8 @@
       return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, phone: st.phone, whatsapp: st.whatsapp, notes: st.notes, colours: st.colours.map(function (c) { return { code: baseOf(c), key: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
     }
     function addToCart() {
+      /* owner's rule: no order goes to the cart without a phone number */
+      if (!st.unlocked || !st.phone) { gate(addToCart, "cart"); return; }
       var payload = cartPayload();
       if (typeof opts.onAddToCart === "function") return opts.onAddToCart(payload);
       var modal = h("div", { class: "modal", onclick: function (e) { if (e.target === modal) modal.remove(); } }, [h("div", { class: "modal__box stack" }, [
@@ -1187,7 +1193,7 @@
       }
       if (step === "review" || step === "preview") {
         if (totalQty() < product.min) { st.step = "quantity"; renderAll(); toast("Enter at least " + product.min + " pieces."); return; }
-        if (step === "review" && !st.unlocked) { gate(function () { st.step = "review"; st.sel = null; renderAll(); window.scrollTo(0, 0); }); return; }
+        if (step === "review" && !st.unlocked && !skippedGate) { gate(function () { st.step = "review"; st.sel = null; renderAll(); window.scrollTo(0, 0); }, "price"); return; }
       }
       st.step = step; st.sel = null; renderAll(); window.scrollTo(0, 0);
     }
@@ -1208,7 +1214,7 @@
         el.steps,
         h("div", { class: "ls-top__right" }, [
           h("a", { class: "ls-help", href: "tel:" + ((opts.brand || {}).tel || ""), html: icon("phone", 18) + "<span>" + ((opts.brand || {}).phone || "") + "</span>" }),
-          h("button", { class: "btn btn--white btn--sm", html: icon("save", 16) + "<span>Save</span>", onclick: function () { if (st.unlocked) { persist(); toast("Saved on this device."); } else gate(function () { }); } }),
+          h("button", { class: "btn btn--white btn--sm", html: icon("save", 16) + "<span>Save</span>", onclick: function () { if (st.unlocked) { persist(); toast("Saved on this device."); } else gate(function () { }, "save"); } }),
           el.next
         ])
       ]);
