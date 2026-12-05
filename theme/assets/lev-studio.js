@@ -47,6 +47,7 @@
     up: '<path d="m6 14 6-6 6 6"/>', down: '<path d="m6 10 6 6 6-6"/>',
     flip: '<path d="M12 3v18M8 7 3 12l5 5V7Zm8 0 5 5-5 5V7Z"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
     save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
@@ -360,18 +361,20 @@
     function pxPerUnit() { var r = el.svg.getBoundingClientRect(), vb = el.svg.viewBox.baseVal, g = geom(viewCfg()); return (r.width / (vb.width || 1)) * g.sx || 0.3; }
     function renderOverlay() {
       while (el.over.firstChild) el.over.removeChild(el.over.firstChild);
+      syncTouch();
       var it = selected(); if (!it || !it.bb || st.step !== "design") return;
+      var hr = isPhone() ? 11 : 7;
       var k = 1 / pxPerUnit(), b = it.bb, pad = 6 * k;
       var x = b.x - pad, y = b.y - pad, w = b.w + 2 * pad, hh = b.h + 2 * pad;
       var g = s("g", { transform: "translate(" + it.x + " " + it.y + ") rotate(" + (it.rot || 0) + ")" });
       g.appendChild(s("rect", { class: "ls-sel", x: x, y: y, width: w, height: hh, "stroke-width": 1.5 * k, "stroke-dasharray": 5 * k + " " + 4 * k }));
       if (!it.locked) {
         [[x, y], [x + w, y], [x + w, y + hh], [x, y + hh]].forEach(function (p, i) {
-          g.appendChild(s("circle", { class: "ls-handle", "data-handle": "scale", cx: p[0], cy: p[1], r: 7 * k, "stroke-width": 2 * k, style: "cursor:" + (i % 2 ? "nesw-resize" : "nwse-resize") }));
+          g.appendChild(s("circle", { class: "ls-handle", "data-handle": "scale", cx: p[0], cy: p[1], r: hr * k, "stroke-width": 2 * k, style: "cursor:" + (i % 2 ? "nesw-resize" : "nwse-resize") }));
         });
         var ry = y - 28 * k;
         g.appendChild(s("line", { class: "ls-sel", x1: x + w / 2, y1: y, x2: x + w / 2, y2: ry, "stroke-width": 1.5 * k }));
-        g.appendChild(s("circle", { class: "ls-handle ls-handle--rot", "data-handle": "rotate", cx: x + w / 2, cy: ry, r: 8 * k, "stroke-width": 2 * k }));
+        g.appendChild(s("circle", { class: "ls-handle ls-handle--rot", "data-handle": "rotate", cx: x + w / 2, cy: ry, r: (hr + 1) * k, "stroke-width": 2 * k }));
       }
       el.over.appendChild(g);
     }
@@ -389,7 +392,11 @@
         drag = { mode: handle.getAttribute("data-handle"), it: it, p0: p, start: deepCopy(it), d0: Math.hypot(p.x - it.x, p.y - it.y) || 1, a0: Math.atan2(p.y - it.y, p.x - it.x) };
       } else if (itNode) {
         var id = itNode.getAttribute("data-id");
-        if (st.sel !== id) { st.sel = id; it = selected(); openPanel(it.nn ? "names" : it.type === "text" ? "text" : it.type === "image" ? "upload" : "art", true); }
+        if (st.sel !== id) {
+          st.sel = id; it = selected();
+          /* on a phone the sheet would cover half the item: pick it first, open its options with "Edit" */
+          if (!isPhone() || root.classList.contains("has-panel")) openPanel(panelFor(it), true);
+        }
         it = selected();
         if (!it.locked) drag = { mode: "move", it: it, p0: p, start: deepCopy(it) };
         renderOverlay();
@@ -403,16 +410,76 @@
       el.svg.addEventListener("pointerup", onUp);
       el.svg.addEventListener("pointercancel", onUp);
     }
+    function snapCentre(it, g) {
+      var tol = 6 / pxPerUnit();
+      var cx = it.x + (it.bb ? it.bb.x + it.bb.w / 2 : 0), cy = it.y + (it.bb ? it.bb.y + it.bb.h / 2 : 0);
+      snapX = Math.abs(cx - g.W / 2) < tol && !(it.rot % 180); if (snapX) it.x += g.W / 2 - cx;
+      snapY = Math.abs(cy - g.H / 2) < tol && !(it.rot % 180); if (snapY) it.y += g.H / 2 - cy;
+      if (it.rot % 180) { snapX = Math.abs(it.x - g.W / 2) < tol; if (snapX) it.x = g.W / 2; snapY = false; }
+    }
+
+    /* ---------- phone controls: a size slider and a see-through move pad, so fingers stay off the design ---------- */
+    function isPhone() { return window.matchMedia("(max-width: 900px), (pointer: coarse)").matches; }
+    function panelFor(it) { return it.nn ? "names" : it.type === "text" ? "text" : it.type === "image" ? "upload" : "art"; }
+    function sizeOf(it) { return it.type === "text" ? it.size : it.w; }
+    function sizeRange(it) { var g = geom(viewCfg()); return it.type === "text" ? [14, Math.max(1200, it.size)] : [30, Math.max(g.W * 1.3, it.w)]; }
+    function setSize(it, v) {
+      var r = sizeRange(it); v = clamp(v, r[0], r[1]);
+      if (it.type === "text") it.size = v; else { it.h = it.h * v / it.w; it.w = v; }
+    }
+    function buildTouch() {
+      var padDrag = null;
+      el.sizeIn = h("input", { type: "range", min: 0, max: 1000, step: 1, "aria-label": "Design size", oninput: function () {
+        var it = selected(); if (!it || it.locked) return;
+        var r = sizeRange(it); setSize(it, r[0] * Math.pow(r[1] / r[0], el.sizeIn.value / 1000)); schedule(); commitSoon();
+      } });
+      function bump(f) { return function () { var it = selected(); if (!it || it.locked) return; setSize(it, sizeOf(it) * f); renderStage(); commitSoon(); }; }
+      el.sizeOut = h("output", { class: "t-num" });
+      el.pad = h("div", { class: "ls-pad", role: "application", "aria-label": "Move pad: drag here to move the design" }, [h("span", { html: icon("move", 20) }), h("em", { text: "Drag to move" })]);
+      el.pad.addEventListener("pointerdown", function (e) {
+        var it = selected(); if (!it || it.locked) return;
+        e.preventDefault(); el.pad.setPointerCapture(e.pointerId); el.pad.classList.add("is-on");
+        padDrag = { x: e.clientX, y: e.clientY, sx: it.x, sy: it.y, k: 1 / pxPerUnit(), it: it };
+      });
+      el.pad.addEventListener("pointermove", function (e) {
+        if (!padDrag) return; var it = padDrag.it;
+        it.x = padDrag.sx + (e.clientX - padDrag.x) * padDrag.k; it.y = padDrag.sy + (e.clientY - padDrag.y) * padDrag.k;
+        snapCentre(it, geom(viewCfg())); schedule();
+      });
+      function padUp(e) { if (!padDrag) return; padDrag = null; el.pad.classList.remove("is-on"); try { el.pad.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ } snapX = snapY = false; renderStage(); commit(); }
+      el.pad.addEventListener("pointerup", padUp); el.pad.addEventListener("pointercancel", padUp);
+      el.touch = h("div", { class: "ls-touch" }, [
+        h("div", { class: "ls-touch__left" }, [
+          h("div", { class: "ls-touch__acts" }, [
+            h("button", { class: "ls-touch__btn", html: icon("text", 16) + "<span>Edit</span>", onclick: function () { var it = selected(); if (it) openPanel(panelFor(it), true); } }),
+            h("button", { class: "ls-touch__btn", text: "Centre", onclick: centerSel }),
+            h("button", { class: "ls-touch__btn", "aria-label": "Delete", html: icon("close", 16), onclick: removeSel })
+          ]),
+          h("div", { class: "ls-touch__size" }, [
+            h("button", { class: "ls-touch__step", "aria-label": "Smaller", text: "−", onclick: bump(1 / 1.06) }),
+            h("label", {}, [h("span", {}, [h("b", { text: "Size" }), el.sizeOut]), el.sizeIn]),
+            h("button", { class: "ls-touch__step", "aria-label": "Bigger", text: "+", onclick: bump(1.06) })
+          ])
+        ]),
+        el.pad
+      ]);
+      return el.touch;
+    }
+    function syncTouch() {
+      var it = selected(), on = !!it && st.step === "design";
+      root.classList.toggle("has-sel", on);
+      if (!on || !el.sizeIn) return;
+      el.touch.classList.toggle("is-locked", !!it.locked);
+      var r = sizeRange(it);
+      if (document.activeElement !== el.sizeIn) el.sizeIn.value = Math.round(1000 * Math.log(sizeOf(it) / r[0]) / Math.log(r[1] / r[0]));
+      el.sizeOut.textContent = it.bb ? inches(it.bb.w) + " cm wide" : "";
+    }
     function onMove(e) {
       if (!drag) return;
       var p = localPoint(e), it = drag.it, s0 = drag.start, g = geom(viewCfg());
       if (drag.mode === "move") {
         it.x = s0.x + (p.x - drag.p0.x); it.y = s0.y + (p.y - drag.p0.y);
-        var tol = 6 / pxPerUnit();
-        var cx = it.x + (it.bb ? it.bb.x + it.bb.w / 2 : 0), cy = it.y + (it.bb ? it.bb.y + it.bb.h / 2 : 0);
-        snapX = Math.abs(cx - g.W / 2) < tol && !(it.rot % 180); if (snapX) it.x += g.W / 2 - cx;
-        snapY = Math.abs(cy - g.H / 2) < tol && !(it.rot % 180); if (snapY) it.y += g.H / 2 - cy;
-        if (it.rot % 180) { snapX = Math.abs(it.x - g.W / 2) < tol; if (snapX) it.x = g.W / 2; snapY = false; }
+        snapCentre(it, g);
       } else if (drag.mode === "scale") {
         var f = clamp(Math.hypot(p.x - it.x, p.y - it.y) / drag.d0, 0.05, 20);
         if (it.type === "text") it.size = clamp(s0.size * f, 12, 2400);
@@ -1237,7 +1304,7 @@
           if (!locations().length) return; if (!window.confirm("Clear this design and start over?")) return;
           product.views.forEach(function (v) { designFor()[v.key] = []; }); st.sel = null; st.names = { on: false, rows: [{ name: "", number: "", size: "" }] }; clearNodes(); renderAll(); commit();
         } }), h("button", { class: "ls-iconbtn", title: "Zoom to the print area", "aria-label": "Zoom", html: icon("zoom", 20), onclick: function (e) { st.zoom = !st.zoom; e.currentTarget.classList.toggle("is-on", st.zoom); renderStage(); } })]),
-        h("div", { class: "ls-canvas" }, [buildStage()]),
+        h("div", { class: "ls-canvas" }, [buildStage(), buildTouch()]),
         el.views,
         el.status
       ]);
