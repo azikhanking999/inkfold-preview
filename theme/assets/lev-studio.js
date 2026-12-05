@@ -150,7 +150,11 @@
 
     /* ---------- lookups ---------- */
     function viewCfg(key) { key = key || st.view; for (var i = 0; i < product.views.length; i++) if (product.views[i].key === key) return product.views[i]; }
-    function colourCfg(code) { code = code || st.colour; for (var i = 0; i < product.colours.length; i++) if (product.colours[i].code === code) return product.colours[i]; }
+    /* A colour can be in the order more than once, each time with a different design.
+       Entries in st.colours are keys: the colour code, or "code#2" for its second entry. */
+    function baseOf(key) { return String(key).split("#")[0]; }
+    function newKey(base) { if (st.colours.indexOf(base) < 0) return base; var n = 2; while (st.colours.indexOf(base + "#" + n) >= 0) n++; return base + "#" + n; }
+    function colourCfg(code) { code = baseOf(code || st.colour); for (var i = 0; i < product.colours.length; i++) if (product.colours[i].code === code) return product.colours[i]; }
     function designId(code) { var id = st.use[code || st.colour]; return id && st.extra[id] ? id : "main"; }
     function designFor(code) { var id = designId(code); return id === "main" ? st.items : st.extra[id]; }
     function items(key, code) { return designFor(code)[key || st.view]; }
@@ -161,7 +165,7 @@
       st.colours.forEach(function (c) { var id = designId(c); if (at[id] == null) { at[id] = out.length; out.push({ id: id, colours: [] }); } out[at[id]].colours.push(c); });
       return out;
     }
-    function colourNames(codes) { var n = codes.map(function (c) { return colourCfg(c).name; }); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; }
+    function colourNames(codes) { var n = []; codes.forEach(function (c) { var nm = colourCfg(c).name; if (n.indexOf(nm) < 0) n.push(nm); }); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; }
     /* drop designs no colour uses; if nothing uses the main design, the first colour's design becomes the main one */
     function tidyDesigns() {
       var k; for (k in st.use) if (st.colours.indexOf(k) < 0 || !st.extra[st.use[k]]) delete st.use[k];
@@ -175,7 +179,7 @@
     function geom(v, colourCode) {
       // Sleeves are shown on a model, who stands a little differently in each
       // colour's photo, so those views carry their own box per colour.
-      var own = v.byColour && v.byColour[colourCode || st.colour];
+      var own = v.byColour && v.byColour[baseOf(colourCode || st.colour)];
       var crop = (own && own.crop) || v.crop || { x: 0, y: 0, w: 100, h: 100 };
       var vb = { x: crop.x * IMG[0] / 100, y: crop.y * IMG[1] / 100, w: crop.w * IMG[0] / 100, h: crop.h * IMG[1] / 100 };
       var a = (own && own.area) || v.area, axPct = a.x;
@@ -538,11 +542,16 @@
       ]));
       box.appendChild(h("div", { class: "ls-label", text: "Colour: " + col.name }));
       var grid = h("div", { class: "ls-swatches" });
+      /* colours the other entries on this same design already use: one design, each colour once */
+      var hereId = designId(st.colour), lockedHere = st.colours.filter(function (k) { return k !== st.colour && designId(k) === hereId; }).map(baseOf);
       designable.forEach(function (c) {
-        grid.appendChild(h("button", { class: "swatch" + (c.code === st.colour ? " is-on" : "") + (c.dark ? "" : " is-light"), style: { "--c": c.hex }, title: c.name, "aria-label": c.name, onclick: function () {
+        var on = c.code === baseOf(st.colour), locked = !on && lockedHere.indexOf(c.code) >= 0;
+        grid.appendChild(h("button", { class: "swatch" + (on ? " is-on" : "") + (locked ? " is-locked" : "") + (c.dark ? "" : " is-light"), style: { "--c": c.hex }, disabled: locked, title: locked ? c.name + " is already on this design" : c.name, "aria-label": locked ? c.name + ", already on this design" : c.name, onclick: function () {
+          if (on || locked) return;
           var i = st.colours.indexOf(st.colour), old = st.colour;
-          if (st.colours.indexOf(c.code) < 0) { st.colours[i] = c.code; if (st.use[old]) { st.use[c.code] = st.use[old]; delete st.use[old]; } if (st.sizes[old]) { st.sizes[c.code] = st.sizes[old]; delete st.sizes[old]; } }
-          showColour(c.code); retintForGarment(); renderAll(); persist();
+          st.colours[i] = ""; var k = newKey(c.code); st.colours[i] = k;
+          if (k !== old) { if (st.use[old]) { st.use[k] = st.use[old]; delete st.use[old]; } if (st.sizes[old]) { st.sizes[k] = st.sizes[old]; delete st.sizes[old]; } }
+          showColour(k); retintForGarment(); renderAll(); persist();
         } }));
       });
       box.appendChild(grid);
@@ -552,7 +561,7 @@
         st.colours.forEach(function (code) {
           var c = colourCfg(code);
           chips.appendChild(h("span", { class: "chip" + (code === st.colour ? " is-on" : "") }, [
-            h("button", { class: "ls-chipbtn", onclick: function () { showColour(code); renderAll(); } }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), c.name]),
+            h("button", { class: "ls-chipbtn", onclick: function () { showColour(code); renderAll(); } }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), c.name + (designGroups().length > 1 ? " · " + designLabel(code) : "")]),
             h("button", { class: "ls-chipx", "aria-label": "Remove " + c.name, html: icon("close", 14), onclick: function () { st.colours = st.colours.filter(function (x) { return x !== code; }); delete st.sizes[code]; tidyDesigns(); showColour(st.colour === code ? st.colours[0] : st.colour); renderAll(); commit(); persist(); } })
           ]));
         });
@@ -564,8 +573,7 @@
         ]));
       }
       box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", html: icon("plus", 16) + "Add another colour", onclick: function () {
-        var next = designable.filter(function (c) { return st.colours.indexOf(c.code) < 0; })[0]; if (!next) return;
-        designChoice(next.code, true);
+        designChoice(null, true);
       } }));
 
       box.appendChild(h("div", { class: "ls-label", text: "How we decorate it" }));
@@ -815,16 +823,23 @@
     }
     /* Same design or its own? Asked when a colour is added, and again from "Change" under the colour list. */
     function designChoice(code, adding) {
-      var c = colourCfg(code), groups = designGroups().map(function (g) { return { id: g.id, colours: g.colours.filter(function (x) { return x !== code; }) }; }).filter(function (g) { return g.colours.length; });
+      var c = adding ? null : colourCfg(code), groups = designGroups().map(function (g) { return { id: g.id, colours: g.colours.filter(function (x) { return x !== code; }) }; }).filter(function (g) { return g.colours.length; });
       var now = adding ? null : designId(code), alone = !adding && designGroups().filter(function (g) { return g.id === now; })[0].colours.length === 1;
       var modal = h("div", { class: "modal", onclick: function (e) { if (e.target === modal) modal.remove(); } });
       function pick(id) {
         modal.remove();
-        if (adding) st.colours.push(code);
+        var inGroup = id === "new" ? [] : st.colours.filter(function (k) { return k !== code && designId(k) === id; }).map(baseOf);
+        if (adding) {
+          var all = st.colours.map(baseOf), free = designable.filter(function (x) { return inGroup.indexOf(x.code) < 0; });
+          if (!free.length) { toast("Every colour is already on this design."); return; }
+          /* start on a colour not in the order yet when there is one; with a different design, any colour may be used again */
+          code = newKey((free.filter(function (x) { return all.indexOf(x.code) < 0; })[0] || free[0]).code);
+          st.colours.push(code);
+        } else if (inGroup.indexOf(baseOf(code)) >= 0) { toast(c.name + " is already on that design."); return; }
         setDesign(code, id); showColour(code);
-        if (id !== "new") retintForGarment();
+        if (id !== "new" && !adding) retintForGarment();
         renderAll(); commit(); persist();
-        toast(id === "new" ? (adding ? "Pick the colour above, then design it. It starts blank." : c.name + " now has its own blank design.") : (adding ? "Pick the colour above. The same design goes on it." : c.name + " now carries the shared design."));
+        toast(id === "new" ? (adding ? "Pick any colour above, even one you already have. This design starts blank." : c.name + " now has its own blank design.") : (adding ? "Pick the colour above. Colours already on this design are locked." : c.name + " now carries the shared design."));
       }
       function option(id, title, note, g) {
         var b = h("button", { class: "ls-choice" + (id === now ? " is-on" : ""), type: "button", onclick: function () { if (id === now) { modal.remove(); return; } pick(id); } }, [
@@ -839,9 +854,9 @@
         h("p", { class: "t-small t-muted", text: adding ? "Choose what goes on the new colour. You can change this later." : alone ? "If you switch, the design made only for " + c.name + " is removed." : "You can change this at any time." })
       ];
       groups.forEach(function (g) {
-        kids.push(option(g.id, groups.length === 1 && adding ? "Same design as my other colour" + (g.colours.length > 1 ? "s" : "") : "Same design as " + colourNames(g.colours), "One design, printed on " + (g.colours.length > 1 ? "all of them" : "both") + ". Edit it once and every colour updates.", g));
+        kids.push(option(g.id, groups.length === 1 && adding ? "Same design as my other colour" + (g.colours.length > 1 ? "s" : "") : "Same design as " + colourNames(g.colours), "One design, printed on " + (g.colours.length > 1 ? "all of them" : "both") + ". Edit it once and every colour updates." + (adding ? " Colours already on it are locked." : ""), g));
       });
-      if (!alone) kids.push(option("new", "Different design for this colour", "Design this colour on its own, starting from a blank item.", null));
+      if (!alone) kids.push(option("new", "Different design for this colour", adding ? "A new blank design. You can put it on any colour, even one you already picked." : "Design this colour on its own, starting from a blank item.", null));
       else kids.push(option(now, c.name + " keeps its own design", "Leave it as it is.", { id: now, colours: [code] }));
       kids.push(h("button", { class: "btn btn--ghost btn--block", type: "button", text: "Cancel", onclick: function () { modal.remove(); } }));
       modal.appendChild(h("div", { class: "modal__box stack", role: "dialog", "aria-modal": "true" }, kids));
@@ -867,6 +882,7 @@
       });
     }
     function staticView(key, colourCode, suffix) {
+      suffix = String(suffix || "").replace(/[^A-Za-z0-9_-]/g, "_");
       var v = viewCfg(key), g = geom(v, colourCode), col = colourCfg(colourCode), vb = g.vb;
       var svg = s("svg", { viewBox: vb.x + " " + vb.y + " " + vb.w + " " + vb.h, class: "ls-static", xmlns: NS });
       var cid = "c-" + key + "-" + (suffix || "");
@@ -1106,7 +1122,7 @@
     }
     function cartPayload() {
       var q = quote();
-      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, notes: st.notes, colours: st.colours.map(function (c) { return { code: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
+      return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, notes: st.notes, colours: st.colours.map(function (c) { return { code: baseOf(c), key: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
     }
     function addToCart() {
       var payload = cartPayload();
