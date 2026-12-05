@@ -572,7 +572,7 @@
           h("button", { class: "ls-link", text: "Change", onclick: function () { designChoice(st.colour, false); } })
         ]));
       }
-      box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", html: icon("plus", 16) + "Add another colour", onclick: function () {
+      box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", html: icon("plus", 16) + "Add another colour or design", onclick: function () {
         designChoice(null, true);
       } }));
 
@@ -979,7 +979,7 @@
       });
       var listed = st.names.on ? st.names.rows.filter(function (r) { return r.size; }).length : 0;
       if (st.names.on) left.appendChild(h("p", { class: "t-small t-muted", text: "Your names list has " + st.names.rows.length + " row" + (st.names.rows.length === 1 ? "" : "s") + (listed ? ", " + listed + " with a size." : ".") + " Make sure the quantities above cover it." }));
-      left.appendChild(h("button", { class: "btn btn--ghost btn--sm", html: icon("plus", 16) + "Add another colour", onclick: function () { st.step = "design"; st.panel = "product"; renderAll(); } }));
+      left.appendChild(h("button", { class: "btn btn--ghost btn--sm", html: icon("plus", 16) + "Add another colour or design", onclick: function () { st.step = "design"; st.panel = "product"; renderAll(); } }));
       drawSide(); grid.appendChild(left); grid.appendChild(side); wrap.appendChild(grid);
       return wrap;
     }
