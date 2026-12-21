@@ -988,12 +988,15 @@
       if (!el.status) return;
       el.status.innerHTML = "";
       var locs = locations();
-      if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); return; }
+      /* the shirt in the studio is always a Large, so every size shown is measured on a Large */
+      var sizeNote = h("span", { class: "ls-sizenote", title: "The other sizes you order are printed a little larger or smaller, so every shirt looks the same.", text: "You are designing on a size Large. Print sizes shown are for a Large. Other sizes are adjusted slightly so every shirt looks consistent." });
+      if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); el.status.appendChild(sizeNote); return; }
       locs.forEach(function (l) {
         el.status.appendChild(h("button", { class: "ls-stat" + (l.key === st.view ? " is-on" : ""), onclick: function () { st.view = l.key; st.sel = null; clearNodes(); renderAll(); } }, [
           h("strong", { text: l.label }), h("span", { class: "t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in" }), h("span", { class: "tag " + (l.out ? "tag--warn" : "tag--violet"), text: l.out ? "Outside the box is cut off" : l.tierLabel + " " + pricing.methods[st.method].label.toLowerCase() })
         ]));
       });
+      el.status.appendChild(sizeNote);
     }
     function staticView(key, colourCode, suffix) {
       suffix = String(suffix || "").replace(/[^A-Za-z0-9_-]/g, "_");

@@ -421,3 +421,7 @@
   .ls-stage.has-areas .ls-canvas { padding-top: 104px; }
   .ls-stage.has-warn .ls-canvas { padding-top: 156px; }
 }
+
+/* note that the studio shirt is a Large */
+.ls-sizenote { flex: 0 1 300px; margin-left: auto; padding: 6px 12px; border-radius: 10px; background: #f3effb; border: 1px solid #ddd3f3; color: #4a3a78; font-size: 12px; line-height: 1.35; }
+@media (max-width: 900px) { .ls-sizenote { flex: 0 0 240px; font-size: 11.5px; } }
