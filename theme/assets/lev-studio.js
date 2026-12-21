@@ -1015,7 +1015,12 @@
           h("span", { text: v.areaLabel || v.label }), items(v.key).length ? h("i", { class: "ls-view__dot" }) : null
         ]));
       });
-      if (items("front").length && (items("left_chest").length || items("right_chest").length)) el.areas.appendChild(h("span", { class: "ls-area-note", text: "Full front covers the chest, so pick one or the other." }));
+      var fullHas = items("front").length, chestHas = items("left_chest").length || items("right_chest").length, msg = "";
+      if (fullHas && chestHas) msg = "Full front already covers the chest. Keep one or the other.";
+      else if (fullHas && st.view !== "front") msg = "You have a design on the Full front, and it covers the chest. Pick one or the other.";
+      else if (chestHas && st.view === "front") msg = "You have a chest design. A Full front design would print over it. Pick one or the other.";
+      if (el.areas.parentNode) el.areas.parentNode.classList.toggle("has-warn", !!msg);
+      if (msg) el.areas.appendChild(h("span", { class: "ls-area-note is-warn", role: "status", text: msg }));
     }
     function renderChrome() {
       el.undo.disabled = histAt <= 0; el.redo.disabled = histAt >= hist.length - 1;
