@@ -83,13 +83,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 29.39,
-        "y": 24.01,
-        "w": 44.78,
-        "h": 55.35,
-        "widthIn": 17.2,
-        "heightIn": 32.0,
-        "maxHeightIn": 21.2
+        "x": 26.79,
+        "y": 18.93,
+        "w": 49.97,
+        "h": 60.43,
+        "widthIn": 19.2,
+        "heightIn": 34.9,
+        "maxHeightIn": 23.1
       },
       "crop": {
         "x": 0.0,
