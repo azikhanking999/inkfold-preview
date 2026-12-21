@@ -1060,11 +1060,15 @@
     }
     /* two colours "clash" when they are nearly the same, or one is too faint on the other */
     function clashes(a, b) {
-      var A = labOf(a), B = labOf(b), de = Math.sqrt(Math.pow(A[0] - B[0], 2) + Math.pow(A[1] - B[1], 2) + Math.pow(A[2] - B[2], 2));
-      var ca = Math.sqrt(A[1] * A[1] + A[2] * A[2]), cb = Math.sqrt(B[1] * B[1] + B[2] * B[2]);
-      if (de < 25) return true;
-      if (contrastOf(a, b) < 1.6 && Math.min(ca, cb) < 25) return true;   // too faint, when one of them is white, black or grey
-      if (ca > 25 && cb > 25) { var dh = Math.abs(Math.atan2(A[2], A[1]) - Math.atan2(B[2], B[1])) * 180 / Math.PI; if (dh > 180) dh = 360 - dh; if (dh < 30 && Math.abs(A[0] - B[0]) < 35) return true; }
+      /* "hard to see" only: the design is nearly the shirt colour, or has almost the same lightness as a shirt it is close to in colour.
+         A different shade that still stands out (blue on aqua, red on pink) is fine and is left alone. */
+      var A = labOf(a), B = labOf(b), de = Math.sqrt(Math.pow(A[0] - B[0], 2) + Math.pow(A[1] - B[1], 2) + Math.pow(A[2] - B[2], 2)), dl = Math.abs(A[0] - B[0]);
+      var ca = Math.sqrt(A[1] * A[1] + A[2] * A[2]), cb = Math.sqrt(B[1] * B[1] + B[2] * B[2]), ct = contrastOf(a, b);
+      if (de < 25) return true;                                                  // practically the same colour
+      if (Math.max(ca, cb) < 25 && ct < 1.6) return true;                        // white, grey or black on white, grey or black
+      if (lumOf(a) > 0.55 && lumOf(b) > 0.55 && ct < 1.5) return true;           // light on light (white on yellow, cream, pale blue)
+      if (ct < 1.4 && de < 45) return true;                                      // same brightness and a close colour
+      if (de < 38 && dl < 10) return true;                                       // close colour at the same lightness
       return false;
     }
     function colourWord(c) {
@@ -1171,8 +1175,8 @@
       return { share: ink ? bad / ink : 0, word: word };
     }
     var CLASH_AT = 0.4;     // "a major part of the design" starts at 40% of its ink
-    function colourClashes() {
-      var g = designGroups().filter(function (x) { return x.colours.indexOf(st.colour) >= 0; })[0]; if (!g) return [];
+    function colourClashes(grp) {
+      var g = grp || designGroups().filter(function (x) { return x.colours.indexOf(st.colour) >= 0; })[0]; if (!g) return [];
       var d = designFor(g.colours[0]), views = product.views.filter(function (v) { return (d[v.key] || []).length; }), out = [], done = {};
       if (!views.length) return [];
       g.colours.forEach(function (code) {
@@ -1181,7 +1185,7 @@
         /* each print location is judged on its own: a big front picture must not hide a black back print */
         views.forEach(function (v) {
           var r = clashFor(shirt, d[v.key]);
-          if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85, where: views.length > 1 ? (v.areaLabel || v.label) : "", key: v.key });
+          if (r.share >= CLASH_AT && r.word) out.push({ code: base, name: cc.name, word: r.word, swap: swapFor(shirt), flex: !(Math.max(shirt[0], shirt[1], shirt[2]) - Math.min(shirt[0], shirt[1], shirt[2]) < 30 && (lumOf(shirt) > 0.6 || lumOf(shirt) < 0.05)), whole: r.share >= 0.85, where: views.length > 1 ? (v.areaLabel || v.label) : "", key: v.key });
         });
       });
       return out;
@@ -1189,15 +1193,20 @@
     /* the note, in the studio and on the last step; withField adds a box that fills in the order notes */
     function showView(key) { if (st.view === key) return; st.view = key; st.sel = null; clearNodes(); renderAll(); }
     function colourNoteBox(list, withField) {
-      var one = list.length === 1, first = list[0];
+      var one = list.length === 1, first = list[0], anyFlex = list.some(function (c) { return c.flex; }), anyFixed = list.some(function (c) { return !c.flex; });
       var ask = withField ? "leave us a note." : st.step === "preview" ? "leave us a note in the Design step." : "leave us a note in the box below.";
-      var tail = " We usually switch dark designs to white on dark shirts, and white designs to black on light shirts. Want it printed exactly as it is? Just " + ask + (!withField && st.notes.trim() ? " We have your note and will read it before we print." : "");
+      var own = "Want it printed exactly as it is? Just " + ask + (!withField && st.notes.trim() ? " We have your note and will read it before we print." : "");
+      var tail = (anyFixed ? " We usually switch dark designs to white on dark shirts, and white designs to black on light shirts." : "") + (anyFlex ? " On colours other than white or black, our designer decides what shows best: white, black, or your design as it is." : "") + " " + own;
       var jump = function (c) { return withField && c.where && c.key !== st.view ? h("button", { type: "button", class: "ls-cnote__go", text: "Show the " + c.where.toLowerCase(), onclick: function () { showView(c.key); } }) : null; };
-      var head = one
-        ? (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word + ", too close to the colour of the " + first.name + " shirt, so it would be hard to see. To keep it clear, we will print it in " + first.swap + "." + tail
-        : "Some of your design is too close to the shirt colour and would be hard to see. To keep it clear, we change its colour:";
+      var head;
+      if (one) {
+        var who = (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word;
+        head = first.flex
+          ? who + ", close to the colour of the " + first.name + " shirt, so it may be hard to see. Our designer will check it and may print it in white, in black, or leave it as it is, whichever shows best on this shirt. " + own
+          : who + ", too close to the colour of the " + first.name + " shirt, so it would be hard to see. To keep it clear, we will print it in " + first.swap + "." + tail;
+      } else head = "Some of your design is close to the shirt colour and may be hard to see. To keep it clear, we change or check its colour:";
       var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head, one ? jump(first) : null])]);
-      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", {}, [(c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + ", we print it in " + c.swap, jump(c)])); }); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }
+      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", {}, [(c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + (c.flex ? ", we may print it in white, black or as it is" : ", we print it in " + c.swap), jump(c)])); }); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }
       if (withField) {
         var ok = h("span", { class: "ls-cnote__ok", text: st.notes.trim() ? "Thanks, we will read your note before we print." : "" });
         var ta = h("textarea", { class: "textarea", rows: 1, placeholder: "Your note, for example: print it exactly as I uploaded it", "aria-label": "Note for our art team", value: st.notes, oninput: function (e) { st.notes = e.target.value; ok.textContent = st.notes.trim() ? "Thanks, we will read your note before we print." : ""; persist(); } });
@@ -1540,7 +1549,6 @@
         st.designName ? fact("Design name", st.designName) : null, st.email ? fact("Email", st.email) : null, st.phone ? fact("Phone", st.phone) : null, st.whatsapp ? fact("WhatsApp", st.whatsapp) : null, fact("Estimated delivery", P.shortDate(d.earliest) + " – " + P.shortDate(d.latest)), fact("Preview made", today)
       ]);
       wrap.appendChild(facts);
-      var clashList = colourClashes(); if (clashList.length) wrap.appendChild(colourNoteBox(clashList, false));
       q.groups.forEach(function (g, gi) {
         var sec = h("section", { class: "ls-prev__design card" });
         sec.appendChild(h("div", { class: "ls-designhead" }, [h("h3", { class: "t-h3", text: many ? "Design " + (gi + 1) : "Your design" }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
@@ -1561,9 +1569,10 @@
           if (!n) chips.appendChild(h("span", { class: "tag tag--warn", text: "No sizes entered for this colour" }));
           var mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
           shown.forEach(function (key) { mocks.appendChild(h("figure", { class: "ls-mock" }, [staticView(key, code, "p" + code), h("figcaption", {}, [h("strong", { text: viewCfg(key).label })])])); });
+          var mine = colourClashes(g).filter(function (x) { return x.code === baseOf(code); });
           sec.appendChild(h("div", { class: "ls-prev__colour" }, [
             h("div", { class: "ls-prev__colourhead" }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), h("strong", { text: c.name }), h("span", { class: "t-small t-muted t-num", text: n + " piece" + (n === 1 ? "" : "s") })]),
-            chips, mocks
+            chips, mine.length ? colourNoteBox(mine, false) : null, mocks
           ]));
           var sp = sizePrintTable(g, z); if (sp) sec.appendChild(sp);
         });
