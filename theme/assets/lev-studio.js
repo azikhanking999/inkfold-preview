@@ -90,7 +90,7 @@
   }
   function uid() { return "i" + Math.random().toString(36).slice(2, 9); }
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
-  function inches(units) { return (units / U * 2.54).toFixed(1).replace(/\.0$/, ""); } // shown in centimetres
+  function inches(units) { return (units / U).toFixed(1).replace(/\.0$/, ""); }
   function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
   function fontOf(name) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].n === name) return FONTS[i]; return FONTS[0]; }
 
@@ -100,9 +100,33 @@
     setTimeout(function () { t.classList.add("is-out"); setTimeout(function () { t.remove(); }, 260); }, 2600);
   }
 
+  /* Garments with a plain Front (tees, long sleeves, crews, hoodies, kids' tops) also get Left chest and Right chest print
+     areas, drawn on the same front picture. In the studio they are picked with the buttons over the picture, next to
+     "Full front"; the side strip keeps a single Front picture. Polos and zip hoodies already have their own chest views. */
+  var CHEST_KINDS = { tee: 1, longsleeve: 1, crew: 1, hoodie: 1, "youth-tee": 1, "youth-crew": 1, "youth-hoodie": 1, "toddler-tee": 1, "toddler-hoodie": 1, "infant-tee": 1 };
+  function chestArea(a, left) {
+    var inch = Math.max(2.5, Math.min(4, Math.round(a.widthIn * 0.286 * 2) / 2));
+    var pw = a.w * inch / a.widthIn, ph = a.h * inch / a.heightIn;
+    var cx = a.x + a.w / 2 + (left ? 1 : -1) * a.w * 0.3214;   // the wearer's left side is the right side of the picture
+    return { x: +(cx - pw / 2).toFixed(2), y: +(a.y + a.h * 0.5 / a.heightIn).toFixed(2), w: +pw.toFixed(2), h: +ph.toFixed(2), widthIn: inch, heightIn: inch };
+  }
+  function addFrontAreas(product) {
+    var vs = product.views, fi = -1, i;
+    for (i = 0; i < vs.length; i++) { if (vs[i].key === "front") fi = i; if (vs[i].key === "left_chest") return; }
+    if (fi < 0 || !CHEST_KINDS[product.kind]) return;
+    var f = vs[fi], made = [["left_chest", "Left chest", true], ["right_chest", "Right chest", false]].map(function (c) {
+      var v = { key: c[0], label: c[1], image: f.image, crop: f.crop, area: chestArea(f.area, c[2]), maxTier: "s", sub: "front" };
+      if (f.byColour) { v.byColour = {}; for (var code in f.byColour) v.byColour[code] = { area: chestArea(f.byColour[code].area || f.area, c[2]), crop: f.byColour[code].crop || f.crop }; }
+      return v;
+    });
+    f.areaLabel = "Full front"; made[0].areaLabel = "Left chest"; made[1].areaLabel = "Right chest";
+    product.views = vs.slice(0, fi + 1).concat(made, vs.slice(fi + 1));
+  }
+
   /* ====================================================================== */
   function mount(root, opts) {
     var product = opts.product, pricing = opts.pricing, clipart = opts.clipart || { categories: [] };
+    addFrontAreas(product);
     var IMG = product.imageSize || [1200, 1800];
     var storeKey = "lev-studio:" + product.sku;
     var designable = product.colours.filter(function (c) { return c.designable; });
@@ -472,7 +496,7 @@
       el.touch.classList.toggle("is-locked", !!it.locked);
       var r = sizeRange(it);
       if (document.activeElement !== el.sizeIn) el.sizeIn.value = Math.round(1000 * Math.log(sizeOf(it) / r[0]) / Math.log(r[1] / r[0]));
-      el.sizeOut.textContent = it.bb ? inches(it.bb.w) + " cm wide" : "";
+      el.sizeOut.textContent = it.bb ? inches(it.bb.w) + " in wide" : "";
     }
     function onMove(e) {
       if (!drag) return;
@@ -587,7 +611,7 @@
       el.panel.querySelectorAll("input[type=range][data-key]").forEach(function (inp) {
         if (document.activeElement === inp) return;
         var key = inp.getAttribute("data-key"); inp.value = it[key] || 0; fill(inp);
-        var out = inp.parentNode.querySelector("output"); if (out) out.textContent = key === "size" ? inches(it.size) + " cm" : key === "rot" ? Math.round(it.rot) + "°" : Math.round(it[key] || 0);
+        var out = inp.parentNode.querySelector("output"); if (out) out.textContent = key === "size" ? inches(it.size) + " in" : key === "rot" ? Math.round(it.rot) + "°" : Math.round(it[key] || 0);
       });
     }
     function actionBar(it) {
@@ -707,7 +731,7 @@
       box.appendChild(h("div", { class: "ls-label", text: "Outline" }));
       box.appendChild(colourRow(it.outline, function (c, live) { var s0 = selected(); s0.outline = c; if (c && !s0.outlineW) s0.outlineW = 6; if (!c) s0.outlineW = 0; renderStage(); live ? commitSoon() : (commit(), renderPanel()); }, true));
       if (it.outline) box.appendChild(slider("Outline width", "outlineW", 1, 20, 1, function (v) { return Math.round(v); }));
-      box.appendChild(slider("Size", "size", 12, Math.round(geom(viewCfg()).H * 0.8), 1, function (v) { return inches(v) + " cm"; }));
+      box.appendChild(slider("Size", "size", 12, Math.round(geom(viewCfg()).H * 0.8), 1, function (v) { return inches(v) + " in"; }));
       box.appendChild(slider("Arc", "arc", -100, 100, 1, function (v) { return Math.round(v); }));
       box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
       box.appendChild(slider("Spacing", "spacing", -10, 60, 1, function (v) { return Math.round(v); }));
@@ -788,7 +812,7 @@
       box.appendChild(drop); box.appendChild(input);
       if (it) {
         var dpi = Math.round(it.natW / (it.w / U));
-        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " cm on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "May print blurry at this size" }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
+        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "May print blurry at this size" }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
         box.appendChild(actionBar(it));
         box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
         if (!it.cut && !/svg/.test(it.src.slice(0, 30))) box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", text: "Remove white background", onclick: function () { knockOutWhite(it); } }));
@@ -946,7 +970,7 @@
       if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); return; }
       locs.forEach(function (l) {
         el.status.appendChild(h("button", { class: "ls-stat" + (l.key === st.view ? " is-on" : ""), onclick: function () { st.view = l.key; st.sel = null; clearNodes(); renderAll(); } }, [
-          h("strong", { text: l.label }), h("span", { class: "t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm" }), h("span", { class: "tag " + (l.out ? "tag--warn" : "tag--violet"), text: l.out ? "Outside the box is cut off" : l.tierLabel + " " + pricing.methods[st.method].label.toLowerCase() })
+          h("strong", { text: l.label }), h("span", { class: "t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in" }), h("span", { class: "tag " + (l.out ? "tag--warn" : "tag--violet"), text: l.out ? "Outside the box is cut off" : l.tierLabel + " " + pricing.methods[st.method].label.toLowerCase() })
         ]));
       });
     }
@@ -964,13 +988,34 @@
       svg.appendChild(s("g", { transform: "translate(" + g.ax + " " + g.ay + ") scale(" + g.sx + " " + g.sy + ")" }, [layer]));
       return svg;
     }
+    /* a chest area belongs to the Front button in the side strip */
+    function railKey(key) { var v = viewCfg(key); return (v && v.sub) || key; }
+    function groupViews(key) { return product.views.filter(function (v) { return v.key === key || v.sub === key; }); }
     function renderViews() {
       el.views.innerHTML = "";
-      product.views.forEach(function (v) {
-        el.views.appendChild(h("button", { class: "ls-view" + (v.key === st.view ? " is-on" : ""), onclick: function () { if (st.view === v.key) return; st.view = v.key; st.sel = null; clearNodes(); renderAll(); } }, [
-          staticView(v.key, st.colour, "t"), h("span", { text: v.label }), items(v.key).length ? h("i", { class: "ls-view__dot" }) : null
+      product.views.filter(function (v) { return !v.sub; }).forEach(function (v) {
+        var any = groupViews(v.key).some(function (g) { return items(g.key).length; });
+        el.views.appendChild(h("button", { class: "ls-view" + (v.key === railKey(st.view) ? " is-on" : ""), onclick: function () { if (railKey(st.view) === v.key) return; st.view = v.key; st.sel = null; clearNodes(); renderAll(); } }, [
+          staticView(v.key, st.colour, "t"), h("span", { text: v.label }), any ? h("i", { class: "ls-view__dot" }) : null
         ]));
       });
+      renderAreas();
+    }
+    /* Left chest / Right chest / Full front buttons, shown while the Front is open */
+    function renderAreas() {
+      if (!el.areas) return;
+      el.areas.innerHTML = "";
+      var group = groupViews(railKey(st.view));
+      el.areas.hidden = group.length < 2;
+      if (el.areas.parentNode) el.areas.parentNode.classList.toggle("has-areas", group.length > 1);
+      if (group.length < 2) return;
+      var order = ["left_chest", "right_chest", "front"], list = order.map(function (k) { return viewCfg(k); }).filter(Boolean);
+      list.forEach(function (v) {
+        el.areas.appendChild(h("button", { type: "button", class: "ls-area-btn" + (v.key === st.view ? " is-on" : ""), onclick: function () { if (st.view === v.key) return; st.view = v.key; st.sel = null; clearNodes(); renderAll(); } }, [
+          h("span", { text: v.areaLabel || v.label }), items(v.key).length ? h("i", { class: "ls-view__dot" }) : null
+        ]));
+      });
+      if (items("front").length && (items("left_chest").length || items("right_chest").length)) el.areas.appendChild(h("span", { class: "ls-area-note", text: "Full front covers the chest, so pick one or the other." }));
     }
     function renderChrome() {
       el.undo.disabled = histAt <= 0; el.redo.disabled = histAt >= hist.length - 1;
@@ -1085,10 +1130,10 @@
       q.groups.forEach(function (g, gi) {
         var code = many ? g.colours[0] : st.colour, mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
         if (many) left.appendChild(h("div", { class: "ls-designhead" }, [h("strong", { text: "Design " + (gi + 1) }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
-        shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm · " + l.tierLabel }) : null])])); });
+        shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in · " + l.tierLabel }) : null])])); });
         left.appendChild(mocks);
       });
-      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 8 cm below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
+      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 3 inches below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
       left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
       var rows = h("div", { class: "ls-lines" });
       priceRows(q).forEach(function (r) { rows.appendChild(h("div", { class: "ls-line " + (r[2] || "") }, [h("span", { text: r[0] }), h("span", { class: "t-num", text: r[1] })])); });
@@ -1114,7 +1159,7 @@
     /* How much bigger or smaller the print is on each garment size (1 = as designed). The per-size rules from
        the size chart will go here later; until then every size gets the printed size as designed. */
     function printScale(size) { return 1; }
-    function cmText(w, hh) { return w.toFixed(1) + " × " + hh.toFixed(1) + " cm"; }
+    function sizeText(w, hh) { return w.toFixed(1) + " × " + hh.toFixed(1) + " in"; }
     /* A small table: print size on each garment size that was ordered, one column per print position. */
     function sizePrintTable(g, z) {
       var sizes = product.sizes.filter(function (s) { return (parseInt(z[s], 10) || 0) > 0; });
@@ -1123,7 +1168,7 @@
       box.appendChild(h("div", { class: "ls-prev__row is-head", style: { gridTemplateColumns: cols } }, [h("span", { text: "Size" })].concat(g.locations.map(function (l) { return h("span", { text: l.label + " print" }); }))));
       sizes.forEach(function (s) {
         var k = printScale(s);
-        box.appendChild(h("div", { class: "ls-prev__row", style: { gridTemplateColumns: cols } }, [h("strong", { text: s })].concat(g.locations.map(function (l) { return h("span", { class: "t-num", text: cmText(l.wIn * 2.54 * k, l.hIn * 2.54 * k) }); }))));
+        box.appendChild(h("div", { class: "ls-prev__row", style: { gridTemplateColumns: cols } }, [h("strong", { text: s })].concat(g.locations.map(function (l) { return h("span", { class: "t-num", text: sizeText(l.wIn * k, l.hIn * k) }); }))));
       });
       return h("div", { class: "ls-prev__sizeprint" }, [h("div", { class: "t-eyebrow", text: "Print size on each garment size" }), box]);
     }
@@ -1480,11 +1525,13 @@
       ]);
       el.status = h("div", { class: "ls-status" });
       el.views = h("div", { class: "ls-views" });
+      el.areas = h("div", { class: "ls-areas", role: "group", "aria-label": "Where on the front", hidden: true });
       var stageWrap = h("div", { class: "ls-stage" }, [
         h("div", { class: "ls-tools" }, [el.undo, el.redo, h("button", { class: "ls-iconbtn", title: "Start over", "aria-label": "Start over", html: icon("rotate", 20), onclick: function () {
           if (!locations().length) return; if (!window.confirm("Clear this design and start over?")) return;
           product.views.forEach(function (v) { designFor()[v.key] = []; }); st.sel = null; st.names = { on: false, rows: [{ name: "", number: "", size: "" }] }; clearNodes(); renderAll(); commit();
         } }), h("button", { class: "ls-iconbtn", title: "Zoom to the print area", "aria-label": "Zoom", html: icon("zoom", 20), onclick: function (e) { st.zoom = !st.zoom; e.currentTarget.classList.toggle("is-on", st.zoom); renderStage(); } })]),
+        el.areas,
         h("div", { class: "ls-canvas" }, [buildStage(), buildTouch()]),
         el.views,
         el.status

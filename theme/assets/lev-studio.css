@@ -401,3 +401,20 @@
   .ls-top .btn--accent { padding: 0 10px; font-size: 13px; }
 }
 @media (max-width: 380px) { .ls-top .btn--accent svg { display: none; } }
+
+/* Left chest / Right chest / Full front buttons over the front picture */
+.ls-areas { position: absolute; top: 14px; left: 178px; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-start; gap: 6px; max-width: calc(100% - 300px); }
+.ls-areas[hidden] { display: none; }
+.ls-areas { pointer-events: none; }
+.ls-areas > * { pointer-events: auto; }
+.ls-area-btn { position: relative; padding: 8px 14px; white-space: nowrap; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.92); font-size: 13px; font-weight: 700; color: var(--muted); box-shadow: 0 4px 12px rgba(60, 40, 110, 0.08); transition: border-color var(--d-quick), color var(--d-quick), transform var(--d-quick) var(--ease-out); }
+.ls-area-btn:hover { border-color: var(--faint); transform: translateY(-1px); }
+.ls-area-btn.is-on { border-color: var(--ink); color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.ls-area-btn .ls-view__dot { top: -3px; right: -3px; width: 9px; height: 9px; }
+.ls-stage.has-areas .ls-canvas { padding-top: 64px; }
+.ls-area-note { flex-basis: 100%; text-align: left; padding-left: 4px; font-size: 12px; color: var(--muted); }
+@media (max-width: 900px) {
+  .ls-areas { position: static; transform: none; grid-column: 1; grid-row: 1; justify-self: center; align-self: start; max-width: none; padding: 62px 12px 0; z-index: 6; }
+  .ls-area-btn { padding: 7px 12px; font-size: 12.5px; }
+  .ls-stage.has-areas .ls-canvas { padding-top: 104px; }
+}

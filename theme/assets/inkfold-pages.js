@@ -155,7 +155,8 @@
     lines.forEach(function (l) { sub += l.pricing.list_total; saved += l.pricing.saved; total += l.pricing.sale_total; });
     return { subtotal: S.round2(sub), discount: S.round2(saved), delivery: 0, total: S.round2(total), pieces: lines.reduce(function (n, l) { return n + l.pieces; }, 0) };
   }
-  function cm(n) { return String(Math.round(n * 10) / 10); }
+  /* the order record keeps centimetres for the print team; customers see inches */
+  function inch(n) { return String(Math.round(n / 2.54 * 10) / 10); }
   function sizeCols(design) {
     var order = [], seen = {};
     design.colours.forEach(function (c) { for (var k in c.sizes) if (!seen[k]) { seen[k] = 1; order.push(k); } });
@@ -235,7 +236,7 @@
     thumbsOf(line).then(function (ts) { if (!ts.length) return; pic.innerHTML = ""; pic.appendChild(thumbFigure(ts[0])); if (ts.length > 1) pic.appendChild(h("span", { class: "tag ik-more", text: "+" + (ts.length - 1) + " more view" + (ts.length > 2 ? "s" : "") })); });
     var colours = []; line.designs.forEach(function (d) { d.colours.forEach(function (c) { if (colours.indexOf(c.name) < 0) colours.push(c.name); }); });
     var printed = [];
-    line.designs.forEach(function (d) { d.positions.forEach(function (p) { printed.push((line.designs.length > 1 ? d.label + " " : "") + p.label + " " + cm(p.width_cm) + " × " + cm(p.height_cm) + " cm"); }); });
+    line.designs.forEach(function (d) { d.positions.forEach(function (p) { printed.push((line.designs.length > 1 ? d.label + " " : "") + p.label + " " + inch(p.width_cm) + " × " + inch(p.height_cm) + " in"); }); });
     var body = h("div", { class: "ik-line__body" }, [
       h("h2", { class: "t-h3", text: line.title }),
       h("p", { class: "t-small t-muted", text: line.brand + " · " + line.code + " · " + line.decoration }),
@@ -524,7 +525,7 @@
         ["Print position", "Printed size", "What is printed", "File"].forEach(function (x) { hd.appendChild(h("th", { text: x })); });
         pos.appendChild(h("thead", {}, hd));
         var pb = h("tbody");
-        d.positions.forEach(function (p) { pb.appendChild(h("tr", {}, [h("th", { scope: "row", text: p.label }), h("td", { class: "t-num", "data-label": "Printed size", text: cm(p.width_cm) + " × " + cm(p.height_cm) + " cm" }), h("td", { "data-label": "What is printed", text: p.what.join("; ") + (p.out ? " (part of it sits outside the print area and will be cut off)" : "") }), h("td", { "data-label": "File", text: fileLabel(line, p) })])); });
+        d.positions.forEach(function (p) { pb.appendChild(h("tr", {}, [h("th", { scope: "row", text: p.label }), h("td", { class: "t-num", "data-label": "Printed size", text: inch(p.width_cm) + " × " + inch(p.height_cm) + " in" }), h("td", { "data-label": "What is printed", text: p.what.join("; ") + (p.out ? " (part of it sits outside the print area and will be cut off)" : "") }), h("td", { "data-label": "File", text: fileLabel(line, p) })])); });
         pos.appendChild(pb);
         sec.appendChild(h("div", { class: "ik-tablewrap" }, pos));
         thumbsHolder.appendChild(sec);
