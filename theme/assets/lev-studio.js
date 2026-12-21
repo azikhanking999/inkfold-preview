@@ -843,7 +843,7 @@
       box.appendChild(drop); box.appendChild(input);
       if (it) {
         var dpi = Math.round(it.natW / (it.w / U));
-        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "Low resolution at this size. We will sharpen it, and contact you only if we cannot." }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
+        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("div", { class: "ls-lownote", role: "status" }, [h("strong", { text: "Low resolution at this size" }), h("span", { text: "We will sharpen it for you. If we cannot, we will contact you to change the design." })]) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
         box.appendChild(actionBar(it));
         box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
         if (!it.cut && !/svg/.test(it.src.slice(0, 30))) box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", text: "Remove white background", onclick: function () { knockOutWhite(it); } }));
@@ -1043,8 +1043,9 @@
           var solid = 0;
           edge.forEach(function (e) { if (skip[e]) return; solid++; var kk = (px[e * 4] >> 4) + "," + (px[e * 4 + 1] >> 4) + "," + (px[e * 4 + 2] >> 4); (bins[kk] = bins[kk] || { n: 0, r: 0, g: 0, b: 0 }); var q = bins[kk]; q.n++; q.r += px[e * 4]; q.g += px[e * 4 + 1]; q.b += px[e * 4 + 2]; if (!best || q.n > best.n) best = q; });
           var bg = null;
-          if (best && solid >= edge.length * 0.5 && best.n >= solid * 0.6) {
-            bg = [best.r / best.n, best.g / best.n, best.b / best.n];
+          var bc = best ? [best.r / best.n, best.g / best.n, best.b / best.n] : null;
+          if (bc && solid >= edge.length * 0.5 && best.n >= solid * 0.6 && (Math.min(bc[0], bc[1], bc[2]) > 225 || Math.max(bc[0], bc[1], bc[2]) < 40)) {   // only a plain white or black background
+            bg = bc;
             var stack = [], seen = new Uint8Array(N);
             var near = function (j) { return Math.abs(px[j * 4] - bg[0]) + Math.abs(px[j * 4 + 1] - bg[1]) + Math.abs(px[j * 4 + 2] - bg[2]) < 100; };
             edge.forEach(function (e) { if (!skip[e] && !seen[e] && near(e)) { seen[e] = 1; stack.push(e); } });
