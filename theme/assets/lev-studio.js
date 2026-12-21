@@ -220,7 +220,7 @@
          The box keeps its drawn size, but designs scale the same both ways and cannot go below the real height. */
       var W = a.widthIn * U, H = (a.maxHeightIn ? Math.min(a.maxHeightIn, a.heightIn) : a.heightIn) * U;
       var sxv = aw / W, syv = a.maxHeightIn ? sxv : ah / H;
-      return { vb: vb, ax: ax, ay: ay, aw: aw, ah: ah, W: W, H: H, boxH: ah / syv, sx: sxv, sy: syv, mirrorX: v.mirror ? 2 * (vb.x + vb.w / 2) : null };
+      return { vb: vb, ax: ax, ay: ay, aw: aw, ah: ah, W: W, H: H, boxH: a.maxHeightIn ? H : ah / syv, sx: sxv, sy: syv, mirrorX: v.mirror ? 2 * (vb.x + vb.w / 2) : null };
     }
     function inkDefault() { return colourCfg().dark ? "#ffffff" : "#000000"; }
 
