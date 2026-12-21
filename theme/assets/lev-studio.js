@@ -338,6 +338,8 @@
       el.boardBg = el.svg.appendChild(s("rect", { class: "ls-board" }));
       el.board = el.svg.appendChild(s("g", { "clip-path": "url(#ls-board)" }));
       el.garment = el.board.appendChild(s("image", { class: "ls-garment", preserveAspectRatio: "xMidYMid slice" }));
+      /* designs on the other print areas of the same side stay visible here, not editable */
+      el.ghost = el.svg.appendChild(s("g", { class: "ls-ghost", "pointer-events": "none" }));
       el.area = el.svg.appendChild(s("g", { class: "ls-area" }));
       el.areaBox = el.area.appendChild(s("rect", { class: "ls-area-box", x: 0, y: 0, rx: 8 }));
       el.guideV = el.area.appendChild(s("line", { class: "ls-guide" }));
@@ -379,8 +381,27 @@
         measure(it, node);
       });
       for (var id in nodes) if (!keep[id]) { nodes[id].remove(); delete nodes[id]; }
+      renderGhost(v);
       renderOverlay();
       renderStatus();
+    }
+    /* draw the designs of the other areas on this side (Full front, Left chest, Right chest) so they do not vanish */
+    var ghostSig = null;
+    function renderGhost(v) {
+      var others = groupViews(railKey(v.key)).filter(function (o) { return o.key !== v.key && items(o.key).length; });
+      var sig = v.key + "|" + st.colour + "|" + others.map(function (o) {
+        return o.key + ":" + items(o.key).map(function (it) { return [it.id, itemTransform(it), it.type === "text" ? [textString(it), it.font, it.size, it.colour, it.outline, it.outlineW, it.arc, it.spacing].join(",") : it.type === "image" ? it.w + "," + it.h + "," + it.src.length : it.w + "," + it.colour].join("~"); }).join(";");
+      }).join("||");
+      if (sig === ghostSig) return;
+      ghostSig = sig;
+      while (el.ghost.firstChild) el.ghost.removeChild(el.ghost.firstChild);
+      others.forEach(function (o) {
+        var g = geom(o), cid = "ls-gh-" + o.key;
+        var layer = s("g", { "clip-path": "url(#" + cid + ")" });
+        items(o.key).forEach(function (it) { layer.appendChild(s("g", { transform: itemTransform(it) }, [buildInner(it, "-gh" + o.key)])); });
+        el.ghost.appendChild(s("defs", {}, [s("clipPath", { id: cid }, [s("rect", { x: 0, y: 0, width: g.W, height: g.H })])]));
+        el.ghost.appendChild(s("g", { transform: "translate(" + g.ax + " " + g.ay + ") scale(" + g.sx + " " + g.sy + ")" }, [layer]));
+      });
     }
     function pxPerUnit() { var r = el.svg.getBoundingClientRect(), vb = el.svg.viewBox.baseVal, g = geom(viewCfg()); return (r.width / (vb.width || 1)) * g.sx || 0.3; }
     function renderOverlay() {
