@@ -429,3 +429,23 @@
 .ls-prev__cell { display: flex; flex-direction: column; gap: 2px; }
 .ls-prev__cell small { font-size: 12px; }
 .ls-prev__sizehelp { margin: 4px 0 10px; font-size: 13px; line-height: 1.45; }
+
+/* colour check: the design would be hard to see on the shirt */
+.ls-stage { grid-template-rows: minmax(0, 1fr) auto auto; }
+.ls-cnote-wrap { grid-column: 1 / -1; grid-row: 2; padding: 8px 16px 0; background: #fff; }
+.ls-cnote-wrap[hidden] { display: none; }
+.ls-status { grid-row: 3; }
+.ls-cnote { padding: 10px 14px; border-radius: 12px; background: #fff4e0; border: 1px solid #f0c987; color: #5c3c00; font-size: 13px; line-height: 1.4; }
+.ls-cnote strong { font-weight: 700; }
+.ls-cnote p { margin: 0 0 4px; }
+.ls-cnote ul { margin: 0 0 4px; padding-left: 18px; }
+.ls-cnote__why { font-size: 12.5px; opacity: 0.9; }
+.ls-cnote .textarea { min-height: 38px; height: 38px; resize: none; padding-top: 8px; margin-top: 4px; background: #fff; font-size: 13px; }
+.ls-cnote__ok { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #1d6b3a; }
+.ls-cnote__ok:empty { display: none; }
+@media (max-width: 900px) {
+  .ls-stage { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+  .ls-cnote-wrap { grid-row: 3; padding: 6px 12px 0; }
+  .ls-status { grid-row: 4; }
+  .ls.has-panel .ls-cnote-wrap { display: none; }
+}

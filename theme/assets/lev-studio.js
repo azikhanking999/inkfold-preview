@@ -843,7 +843,7 @@
       box.appendChild(drop); box.appendChild(input);
       if (it) {
         var dpi = Math.round(it.natW / (it.w / U));
-        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "May print blurry at this size" }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
+        box.appendChild(h("div", { class: "ls-filecard" }, [h("img", { src: it.src, alt: "" }), h("div", {}, [h("div", { class: "ls-prod__title", text: it.name || "Your picture" }), h("div", { class: "t-micro t-muted", text: inches(it.w) + " × " + inches(it.h) + " in on the shirt" }), /svg/.test(it.src.slice(0, 30)) ? h("span", { class: "tag tag--good", text: "Vector: prints sharp at any size" }) : dpi < 120 ? h("span", { class: "tag tag--warn", text: "Low resolution at this size. We will sharpen it, and contact you only if we cannot." }) : h("span", { class: "tag tag--good", text: "Sharp at this size" })])]));
         box.appendChild(actionBar(it));
         box.appendChild(slider("Rotate", "rot", -180, 180, 1, function (v) { return Math.round(v) + "°"; }));
         if (!it.cut && !/svg/.test(it.src.slice(0, 30))) box.appendChild(h("button", { class: "btn btn--ghost btn--sm btn--block", text: "Remove white background", onclick: function () { knockOutWhite(it); } }));
@@ -993,8 +993,147 @@
       product.views.forEach(function (v) { items(v.key).forEach(function (it) { if (it.colour === other && (it.type === "text" || it.type === "art")) it.colour = want; }); });
     }
 
+
+    /* ---------- colour clash: a design that is hard to see on the shirt ---------- */
+    function rgbOf(hex) { hex = String(hex || "").replace("#", ""); if (hex.length === 3) hex = hex.replace(/(.)/g, "$1$1"); var n = parseInt(hex, 16); if (isNaN(n) || hex.length !== 6) return null; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    function lumOf(c) { return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
+    function contrastOf(a, b) { var x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function labOf(c) {
+      var r = lin(c[0]), g = lin(c[1]), b = lin(c[2]);
+      var X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, Y = 0.2126 * r + 0.7152 * g + 0.0722 * b, Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+      function f(t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+      return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+    }
+    /* two colours "clash" when they are nearly the same, or one is too faint on the other */
+    function clashes(a, b) {
+      var A = labOf(a), B = labOf(b), de = Math.sqrt(Math.pow(A[0] - B[0], 2) + Math.pow(A[1] - B[1], 2) + Math.pow(A[2] - B[2], 2));
+      return de < 25 || contrastOf(a, b) < 1.6;
+    }
+    function colourWord(c) {
+      var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, hue = 0, sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      if (d) { if (mx === r) hue = ((g - b) / d) % 6; else if (mx === g) hue = (b - r) / d + 2; else hue = (r - g) / d + 4; hue *= 60; if (hue < 0) hue += 360; }
+      if (l > 0.9 && sat < 0.3) return "white"; if (l < 0.12) return "black"; if (sat < 0.15) return l < 0.35 ? "dark grey" : l < 0.7 ? "grey" : "light grey";
+      var n = hue < 15 || hue >= 345 ? "red" : hue < 40 ? "orange" : hue < 65 ? "yellow" : hue < 165 ? "green" : hue < 200 ? "teal" : hue < 255 ? "blue" : hue < 290 ? "purple" : "pink";
+      if (n === "red" && l > 0.7) n = "pink"; if (n === "orange" && l < 0.3) n = "brown";
+      return (l < 0.25 && n !== "brown" ? "dark " : l > 0.75 ? "light " : "") + n;
+    }
+    /* what we print it in instead: white or black, whichever shows on the shirt */
+    function swapFor(shirt) {
+      var w = contrastOf([255, 255, 255], shirt), b = contrastOf([0, 0, 0], shirt);
+      return w >= 3 && b >= 3 ? "white or black" : w >= b ? "white" : "black";
+    }
+    /* Read an uploaded picture once: which colours are in it, ignoring transparent pixels and a plain
+       background that touches the edge (white, black or any solid colour). */
+    var inkCache = {};
+    function inkKey(it) { return it.src.length + ":" + it.src.slice(-48); }
+    function analyseImage(it) {
+      var k = inkKey(it); if (inkCache[k]) return inkCache[k];
+      var rec = inkCache[k] = { state: "wait" }, img = new Image();
+      img.onload = function () {
+        try {
+          var nw = img.naturalWidth || 96, nh = img.naturalHeight || 96, sc = Math.min(1, 96 / Math.max(nw, nh)), w = Math.max(1, Math.round(nw * sc)), hh = Math.max(1, Math.round(nh * sc));
+          var c = document.createElement("canvas"); c.width = w; c.height = hh; var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, w, hh);
+          var px = ctx.getImageData(0, 0, w, hh).data, N = w * hh, skip = new Uint8Array(N), i, x, y;
+          for (i = 0; i < N; i++) if (px[i * 4 + 3] < 128) skip[i] = 1;
+          /* a solid background: most of the edge is one colour */
+          var edge = [], bins = {}, best = null;
+          for (x = 0; x < w; x++) { edge.push(x); edge.push((hh - 1) * w + x); }
+          for (y = 1; y < hh - 1; y++) { edge.push(y * w); edge.push(y * w + w - 1); }
+          var solid = 0;
+          edge.forEach(function (e) { if (skip[e]) return; solid++; var kk = (px[e * 4] >> 4) + "," + (px[e * 4 + 1] >> 4) + "," + (px[e * 4 + 2] >> 4); (bins[kk] = bins[kk] || { n: 0, r: 0, g: 0, b: 0 }); var q = bins[kk]; q.n++; q.r += px[e * 4]; q.g += px[e * 4 + 1]; q.b += px[e * 4 + 2]; if (!best || q.n > best.n) best = q; });
+          var bg = null;
+          if (best && solid >= edge.length * 0.5 && best.n >= solid * 0.6) {
+            bg = [best.r / best.n, best.g / best.n, best.b / best.n];
+            var stack = [], seen = new Uint8Array(N);
+            var near = function (j) { return Math.abs(px[j * 4] - bg[0]) + Math.abs(px[j * 4 + 1] - bg[1]) + Math.abs(px[j * 4 + 2] - bg[2]) < 100; };
+            edge.forEach(function (e) { if (!skip[e] && !seen[e] && near(e)) { seen[e] = 1; stack.push(e); } });
+            while (stack.length) {
+              var j = stack.pop(); skip[j] = 1; x = j % w; y = (j - x) / w;
+              [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].forEach(function (p) { if (p[0] < 0 || p[1] < 0 || p[0] >= w || p[1] >= hh) return; var jj = p[1] * w + p[0]; if (!seen[jj] && !skip[jj] && near(jj)) { seen[jj] = 1; stack.push(jj); } });
+            }
+          }
+          var tally = {}, total = 0;
+          for (i = 0; i < N; i++) { if (skip[i]) continue; var kq = (px[i * 4] >> 4) + "," + (px[i * 4 + 1] >> 4) + "," + (px[i * 4 + 2] >> 4); var t = tally[kq] = tally[kq] || { n: 0, r: 0, g: 0, b: 0 }; t.n++; t.r += px[i * 4]; t.g += px[i * 4 + 1]; t.b += px[i * 4 + 2]; total++; }
+          if (total < N * 0.01) {   // almost nothing left: the picture is one solid shape, keep every opaque pixel
+            tally = {}; total = 0; bg = null;
+            for (i = 0; i < N; i++) { if (px[i * 4 + 3] < 128) continue; var k2 = (px[i * 4] >> 4) + "," + (px[i * 4 + 1] >> 4) + "," + (px[i * 4 + 2] >> 4); var t2 = tally[k2] = tally[k2] || { n: 0, r: 0, g: 0, b: 0 }; t2.n++; t2.r += px[i * 4]; t2.g += px[i * 4 + 1]; t2.b += px[i * 4 + 2]; total++; }
+          }
+          rec.cols = []; for (var kk2 in tally) rec.cols.push({ n: tally[kk2].n, c: [tally[kk2].r / tally[kk2].n, tally[kk2].g / tally[kk2].n, tally[kk2].b / tally[kk2].n] });
+          rec.total = total; rec.frac = total / N; rec.bg = bg; rec.state = "ready";
+        } catch (e) { rec.state = "fail"; }
+        renderColourNote();
+      };
+      img.onerror = function () { rec.state = "fail"; };
+      img.src = it.src;
+      return rec;
+    }
+    /* how much of the design (by area) is the shirt's colour, and what colour is it */
+    function clashFor(shirt, list) {
+      var ink = 0, bad = 0, seen = {};
+      list.forEach(function (it) {
+        var area, frac, share = 0, dom = null;
+        if (it.type === "image") {
+          var rec = analyseImage(it); if (rec.state !== "ready" || !rec.total) return;
+          area = it.w * it.h; frac = rec.frac;
+          var badN = 0, top = 0; rec.cols.forEach(function (q) { if (clashes(q.c, shirt)) { badN += q.n; if (q.n > top) { top = q.n; dom = q.c; } } });
+          share = badN / rec.total;
+        } else {
+          var bb = it.type === "text" ? it.bb : null; area = bb ? bb.w * bb.h : it.w * it.h; if (!(area > 0)) area = (it.size || 100) * (it.size || 100); frac = 0.5;
+          var c = rgbOf(it.colour); if (!c) return;
+          var hidden = it.type === "text" && it.outline && it.outlineW > 0 && rgbOf(it.outline) && !clashes(rgbOf(it.outline), shirt);
+          if (clashes(c, shirt) && !hidden) { share = 1; dom = c; }
+        }
+        ink += area * frac; bad += area * frac * share;
+        if (share > 0 && dom) { var w = colourWord(dom); seen[w] = (seen[w] || 0) + area * frac * share; }
+      });
+      var word = null, m = 0; for (var w2 in seen) if (seen[w2] > m) { m = seen[w2]; word = w2; }
+      return { share: ink ? bad / ink : 0, word: word };
+    }
+    var CLASH_AT = 0.4;     // "a major part of the design" starts at 40% of its ink
+    function colourClashes() {
+      var g = designGroups().filter(function (x) { return x.colours.indexOf(st.colour) >= 0; })[0]; if (!g) return [];
+      var all = []; product.views.forEach(function (v) { (designFor(g.colours[0])[v.key] || []).forEach(function (it) { all.push(it); }); });
+      if (!all.length) return [];
+      var out = [], done = {};
+      g.colours.forEach(function (code) {
+        var base = baseOf(code); if (done[base]) return; done[base] = 1;
+        var cc = colourCfg(code), shirt = cc && rgbOf(cc.hex); if (!shirt) return;
+        var r = clashFor(shirt, all);
+        if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85 });
+      });
+      return out;
+    }
+    /* the note, in the studio and on the last step; withField adds a box that fills in the order notes */
+    function colourNoteBox(list, withField) {
+      var one = list.length === 1, first = list[0];
+      var tail = " We usually switch dark designs to white on dark shirts. Want it printed exactly as it is? Leave us a note.";
+      var head = one
+        ? (first.whole ? "Your design is " : "Most of your design is ") + first.word + ", like the " + first.name + " shirt, so it would be hard to see. We will print it in " + first.swap + "." + tail
+        : "Some of your design would be hard to see on these shirts, so we change its colour:";
+      var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head])]);
+      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", { text: (c.whole ? "" : "Most of it is ") + c.word + " on " + c.name + ": we print it in " + c.swap })); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }); }
+      if (withField) {
+        var ok = h("span", { class: "ls-cnote__ok", text: st.notes.trim() ? "Thanks, we will read your note before we print." : "" });
+        var ta = h("textarea", { class: "textarea", rows: 1, placeholder: "Your note, for example: print it exactly as I uploaded it", "aria-label": "Note for our art team", value: st.notes, oninput: function (e) { st.notes = e.target.value; ok.textContent = st.notes.trim() ? "Thanks, we will read your note before we print." : ""; persist(); } });
+        box.appendChild(ta); box.appendChild(ok);
+      }
+      return box;
+    }
+    var cnoteSig = "";
+    function renderColourNote() {
+      if (!el.cnote) return;
+      var list = st.step === "design" ? colourClashes() : [], sig = JSON.stringify(list);
+      el.cnote.hidden = !list.length;
+      if (el.cnote.parentNode) el.cnote.parentNode.classList.toggle("has-cnote", !!list.length);
+      if (sig === cnoteSig) return;
+      cnoteSig = sig; el.cnote.innerHTML = "";
+      if (list.length) el.cnote.appendChild(colourNoteBox(list, true));
+    }
+
     /* ---------- status, thumbnails, chrome ---------- */
-    function renderStatus() {
+    function renderStatus() { renderStatusBar(); renderColourNote(); }
+    function renderStatusBar() {
       if (!el.status) return;
       el.status.innerHTML = "";
       var locs = locations();
@@ -1068,7 +1207,7 @@
       root.setAttribute("data-step", st.step);
       // the live stage is hidden on the other steps, and hidden text cannot be measured
       if (st.step === "design") renderStage();
-      renderPanel(); renderRail(); renderChrome(); renderStepBody();
+      renderPanel(); renderRail(); renderChrome(); renderStepBody(); renderColourNote();
     }
 
     /* ---------- quantity + review ---------- */
@@ -1172,6 +1311,7 @@
         shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: l.wIn.toFixed(1) + " × " + l.hIn.toFixed(1) + " in · " + l.tierLabel }) : null])])); });
         left.appendChild(mocks);
       });
+      var clashList = colourClashes(); if (clashList.length) left.appendChild(colourNoteBox(clashList, false));
       left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 3 inches below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
       left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
       var rows = h("div", { class: "ls-lines" });
@@ -1574,6 +1714,7 @@
         ])
       ]);
       el.status = h("div", { class: "ls-status" });
+      el.cnote = h("div", { class: "ls-cnote-wrap", hidden: true });
       el.views = h("div", { class: "ls-views" });
       el.areas = h("div", { class: "ls-areas", role: "group", "aria-label": "Where on the front", hidden: true });
       var stageWrap = h("div", { class: "ls-stage" }, [
@@ -1584,6 +1725,7 @@
         el.areas,
         h("div", { class: "ls-canvas" }, [buildStage(), buildTouch()]),
         el.views,
+        el.cnote,
         el.status
       ]);
       el.stepBody = h("main", { class: "ls-stepbody" });
