@@ -1,8 +1,8 @@
-/* UK store pricing engine.
+/* UK store pricing engine .
    One place that knows the rules, used by the listing-page calculator and the
    design studio so both always show the same number.
 
-   Rules:
+   Rules (2026-11-12):
    - unit price  = (blank + decoration for every decorated location) x (1 - bulk discount)
    - total       = quantity x unit price + setup + size upcharges
    - the bulk discount covers the blank and the decoration, not setup or upcharges

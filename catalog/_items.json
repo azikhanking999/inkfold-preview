@@ -1,5 +1,5 @@
 {
-  "_note": "The custom items that are live on the Lev store, with the settings the new site needs. Source: master sheet 'Listing Specs' (sizes, selling price, size upcharges, category, material, fit, customize options, locations, SanMar link) and the store's own product titles and handles, read 2026-11-12. Selling prices only: Lev's costs stay in the sheet. 'kind' picks the print-area template in tools/make_items.py. LPC54 is live on the store but has no row in the sheet, so its price is the store's.",
+  "_note": "The custom items that are live on the existing store, with the settings the new site needs. Source: master sheet 'Listing Specs' (sizes, selling price, size upcharges, category, material, fit, customize options, locations, SanMar link) and the store's own product titles and handles, read 2026-11-12. Selling prices only: the store's costs stay in the sheet. 'kind' picks the print-area template in tools/make_items.py. LPC54 is live on the store but has no row in the sheet, so its price is the store's.",
   "items": [
     {
       "sku": "PC54",

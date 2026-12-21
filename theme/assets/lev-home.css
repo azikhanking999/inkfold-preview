@@ -228,14 +228,14 @@ a.talk__way:hover .t-eyebrow { color: rgba(14, 14, 16, 0.7); }
   .stat:nth-child(n + 3) { border-top: 1.5px solid var(--ink); }
 }
 
-/* the closing block: white headline on the orange */
+/* the closing block: white headline on the orange (2026-11-14) */
 .closer h2 { color: #fff; letter-spacing: -0.012em; word-spacing: 0.06em; line-height: 1; font-variation-settings: "wdth" 96; }   /* white on orange needs more air between letters than the black headlines */
 
 /* the banner's button and coloured word follow the item being shown: orange shirts, purple hoodies, hot pink hats, kelly green bags */
 .hero .btn--accent { --fg: var(--accent-ink, var(--ink)); transition-property: transform, background, box-shadow, color, translate; }
 .hero__swap { transition: color 400ms var(--ease-out); }
 
-/* the "No colour limits" sticker takes the banner colour, and its words are white on every colour */
+/* the "No colour limits" sticker takes the banner colour, and its words are white on every colour (2026-11-14) */
 .hero__stage .sticker--3 { color: #fff; transition: background 300ms; }
 
 /* the changing word sits in a clipped box (so words can slide in and out); give the box a little room at the sides so the last letter is not cut */
@@ -514,7 +514,7 @@ html.mo .pt .mo-badge { left: 30%; top: 6%; bottom: auto; width: clamp(84px, 7.4
 }
 @media (prefers-reduced-motion: reduce) { .bn-track, .bn-item__in, .bn-badge__spin { animation: none; } }
 
-/* Sticker look (2026-12-04): colours, crushed headline type, pills and sticker art in the manner of the Slush reference
+/* Sticker look (2026-12-04): colours, crushed headline type, pills and sticker art in the manner of the Slush reference the owner sent
    (styles.refero.design, "inflatable sticker universe on pastel paper"). The stickers are our own drawings. Version before this: prototype/_old/*.hero-v4.* */
 .bn-tab, .bn-ctl { border-radius: var(--r-pill); }
 .bn-tab { padding-inline: 12px; }
@@ -559,7 +559,7 @@ main.stk-home .closer { background: #fb4903; }
 .stk-h { display: inline-block; width: 0.78em; margin-left: 0.2em; vertical-align: -0.1em; rotate: 9deg; }
 .stk-h svg { display: block; width: 100%; height: auto; overflow: visible; animation: stk-bob 5.4s ease-in-out var(--d, 0s) infinite; }
 @media (prefers-reduced-motion: reduce) { .stk-h svg { animation: none; } }
-/* no white glare on the item tiles when the mouse is over them; the glare itself is in lev-motion.css */
+/* no white glare on the item tiles when the mouse is over them (2026-12-04); the glare itself is in lev-motion.css */
 html.mo main.stk-home .cat::after { display: none; }
 
 /* Colourful bulk price calculator (2026-12-04): each bulk step has its own sticker colour, the slider fills in a colour run, and the price sits on a yellow sticker panel */
@@ -582,9 +582,9 @@ main.stk-home .bulk__num { font-size: clamp(60px, 8vw, 116px); }
 /* side-margin shapes as stickers on the home page (the shapes come from lev-motion.js; the script at the end of index.html redraws them) */
 html.mo main.stk-home .mo-deco { opacity: 0; }
 html.mo main.stk-home .mo-deco.is-stk { opacity: 1; fill: none; stroke: none; overflow: visible; animation: stk-bob 5.6s ease-in-out var(--d, 0s) infinite; }
-/* the moving strip of customer types: every word in the normal solid font, no outlined words */
+/* the moving strip of customer types: every word in the normal solid font, no outlined words (2026-12-04) */
 main.stk-home .words span:nth-child(odd) { color: inherit; -webkit-text-stroke: 0; }
-/* the pink main button (every sixth section from the third, see lev-site.css) is lavender on the home page */
+/* the pink main button (every sixth section from the third, see lev-site.css) is lavender on the home page (2026-12-04) */
 main.stk-home > section:not(.hero):nth-of-type(6n+3) { --btn-bg: #e9ccff; --btn-hover: #f3e2ff; --btn-fg: #0e0e10; }
 /* the other rotating main-button colours on the home page, moved onto the sticker colours: teal becomes blue, the old purple and yellow become the reference's violet and yellow */
 main.stk-home > section:not(.hero):nth-of-type(6n+4) { --btn-bg: #4da2ff; --btn-hover: #74b7ff; --btn-fg: #0e0e10; }

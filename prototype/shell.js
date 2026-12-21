@@ -10,6 +10,7 @@ window.LevSiteManual = true;
   var chev = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
   var ico = {
     search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+    orders: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>',
     cart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11H6.2L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg>',
     phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4l1 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 1v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></svg>',
     menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -73,7 +74,8 @@ window.LevSiteManual = true;
       '<div class="lev-header__right">' +
         '<a class="lev-phone" href="tel:' + B.tel + '">' + ico.phone + "<span>" + B.phone + "</span></a>" +
         '<a class="lev-iconlink" href="#" aria-label="Search">' + ico.search + "</a>" +
-        '<a class="lev-iconlink" href="#" aria-label="Cart">' + ico.cart + "</a>" +
+        '<a class="lev-iconlink lev-orders" data-link="orders" href="#" aria-label="My orders" title="My orders">' + ico.orders + "</a>" +
+        '<a class="lev-iconlink lev-cart" data-link="cart" href="#" aria-label="Cart">' + ico.cart + '<b class="lev-cart__n" data-cart-n hidden></b></a>' +
         '<a class="btn btn--accent btn--sm" data-link="studio" href="#">Start designing</a>' +
         '<button class="lev-iconlink lev-burger" data-drawer-open aria-label="Menu">' + ico.menu + "</button>" +
       "</div></div>" +
@@ -85,7 +87,7 @@ window.LevSiteManual = true;
     '<div class="lev-scrim"></div>' +
     '<div class="lev-drawer" aria-label="Menu"><div class="lev-drawer__top"><a class="lev-logo lev-wordmark" data-link="home" href="#">' + B.name + '<i></i></a><button class="lev-iconlink" data-drawer-close aria-label="Close menu">' + ico.close + "</button></div>" +
       '<div class="lev-drawer__body">' + MENU.map(function (m) { return "<details><summary>" + m.cat + chev + '</summary><div data-cat-drawer="' + m.cat + '"></div></details>'; }).join("") +
-      '<div class="lev-drawer__plain"><a data-link="catalog" href="#">All products</a><a data-link="home#how" href="#">How it works</a><a data-link="home#faq" href="#">Questions</a></div></div>' +
+      '<div class="lev-drawer__plain"><a data-link="catalog" href="#">All products</a><a data-link="home#how" href="#">How it works</a><a data-link="home#faq" href="#">Questions</a><a data-link="cart" href="#">Cart</a><a data-link="orders" href="#">My orders</a></div></div>' +
       '<div class="lev-drawer__foot"><a class="btn btn--accent btn--block btn--lg" data-link="studio" href="#">Start designing</a><a class="btn btn--ghost btn--block" href="tel:' + B.tel + '">Call ' + B.phone + "</a></div></div>";
 
   var fico = {
@@ -101,7 +103,7 @@ window.LevSiteManual = true;
         '<p class="lev-footer__big">Made in London,<br>delivered free.</p><p class="lev-footer__lead">Custom clothing, printed and embroidered in London, with every design checked by a person.</p>' +
         '<ul class="lev-footer__proof"><li>Free UK delivery</li><li>Minimum 6 pieces</li><li>Up to 46% off in bulk</li></ul></div>' +
       '<div class="lev-footer__col reveal" style="--reveal-delay:60ms"><h4>Shop</h4><ul>' + MENU.map(function (m) { return '<li><a data-link="catalog:' + m.cat + '" data-dot="' + m.key + '" href="#">' + m.cat + "</a></li>"; }).join("") + '<li><a data-link="catalog" href="#">All products</a></li></ul></div>' +
-      '<div class="lev-footer__col reveal" style="--reveal-delay:120ms"><h4>Help</h4><ul><li><a data-link="home#how" href="#">How it works</a></li><li><a data-link="home#faq" href="#">Questions</a></li><li><a data-link="studio" href="#">Design studio</a></li></ul></div>' +
+      '<div class="lev-footer__col reveal" style="--reveal-delay:120ms"><h4>Help</h4><ul><li><a data-link="home#how" href="#">How it works</a></li><li><a data-link="home#faq" href="#">Questions</a></li><li><a data-link="studio" href="#">Design studio</a></li><li><a data-link="orders" href="#">My orders</a></li></ul></div>' +
       '<div class="lev-footer__col reveal" style="--reveal-delay:180ms"><h4>Contact</h4><ul class="lev-footer__contact">' +
         '<li><a href="tel:' + B.tel + '"><i>' + ico.phone + "</i><span>" + B.phone + "</span></a></li>" +
         '<li><a href="mailto:' + B.email + '"><i>' + fico.mail + "</i><span>" + B.email + "</span></a></li></ul></div>" +
@@ -194,7 +196,21 @@ window.LevSiteManual = true;
       else if (kind === "catalog") { var cs = arg.split("|"); a.href = D.url.catalog(cs[0], cs[1]); }
       else if (kind === "studio") a.href = D.url.studio(arg || "PC54");
       else if (kind === "product") a.href = D.url.product(arg || "PC54");
+      else if (kind === "cart" || kind === "checkout" || kind === "orders") a.href = D.url[kind];
+      else if (kind === "order") a.href = D.url.order(arg);
     });
   }
   window.LevResolveLinks = resolveLinks;
+
+  /* the number on the cart icon: lines in the demo cart, read straight from the browser's storage */
+  function cartBadge() {
+    var n = 0;
+    try { n = (JSON.parse(localStorage.getItem("inkfold:cart") || "[]") || []).length; } catch (e) { n = 0; }
+    document.querySelectorAll("[data-cart-n]").forEach(function (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n); });
+    var a = document.querySelector(".lev-cart"); if (a) a.setAttribute("aria-label", n ? "Cart, " + n + (n === 1 ? " item" : " items") : "Cart");
+  }
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(cartBadge, 0); });
+  window.addEventListener("storage", cartBadge);
+  window.addEventListener("inkfold-change", cartBadge);
+  window.addEventListener("pageshow", cartBadge);
 })();

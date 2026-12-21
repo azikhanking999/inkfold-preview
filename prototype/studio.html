@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design studio · Inkfold</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="../theme/assets/lev-base.css?v=1206t">
-  <link rel="stylesheet" href="../theme/assets/lev-studio.css?v=1206t">
-  <link rel="stylesheet" href="../theme/assets/lev-pages.css?v=1206t">
+  <link rel="stylesheet" href="../theme/assets/lev-base.css?v=1219k">
+  <link rel="stylesheet" href="../theme/assets/lev-studio.css?v=1219k">
+  <link rel="stylesheet" href="../theme/assets/lev-pages.css?v=1219k">
 </head>
 <body>
   <div id="studio"></div>
   <script src="data.js"></script>
-  <script src="../theme/assets/lev-pricing.js?v=1206t"></script>
-  <script src="../theme/assets/lev-studio.js?v=1206t"></script>
+  <script src="../theme/assets/lev-pricing.js?v=1219k"></script>
+  <script src="../theme/assets/inkfold-store.js?v=1219k"></script>
+  <script src="../theme/assets/inkfold-render.js?v=1219k"></script>
+  <script src="../theme/assets/lev-studio.js?v=1219k"></script>
   <script>
     (async function () {
       const q = new URLSearchParams(location.search);
@@ -30,7 +31,7 @@
         product, pricing, clipart,
         colour: q.get("color"), method: q.get("method"), panel: q.get("panel"),
         brand: D.brand,
-        homeUrl: D.url.home, productUrl: D.url.product(sku)
+        homeUrl: D.url.home, productUrl: D.url.product(sku), cartUrl: D.url.cart, studioUrl: location.pathname.split('/').pop() + location.search
       });
       // Coming from the home page's preview with words typed there: start the design with them.
       // Only on an empty design, and the words are taken off the address so a reload does not add them twice.

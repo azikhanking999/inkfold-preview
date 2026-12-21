@@ -33,6 +33,11 @@ window.LEV_DATA = {
     // every category has its own page; with no category this is the full catalog
     catalog: function (cat, sub) { return cat ? "category.html?cat=" + encodeURIComponent(cat) + (sub ? "&sub=" + encodeURIComponent(sub) : "") : "catalog.html"; },
     product: function (sku, colour) { return "product.html?sku=" + encodeURIComponent(sku) + (colour ? "&color=" + encodeURIComponent(colour) : ""); },
-    studio: function (sku, colour) { return "studio.html?sku=" + encodeURIComponent(sku) + (colour ? "&color=" + encodeURIComponent(colour) : ""); }
+    studio: function (sku, colour) { return "studio.html?sku=" + encodeURIComponent(sku) + (colour ? "&color=" + encodeURIComponent(colour) : ""); },
+    // the demo cart, checkout and orders (see inkfold-pages.js)
+    cart: "cart.html",
+    checkout: "checkout.html",
+    orders: "orders.html",
+    order: function (id) { return "order.html?id=" + encodeURIComponent(id); }
   }
 };

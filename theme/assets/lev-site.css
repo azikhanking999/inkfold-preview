@@ -228,7 +228,7 @@
   }
 }
 
-/* ---- Section button colours: each section of a page gets its own solid button colour.
+/* ---- Section button colours (2026-11-15): each section of a page gets its own solid button colour.
    The words are black or white, whichever reads better on that colour. The banner and the header keep their own. ---- */
 .btn--accent { --bg: var(--btn-bg, var(--accent)); --fg: var(--btn-fg, var(--ink)); }
 .btn--accent:hover { --bg: var(--btn-hover, var(--accent-hover)); }
@@ -334,7 +334,7 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 .lev-footer__heart, .lev-footer__heartimg { display: none; }
 
 /* ---------- Colourful footer (2026-12-04): sticker colours, in the manner of the Slush reference ----------
-    Version before: prototype/_old/*.footer-v1.* */
+   The owner: "footer should be a bit more colorful and live." Version before: prototype/_old/*.footer-v1.* */
 .lev-footer { --bands: linear-gradient(90deg, #4da2ff 0 16.66%, #55db9c 16.66% 33.33%, #ffd731 33.33% 50%, #fb4903 50% 66.66%, #e9ccff 66.66% 83.33%, #5c4ade 83.33% 100%); }
 .lev-line { height: 10px; background: var(--bands); background-size: 50% 100%; }
 .lev-line i { display: none; }
@@ -456,3 +456,9 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 }
 /* smallest phones (320 px): the top bar icons sit a little closer so the menu button stays on screen */
 @media (max-width: 350px) { .lev-header__right { gap: 5px; } .lev-header__in { gap: 8px; } .lev-header .lev-iconlink, .lev-header .lev-phone, .lev-header .lev-burger { width: 38px; height: 38px; min-width: 0; padding: 0; } }
+
+/* ---- demo cart: the number on the cart icon, and the "My orders" icon ---- */
+.lev-header .lev-cart:hover { background: #e9ccff; }
+.lev-cart__n { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--accent, #fb4903); color: #fff; font: 700 11px/16px var(--font-body, system-ui); text-align: center; font-variant-numeric: tabular-nums; }
+.lev-cart__n[hidden] { display: none; }
+@media (max-width: 480px) { .lev-header .lev-orders { display: none; } }

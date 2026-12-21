@@ -1,4 +1,4 @@
-/* Design studio. Reads tokens from lev-base.css. */
+/* design studio. Reads tokens from lev-base.css. */
 
 .ls { display: grid; grid-template-rows: auto 1fr; height: 100dvh; background: var(--paper); overflow: hidden; }
 .ls[data-step="quantity"], .ls[data-step="preview"], .ls[data-step="review"] { height: auto; min-height: 100dvh; overflow: visible; }

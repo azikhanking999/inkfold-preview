@@ -291,7 +291,7 @@
       list.forEach(function (it) { corners(it).forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); });
       if (x0 < -1 || y0 < -1 || x1 > g.W + 1 || y1 > g.H + 1) out = true;
       x0 = clamp(x0, 0, g.W); x1 = clamp(x1, 0, g.W); y0 = clamp(y0, 0, g.H); y1 = clamp(y1, 0, g.H);
-      return { w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0), out: out };
+      return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0), out: out };
     }
     function locationInfo(key, code) {
       var b = viewBounds(key, code); if (!b) return null;
@@ -759,7 +759,7 @@
         img.onload = function () {
           var g = geom(viewCfg()), nw = img.naturalWidth || 600, nh = img.naturalHeight || 600;
           var w = Math.min(g.W * 0.7, g.H * 0.7 * nw / nh);
-          addItem({ type: "image", src: fr.result, name: file.name, natW: nw, natH: nh, w: w, h: w * nh / nw });
+          addItem({ type: "image", src: fr.result, name: file.name, mime: file.type, natW: nw, natH: nh, w: w, h: w * nh / nw });
           openPanel("upload", true);
         };
         img.src = fr.result;
@@ -773,7 +773,7 @@
         var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0);
         var d = ctx.getImageData(0, 0, c.width, c.height), px = d.data;
         for (var i = 0; i < px.length; i += 4) { var m = Math.min(px[i], px[i + 1], px[i + 2]); if (m > 235) px[i + 3] = 0; else if (m > 205) px[i + 3] = Math.round(px[i + 3] * (235 - m) / 30); }
-        ctx.putImageData(d, 0, 0); it.src = c.toDataURL("image/png"); it.cut = true; renderStage(); renderPanel(); commit();
+        ctx.putImageData(d, 0, 0); if (!it.orig) it.orig = it.src; it.src = c.toDataURL("image/png"); it.cut = true; renderStage(); renderPanel(); commit();
       };
       img.src = it.src;
     }
@@ -1052,21 +1052,10 @@
       drawSide(); grid.appendChild(left); grid.appendChild(side); wrap.appendChild(grid);
       return wrap;
     }
-    function stepReview() {
-      var q = quote(), wrap = h("div", { class: "ls-step" }), d = P.delivery(pricing);
-      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 4 of 4" }), h("h2", { class: "t-h1", text: st.designName ? "“" + st.designName + "” is ready" : "Your order" }), h("p", { class: "t-lead", text: "Check the preview and the price. We review every design by hand before it prints." })]));
-      var grid = h("div", { class: "ls-step__grid" }), left = h("div", { class: "stack", style: { "--gap": "16px" } });
-      var many = q.groups.length > 1;
-      q.groups.forEach(function (g, gi) {
-        var code = many ? g.colours[0] : st.colour, mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
-        if (many) left.appendChild(h("div", { class: "ls-designhead" }, [h("strong", { text: "Design " + (gi + 1) }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
-        shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm · " + l.tierLabel }) : null])])); });
-        left.appendChild(mocks);
-      });
-      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 8 cm below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
-      left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
-      var rows = h("div", { class: "ls-lines" });
-      function line(a, b, cls) { rows.appendChild(h("div", { class: "ls-line " + (cls || "") }, [h("span", { text: a }), h("span", { class: "t-num", text: b })])); }
+    /* The price lines of an order as [text, amount, class] rows: shown on the Price step and kept with the cart line. */
+    function priceRows(q) {
+      var out = [], many = q.groups.length > 1;
+      function line(a, b, cls) { out.push([a, b, cls || ""]); }
       if (!many) {
         line(product.title + " × " + q.qty, P.money(q.blank) + " each");
         q.locations.forEach(function (l) { line(l.label + " · " + l.tierLabel.toLowerCase() + " (" + l.size.toLowerCase() + ")", "+" + P.money(l.price) + " each"); });
@@ -1086,6 +1075,23 @@
       var nSet = many ? q.setupLocations : q.locations.length;
       if (q.setup) line("One-time setup (" + nSet + " location" + (nSet === 1 ? "" : "s") + (many ? ", once for all designs" : "") + ")", P.money(q.setup));
       if (q.upcharge) line("Larger sizes", P.money(q.upcharge));
+      return out;
+    }
+    function stepReview() {
+      var q = quote(), wrap = h("div", { class: "ls-step" }), d = P.delivery(pricing);
+      wrap.appendChild(h("div", { class: "ls-step__head" }, [h("div", { class: "t-eyebrow", text: "Step 4 of 4" }), h("h2", { class: "t-h1", text: st.designName ? "“" + st.designName + "” is ready" : "Your order" }), h("p", { class: "t-lead", text: "Check the preview and the price. We review every design by hand before it prints." })]));
+      var grid = h("div", { class: "ls-step__grid" }), left = h("div", { class: "stack", style: { "--gap": "16px" } });
+      var many = q.groups.length > 1;
+      q.groups.forEach(function (g, gi) {
+        var code = many ? g.colours[0] : st.colour, mocks = h("div", { class: "ls-mocks" }), shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
+        if (many) left.appendChild(h("div", { class: "ls-designhead" }, [h("strong", { text: "Design " + (gi + 1) }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
+        shown.forEach(function (key) { var l = locationInfo(key, code); mocks.appendChild(h("figure", { class: "ls-mock card" }, [staticView(key, code, "r" + gi), h("figcaption", {}, [h("strong", { text: viewCfg(key).label }), l ? h("span", { class: "t-small t-muted t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm · " + l.tierLabel }) : null])])); });
+        left.appendChild(mocks);
+      });
+      left.appendChild(h("label", { class: "field" }, [h("span", { text: "Notes for our art team (optional)" }), h("textarea", { class: "textarea", placeholder: "Example: match the blue to our logo, keep the text 8 cm below the collar.", value: st.notes, oninput: function (e) { st.notes = e.target.value; persist(); } })]));
+      left.appendChild(h("div", { class: "card ls-pf-card" }, [printFilesBox(renderStepBody)]));
+      var rows = h("div", { class: "ls-lines" });
+      priceRows(q).forEach(function (r) { rows.appendChild(h("div", { class: "ls-line " + (r[2] || "") }, [h("span", { text: r[0] }), h("span", { class: "t-num", text: r[1] })])); });
       var side = h("aside", { class: "ls-sum card" }, [
         h("div", { class: "ls-price" }, [h("span", { class: "t-eyebrow", text: "Total" }), h("strong", { class: "t-num", text: P.money(q.total) }), h("span", { class: "t-small t-muted t-num", text: P.money(q.perPiece) + (many ? " per piece on average, all in" : " per piece, all in") })]),
         q.saved > 0 ? h("p", { class: "tag tag--good", text: "You save " + P.money(q.saved) + " with the bulk discount" }) : null,
@@ -1105,6 +1111,22 @@
       if (it.type === "art") return "Art" + (it.name ? ": " + it.name : " from our library");
       return "Your picture" + (it.name ? ": " + it.name : "");
     }
+    /* How much bigger or smaller the print is on each garment size (1 = as designed). The per-size rules from
+       the size chart will go here later; until then every size gets the printed size as designed. */
+    function printScale(size) { return 1; }
+    function cmText(w, hh) { return w.toFixed(1) + " × " + hh.toFixed(1) + " cm"; }
+    /* A small table: print size on each garment size that was ordered, one column per print position. */
+    function sizePrintTable(g, z) {
+      var sizes = product.sizes.filter(function (s) { return (parseInt(z[s], 10) || 0) > 0; });
+      if (!sizes.length || !g.locations.length) return null;
+      var cols = "70px repeat(" + g.locations.length + ", minmax(0, 1fr))", box = h("div", { class: "ls-prev__locs" });
+      box.appendChild(h("div", { class: "ls-prev__row is-head", style: { gridTemplateColumns: cols } }, [h("span", { text: "Size" })].concat(g.locations.map(function (l) { return h("span", { text: l.label + " print" }); }))));
+      sizes.forEach(function (s) {
+        var k = printScale(s);
+        box.appendChild(h("div", { class: "ls-prev__row", style: { gridTemplateColumns: cols } }, [h("strong", { text: s })].concat(g.locations.map(function (l) { return h("span", { class: "t-num", text: cmText(l.wIn * 2.54 * k, l.hIn * 2.54 * k) }); }))));
+      });
+      return h("div", { class: "ls-prev__sizeprint" }, [h("div", { class: "t-eyebrow", text: "Print size on each garment size" }), box]);
+    }
     /* The preview as one HTML file the customer keeps: pictures are packed inside it, so it opens anywhere. */
     var PREVIEW_CSS = "*{box-sizing:border-box}body{margin:0;padding:32px 20px 48px;background:#f4f1ea;color:#111;font:15px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}" +
       ".page{max-width:860px;margin:0 auto;padding:36px 40px;background:#fff;border:1.5px solid #111;border-radius:18px}" +
@@ -1116,6 +1138,7 @@
       ".ls-prev__design{padding-top:22px;border-top:2px solid #111}.ls-prev__design>*{margin:0 0 20px}.ls-prev__design>*:last-child{margin-bottom:0}.ls-prev__design>h3{margin-bottom:10px}" +
       ".ls-designhead{display:flex;align-items:baseline;gap:8px}" +
       ".ls-prev__locs{border:1.5px solid #111;border-radius:12px;overflow:hidden}.ls-prev__row{display:grid;grid-template-columns:110px 120px 210px 1fr;gap:14px;padding:10px 14px;font-size:14px;border-top:1px solid #d9d5cc}.ls-prev__row.is-3{grid-template-columns:2fr 1fr 1fr}.ls-prev__row.is-head{border-top:0;background:#f4f1ea;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}" +
+      ".ls-prev__sizeprint{display:grid;gap:8px;margin-top:-6px}.ls-prev__sizeprint .t-eyebrow{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b}" +
       ".ls-prev__colour{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto 1fr;column-gap:28px;row-gap:12px;padding-top:20px;border-top:1px dashed #bdb8ad}" +
       ".ls-prev__colourhead{grid-column:1;display:flex;align-items:center;gap:8px;font-size:17px}.ls-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);border:1px solid #111}" +
       ".ls-prev__sizes{grid-column:1;display:flex;flex-wrap:wrap;align-content:start;gap:8px}.ls-prev__size{display:inline-flex;gap:6px;padding:4px 12px;border:1.5px solid #111;border-radius:999px;font-size:14px}" +
@@ -1137,25 +1160,44 @@
     function asDataUrl(url) {
       return fetch(url).then(function (r) { return r.blob(); }).then(function (b) { return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.onerror = function () { ok(url); }; fr.readAsDataURL(b); }); }).catch(function () { return url; });
     }
-    function downloadPreview() {
-      var src = el.stepBody.querySelector(".ls-prev"); if (!src) return;
-      var node = src.cloneNode(true);
+    /* The preview as one standalone HTML text (and a file name). Built from the Preview step; with no step on
+       screen, from a fresh copy of it. Used by the Download button and kept with every cart line. */
+    /* In the downloaded preview, a click on any item picture opens it large; a second click zooms in further. */
+    var ZOOM_SNIPPET = "<style>.ls-mock{cursor:zoom-in}.zoomhint{margin:0 0 14px;font-size:13px;color:#6b6b6b}" +
+      ".zb{position:fixed;inset:0;z-index:9999;display:none;background:rgba(14,14,16,.82);overflow:auto;padding:56px 16px 24px;-webkit-overflow-scrolling:touch}.zb.on{display:block}" +
+      ".zb__in{margin:0 auto;width:min(92vw,82vh);max-width:none;background:#fff;border:1.5px solid #111;border-radius:16px;padding:12px;cursor:zoom-in}.zb__in.big{width:min(220vw,2000px);cursor:zoom-out}.zb__in svg{display:block;width:100%;height:auto}" +
+      ".zb__cap{margin:10px 4px 2px;font:600 14px/1.3 system-ui,sans-serif}.zb__x{position:fixed;top:12px;right:14px;z-index:10000;width:40px;height:40px;border:1.5px solid #111;border-radius:50%;background:#fff;font:600 20px/1 system-ui,sans-serif;cursor:pointer}" +
+      "@media print{.zb,.zb__x,.zoomhint{display:none!important}.ls-mock{cursor:auto}}</style>" +
+      "<div class=zb id=zb><button class=zb__x type=button aria-label=Close>&times;</button><div class=zb__in id=zbin></div></div><script>(function(){var zb=document.getElementById('zb'),zi=document.getElementById('zbin');" +
+      "function close(){zb.classList.remove('on');zi.classList.remove('big');zi.innerHTML='';document.body.style.overflow=''}" +
+      "function open(f){var s=f.querySelector('svg');if(!s)return;zi.innerHTML='';zi.appendChild(s.cloneNode(true));var c=f.querySelector('figcaption');if(c){var d=document.createElement('div');d.className='zb__cap';d.textContent=c.textContent;zi.appendChild(d)}zb.classList.add('on');zb.scrollTop=0;document.body.style.overflow='hidden'}" +
+      "[].forEach.call(document.querySelectorAll('.ls-mock'),function(f){f.setAttribute('tabindex','0');f.setAttribute('role','button');f.setAttribute('aria-label','Zoom in on this picture');f.addEventListener('click',function(){open(f)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});" +
+      "zi.addEventListener('click',function(e){e.stopPropagation();zi.classList.toggle('big')});zb.addEventListener('click',close);zb.querySelector('.zb__x').addEventListener('click',function(e){e.stopPropagation();close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});" +
+      "var first=document.querySelector('.ls-mocks');if(first){var p=document.createElement('p');p.className='zoomhint';p.textContent='Click any item picture to see it close up.';first.parentNode.insertBefore(p,first.parentNode.querySelector('.ls-prev__colour')||first)}})();<\/script>";
+    function previewHtml(srcNode) {
+      var node = (srcNode || stepPreview()).cloneNode(true);
       node.querySelectorAll(".ls-prev__actions, .t-eyebrow, .t-lead").forEach(function (x) { x.remove(); });
       node.removeAttribute("style"); node.className = "ls-prev";
       var imgs = [].slice.call(node.querySelectorAll("image")), urls = {};
       imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) urls[new URL(u, location.href).href] = null; });
       var list = Object.keys(urls);
-      toast("Making your preview…");
       var qrUrl = (opts.brand || {}).qr, getQr = qrUrl ? fetch(qrUrl).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { return t.indexOf("<svg") >= 0 ? t.slice(t.indexOf("<svg")) : ""; }).catch(function () { return ""; }) : Promise.resolve("");
-      Promise.all([getQr].concat(list.map(asDataUrl))).then(function (data) {
+      return Promise.all([getQr].concat(list.map(asDataUrl))).then(function (data) {
         var qrSvg = data.shift();
         list.forEach(function (u, i) { urls[u] = data[i]; });
         imgs.forEach(function (im) { var u = im.getAttribute("href"); if (u && u.indexOf("data:") !== 0) im.setAttribute("href", urls[new URL(u, location.href).href]); });
         var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
         var brand = (opts.brand || {}).name || "Order", title = brand + " order preview" + (st.designName ? " - " + st.designName : "") + " - " + product.title;
         var fonts = [].slice.call(document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]')).map(function (l) { return '<link rel="stylesheet" href="' + esc(l.href) + '">'; }).join("");
-        var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + fonts + "<style>" + PREVIEW_CSS + '</style></head><body><div class="page">' + node.outerHTML.replace(/<\/div>\s*$/, contactBlock(qrSvg) + "</div>") + "</div></body></html>";
-        var a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: title.replace(/[^A-Za-z0-9 _-]/g, "").replace(/[\s-]+/g, "-").toLowerCase() + ".html" });
+        var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + fonts + "<style>" + PREVIEW_CSS + '</style></head><body><div class="page">' + node.outerHTML.replace(/<\/div>\s*$/, contactBlock(qrSvg) + "</div>") + "</div>" + ZOOM_SNIPPET + "</body></html>";
+        return { html: html, name: title.replace(/[^A-Za-z0-9 _-]/g, "").replace(/[\s-]+/g, "-").toLowerCase() + ".html" };
+      });
+    }
+    function downloadPreview() {
+      var src = el.stepBody.querySelector(".ls-prev"); if (!src) return;
+      toast("Making your preview…");
+      previewHtml(src).then(function (r) {
+        var a = h("a", { href: URL.createObjectURL(new Blob([r.html], { type: "text/html" })), download: r.name });
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
         toast("Preview downloaded. Open the file in any browser.");
       });
@@ -1182,10 +1224,11 @@
         var sec = h("section", { class: "ls-prev__design card" });
         sec.appendChild(h("div", { class: "ls-designhead" }, [h("h3", { class: "t-h3", text: many ? "Design " + (gi + 1) : "Your design" }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
         var table = h("div", { class: "ls-prev__locs" });
-        table.appendChild(h("div", { class: "ls-prev__row is-head" }, [h("span", { text: "Print position" }), h("span", { text: "Print size" }), h("span", { text: "Price band" }), h("span", { text: "What is printed" })]));
+        var topCols = { gridTemplateColumns: "minmax(70px, 110px) minmax(0, 1fr) minmax(0, 1.4fr)" };
+        table.appendChild(h("div", { class: "ls-prev__row is-head", style: topCols }, [h("span", { text: "Print position" }), h("span", { text: "Price band" }), h("span", { text: "What is printed" })]));
         g.locations.forEach(function (l) {
-          table.appendChild(h("div", { class: "ls-prev__row" }, [
-            h("strong", { text: l.label }), h("span", { class: "t-num", text: (l.wIn * 2.54).toFixed(1) + " × " + (l.hIn * 2.54).toFixed(1) + " cm" }),
+          table.appendChild(h("div", { class: "ls-prev__row", style: topCols }, [
+            h("strong", { text: l.label }),
             h("span", { text: l.tierLabel + " (" + l.size.toLowerCase() + ")" }),
             h("span", { text: items(l.key, g.colours[0]).map(describeItem).join("; ") + (l.out ? " (part of it sits outside the print area and will be cut off)" : "") })
           ]));
@@ -1201,6 +1244,7 @@
             h("div", { class: "ls-prev__colourhead" }, [h("i", { class: "ls-dot", style: { "--c": c.hex } }), h("strong", { text: c.name }), h("span", { class: "t-small t-muted t-num", text: n + " piece" + (n === 1 ? "" : "s") })]),
             chips, mocks
           ]));
+          var sp = sizePrintTable(g, z); if (sp) sec.appendChild(sp);
         });
         wrap.appendChild(sec);
       });
@@ -1248,11 +1292,148 @@
       var q = quote();
       return { sku: product.sku, handle: product.handle, method: st.method, designName: st.designName, email: st.email, phone: st.phone, whatsapp: st.whatsapp, notes: st.notes, colours: st.colours.map(function (c) { return { code: baseOf(c), key: c, name: colourCfg(c).name, sizes: st.sizes[c] || {}, design: designLabel(c) }; }), locations: locations(), designs: q.groups.map(function (g, i) { return { label: "Design " + (i + 1), colours: g.colours, locations: g.locations, items: designFor(g.colours[0]), quote: g.quote }; }), names: st.names.on ? st.names.rows : [], printFiles: printFiles.map(function (f) { return { name: f.name, size: f.size, type: f.type }; }), quote: q };
     }
+
+    /* ---------- the cart line: a finished design, kept for the cart, the order page and the order automation ----------
+       Everything about the design goes into one plain record (sizes, print positions with their real printed size in cm,
+       prices, contact) and the big things go to IndexedDB through InkfoldShop: the file the customer uploaded exactly as
+       it was, a print-ready PNG for every position that is not a single untouched upload, the downloadable preview, and
+       small pictures for the cart. See inkfold-store.js and inkfold-handoff.js. */
+    function hashText(str) { var a = 5381, b = 52711; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); a = ((a << 5) + a + c) | 0; b = ((b << 5) ^ b ^ c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + str.length.toString(36); }
+    function cartSignature() {
+      return hashText(JSON.stringify([product.sku, st.method, st.colours, st.sizes, st.items, st.extra, st.use, st.names.on ? st.names.rows : null, st.notes, st.email, st.phone, st.whatsapp, printFiles.map(function (f) { return f.name + ":" + f.size; })]));
+    }
+    function fontsIn(list) {
+      var out = {};
+      list.forEach(function (it) { if (it.type !== "text") return; var f = fontOf(it.font), k = f.n + "|" + f.w; out[k] = out[k] || { n: f.n, w: f.w, text: "" }; out[k].text += textString(it); });
+      return Object.keys(out).map(function (k) { return out[k]; });
+    }
+    function extFor(mime) { return { "image/png": "png", "image/jpeg": "jpg", "image/svg+xml": "svg", "image/webp": "webp", "image/gif": "gif" }[mime] || "png"; }
+    function dataToBlob(src) { return fetch(src).then(function (r) { return r.blob(); }); }
+    function xmlOf(node) { return new XMLSerializer().serializeToString(node); }
+    /* a name nobody in this order has used yet: logo.png, then logo-2.png */
+    function freeName(name, taken) {
+      var base = name, n = 1, dot = name.lastIndexOf("."), stem = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : "";
+      while (taken[name.toLowerCase()]) { n++; name = stem + "-" + n + ext; }
+      taken[name.toLowerCase()] = true; return name;
+    }
+    /* The file for one print position: the customer's own upload when the position is that one untouched picture,
+       otherwise the position drawn at its printed size on a see-through background (300 dpi, or the picture's own
+       density when that is finer). */
+    async function positionFile(key, code, designNo, label, taken, store) {
+      var S = window.InkfoldShop, R = window.InkfoldRender, list = items(key, code), it = list[0];
+      var whole = list.length === 1 && it.type === "image" && !it.cut && !(Math.abs(it.rot || 0) > 0.5) && !it.flipX && !it.flipY && Math.abs((it.w / it.h) / (it.natW / it.natH) - 1) < 0.02;
+      if (whole) {
+        var blob = await dataToBlob(it.src), mime = it.mime || blob.type || "image/png";
+        var nm = S.cleanName(it.name || ("artwork." + extFor(mime)));
+        if (!/\.[A-Za-z0-9]{2,5}$/.test(nm)) nm += "." + extFor(mime);
+        return store(freeName(nm, taken), it.name || nm, "upload", blob, mime);
+      }
+      var b = viewBounds(key, code), g = geom(viewCfg(key), code), dpi = 300;
+      list.forEach(function (x) { if (x.type === "image" && x.natW) dpi = Math.max(dpi, Math.min(600, x.natW / (x.w / U))); });
+      var px = R.pixelSize(b.w / U, b.h / U, dpi), fonts = fontsIn(list), fc = await R.fontCss(fonts);
+      list.forEach(function (x) { if (x.type === "text") ensureFont(x.font, function () { }); });
+      var svg = s("svg", { xmlns: NS, viewBox: b.x + " " + b.y + " " + b.w + " " + b.h, width: px.w, height: px.h });
+      svg.appendChild(s("defs", {}, [s("clipPath", { id: "pc" }, [s("rect", { x: 0, y: 0, width: g.W, height: g.H })])]));
+      var layerG = s("g", { "clip-path": "url(#pc)" });
+      list.forEach(function (x) { layerG.appendChild(s("g", { transform: itemTransform(x) }, [buildInner(x, "-pr")])); });
+      svg.appendChild(layerG);
+      var text = xmlOf(svg).replace("<defs>", "<defs><style><![CDATA[" + fc.css + "]]></style>");
+      var png = await R.svgToPng(text, px.w, px.h);
+      var file = freeName(("design-" + designNo + "-" + label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "") + ".png", taken);
+      return store(file, file, "rendered", png, "image/png", fc.missing);
+    }
+    /* small pictures of every design on every colour: kept as drawings, with pictures made small */
+    async function makeThumbs(groups) {
+      var R = window.InkfoldRender, out = [], small = {};
+      for (var gi = 0; gi < groups.length; gi++) {
+        var g = groups[gi], shown = g.locations.length ? g.locations.map(function (l) { return l.key; }) : [product.views[0].key];
+        for (var ci = 0; ci < g.colours.length; ci++) {
+          for (var ki = 0; ki < shown.length; ki++) {
+            var svg = staticView(shown[ki], g.colours[ci], "k" + gi + ci + ki + uid()), imgs = [].slice.call(svg.querySelectorAll("image"));
+            for (var ii = 0; ii < imgs.length; ii++) {
+              var u = imgs[ii].getAttribute("href") || "";
+              if (u.indexOf("data:") === 0) { small[u] = small[u] || await R.shrink(u, 360); imgs[ii].setAttribute("href", small[u]); }
+              else imgs[ii].setAttribute("href", new URL(u, location.href).href);
+            }
+            out.push({ design: gi + 1, colourKey: g.colours[ci], colourName: colourCfg(g.colours[ci]).name, view: shown[ki], label: viewCfg(shown[ki]).label, svg: xmlOf(svg) });
+          }
+        }
+      }
+      return out;
+    }
+    async function buildCartLine(sig) {
+      var S = window.InkfoldShop, q = quote(), id = S.uid("L"), stored = [], taken = {}, k = 0;
+      function store(name, orig, kind, blob, mime, missingFonts) {
+        var key = "line:" + id + ":f:" + (k++), rec = { name: name, orig: orig, kind: kind, mime: mime || blob.type, size: blob.size, key: key };
+        if (missingFonts && missingFonts.length) rec.missingFonts = missingFonts;
+        stored.push(S.put(key, blob)); return rec;
+      }
+      var files = [], designs = [], allItems = [];
+      for (var gi = 0; gi < q.groups.length; gi++) {
+        var g = q.groups[gi], code = g.colours[0], positions = [];
+        for (var li = 0; li < g.locations.length; li++) {
+          var l = g.locations[li], list = items(l.key, code);
+          list.forEach(function (x) { allItems.push(x); });
+          var f = await positionFile(l.key, code, gi + 1, l.label, taken, store);
+          files.push(f);
+          /* an upload that was changed (white removed) also keeps the original as the customer gave it */
+          for (var oi = 0; oi < list.length; oi++) if (list[oi].type === "image" && list[oi].orig) {
+            var ob = await dataToBlob(list[oi].orig), on = S.cleanName(list[oi].name || "artwork.png");
+            files.push(store(freeName(on, taken), list[oi].name || on, "original", ob, list[oi].mime || ob.type));
+          }
+          positions.push({ key: l.key, label: l.label, width_cm: Math.max(0.1, Math.round(l.wIn * 2.54 * 10) / 10), height_cm: Math.max(0.1, Math.round(l.hIn * 2.54 * 10) / 10), band: l.tierLabel + " (" + l.size.toLowerCase() + ")", what: list.map(describeItem), out: !!l.out, file: f.name });
+        }
+        designs.push({
+          number: gi + 1, label: "Design " + (gi + 1),
+          colours: g.colours.map(function (c) { var sz = {}, z = st.sizes[c] || {}; product.sizes.forEach(function (n) { var v = parseInt(z[n], 10) || 0; if (v) sz[n] = v; }); return { key: c, code: baseOf(c), name: colourCfg(c).name, hex: colourCfg(c).hex, sizes: sz }; }),
+          positions: positions
+        });
+      }
+      for (var pi = 0; pi < printFiles.length; pi++) { var pf = printFiles[pi]; files.push(store(freeName(S.cleanName(pf.name), taken), pf.name, "print file", pf, pf.type)); }
+      var thumbs = await makeThumbs(q.groups), pv = await previewHtml();
+      var thumbsKey = "line:" + id + ":thumbs", previewKey = "line:" + id + ":preview";
+      stored.push(S.put(thumbsKey, JSON.stringify(thumbs))); stored.push(S.put(previewKey, pv.html));
+      await Promise.all(stored);
+      var fontMap = {}; allItems.forEach(function (x) { fontsIn([x]).forEach(function (f) { fontMap[f.n + "|" + f.w] = { n: f.n, w: f.w }; }); });
+      return {
+        id: id, sig: sig, addedAt: new Date().toISOString(),
+        sku: product.sku, handle: product.handle, title: product.title, brand: product.brand, code: product.sku,
+        method: st.method, decoration: pricing.methods[st.method].label,
+        designName: st.designName, notes: st.notes, studioUrl: opts.studioUrl || ("studio.html?sku=" + encodeURIComponent(product.sku)),
+        contact: { email: st.email, phone: st.phone, whatsapp: st.whatsapp },
+        pieces: q.qty,
+        pricing: { currency: "GBP", sale_total: q.total, list_total: q.listTotal, saved: q.saved, discount_pct: q.discountPct, per_piece: q.perPiece, setup: q.setup, upcharge: q.upcharge, rows: priceRows(q) },
+        names: st.names.on ? st.names.rows.filter(function (r) { return r.name || r.number; }) : [],
+        designs: designs, files: files, previewName: pv.name,
+        blobs: { preview: previewKey, thumbs: thumbsKey },
+        fonts: Object.keys(fontMap).map(function (x) { return fontMap[x]; })
+      };
+    }
+    async function addToInkfoldCart() {
+      var S = window.InkfoldShop, sig = cartSignature(), go = function (id) { location.href = (opts.cartUrl || "cart.html") + "?added=" + encodeURIComponent(id); };
+      var same = S.cart.list().filter(function (l) { return l.sig === sig; })[0];
+      if (same) { toast("This design is already in your cart."); go(same.id); return; }
+      var busy = h("div", { class: "modal" }, [h("div", { class: "modal__box stack" }, [h("div", { class: "t-eyebrow", text: "One moment" }), h("h2", { class: "t-h2", text: "Adding your design to the cart" }), h("p", { class: "t-small t-muted", text: "We are saving your design, your artwork and a print-ready picture of each print position." })])]);
+      document.body.appendChild(busy);
+      try {
+        var line = await buildCartLine(sig);
+        S.cart.add(line); persist(); go(line.id);
+      } catch (e) {
+        busy.remove();
+        var fail = h("div", { class: "modal", onclick: function (ev) { if (ev.target === fail) fail.remove(); } }, [h("div", { class: "modal__box stack" }, [
+          h("div", { class: "t-eyebrow", text: "Not added" }), h("h2", { class: "t-h2", text: "We could not add this to the cart" }),
+          h("p", { class: "t-small t-muted", text: (e && e.message) || "Something went wrong while saving the design. Your design is still here: try again." }),
+          h("button", { class: "btn btn--block", text: "Back to my order", onclick: function () { fail.remove(); } })
+        ])]);
+        document.body.appendChild(fail);
+      }
+    }
     function addToCart() {
       /* owner's rule: no order goes to the cart without a phone number */
       if (!st.unlocked || !st.phone) { gate(addToCart, "cart"); return; }
       var payload = cartPayload();
       if (typeof opts.onAddToCart === "function") return opts.onAddToCart(payload);
+      if (window.InkfoldShop && window.InkfoldRender) return addToInkfoldCart();
       var modal = h("div", { class: "modal", onclick: function (e) { if (e.target === modal) modal.remove(); } }, [h("div", { class: "modal__box stack" }, [
         h("div", { class: "t-eyebrow", text: "Prototype" }), h("h2", { class: "t-h2", text: "This is where checkout starts" }),
         h("p", { class: "t-small t-muted", text: "On the live store this button puts " + payload.quote.qty + " pieces in the Shopify cart at " + P.money(payload.quote.total) + " with the design attached. That link is the next build step." }),
