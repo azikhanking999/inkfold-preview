@@ -63,12 +63,12 @@
       "image": "flat_back",
       "area": {
         "x": 24.05,
-        "y": 20.51,
+        "y": 22.83,
         "w": 54.06,
-        "h": 58.49,
+        "h": 56.17,
         "widthIn": 22.0,
-        "heightIn": 35.7,
-        "maxHeightIn": 25.0
+        "heightIn": 34.3,
+        "maxHeightIn": 24.0
       },
       "crop": {
         "x": 0.0,
