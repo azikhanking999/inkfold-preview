@@ -458,3 +458,5 @@
 .ls-status { flex-wrap: wrap; overflow-x: visible; }
 .ls-sizenote { flex: 1 1 280px; min-width: 260px; max-width: 460px; }
 @media (max-width: 900px) { .ls-sizenote { flex: 1 1 220px; min-width: 200px; max-width: none; } }
+.ls-cnote__go { margin-left: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid #c9964a; background: #fff; color: #5c3c00; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ls-cnote__go:hover { background: #ffe9c2; }

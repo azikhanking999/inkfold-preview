@@ -1102,20 +1102,22 @@
         /* each print location is judged on its own: a big front picture must not hide a black back print */
         views.forEach(function (v) {
           var r = clashFor(shirt, d[v.key]);
-          if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85, where: views.length > 1 ? (v.areaLabel || v.label) : "" });
+          if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85, where: views.length > 1 ? (v.areaLabel || v.label) : "", key: v.key });
         });
       });
       return out;
     }
     /* the note, in the studio and on the last step; withField adds a box that fills in the order notes */
+    function showView(key) { if (st.view === key) return; st.view = key; st.sel = null; clearNodes(); renderAll(); }
     function colourNoteBox(list, withField) {
       var one = list.length === 1, first = list[0];
       var tail = " We usually switch dark designs to white on dark shirts. Want it printed exactly as it is? Leave us a note.";
+      var jump = function (c) { return withField && c.where && c.key !== st.view ? h("button", { type: "button", class: "ls-cnote__go", text: "Show the " + c.where.toLowerCase(), onclick: function () { showView(c.key); } }) : null; };
       var head = one
         ? (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word + ", like the " + first.name + " shirt, so it would be hard to see. We will print it in " + first.swap + "." + tail
         : "Some of your design would be hard to see on these shirts, so we change its colour:";
-      var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head])]);
-      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", { text: (c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + ", we print it in " + c.swap })); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }); }
+      var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head, one ? jump(first) : null])]);
+      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", {}, [(c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + ", we print it in " + c.swap, jump(c)])); }); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }
       if (withField) {
         var ok = h("span", { class: "ls-cnote__ok", text: st.notes.trim() ? "Thanks, we will read your note before we print." : "" });
         var ta = h("textarea", { class: "textarea", rows: 1, placeholder: "Your note, for example: print it exactly as I uploaded it", "aria-label": "Note for our art team", value: st.notes, oninput: function (e) { st.notes = e.target.value; ok.textContent = st.notes.trim() ? "Thanks, we will read your note before we print." : ""; persist(); } });
@@ -1126,7 +1128,7 @@
     var cnoteSig = "";
     function renderColourNote() {
       if (!el.cnote) return;
-      var list = st.step === "design" ? colourClashes() : [], sig = JSON.stringify(list);
+      var list = st.step === "design" ? colourClashes() : [], sig = JSON.stringify(list) + "|" + st.view;
       el.cnote.hidden = !list.length;
       if (el.cnote.parentNode) el.cnote.parentNode.classList.toggle("has-cnote", !!list.length);
       if (sig === cnoteSig) return;
