@@ -989,7 +989,7 @@
       el.status.innerHTML = "";
       var locs = locations();
       /* the shirt in the studio is always a Large, so every size shown is measured on a Large */
-      var sizeNote = h("span", { class: "ls-sizenote", title: "The other sizes you order are printed a little larger or smaller, so every shirt looks the same.", text: "You are designing on a size Large. Print sizes shown are for a Large. Other sizes are adjusted slightly so every shirt looks consistent." });
+      var sizeNote = h("span", { class: "ls-sizenote", title: "We adjust the print slightly for each size so every shirt looks consistent. You will see the exact print size for each size you order in the Preview step.", text: "You are designing on a size Large, so the print sizes shown here are for a Large. We adjust the print slightly for other sizes so every shirt looks consistent. You will see the exact size for each size you order in the Preview step." });
       if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); el.status.appendChild(sizeNote); return; }
       locs.forEach(function (l) {
         el.status.appendChild(h("button", { class: "ls-stat" + (l.key === st.view ? " is-on" : ""), onclick: function () { st.view = l.key; st.sel = null; clearNodes(); renderAll(); } }, [
