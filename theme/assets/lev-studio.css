@@ -403,7 +403,7 @@
 @media (max-width: 380px) { .ls-top .btn--accent svg { display: none; } }
 
 /* Left chest / Right chest / Full front buttons over the front picture */
-.ls-areas { position: absolute; top: 14px; left: 178px; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-start; gap: 6px; max-width: calc(100% - 300px); }
+.ls-areas { position: absolute; top: 18px; left: 210px; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-start; gap: 10px; max-width: calc(100% - 340px); }
 .ls-areas[hidden] { display: none; }
 .ls-areas { pointer-events: none; }
 .ls-areas > * { pointer-events: auto; }
@@ -414,7 +414,7 @@
 .ls-stage.has-areas .ls-canvas { padding-top: 64px; }
 .ls-area-note { flex-basis: 100%; text-align: left; padding-left: 4px; font-size: 12px; color: var(--muted); }
 .ls-stage.has-warn .ls-canvas { padding-top: 112px; }
-.ls-area-note.is-warn { flex-basis: auto; max-width: 440px; margin-top: 2px; padding: 8px 12px; border-radius: 10px; background: #fff4e0; border: 1px solid #f0c987; color: #6b4300; font-size: 12.5px; line-height: 1.4; pointer-events: auto; }
+.ls-area-note.is-warn { flex-basis: auto; max-width: 440px; margin: 0 0 0 4px; padding: 8px 12px; border-radius: 10px; background: #fff4e0; border: 1px solid #f0c987; color: #6b4300; font-size: 12.5px; line-height: 1.4; pointer-events: auto; }
 @media (max-width: 900px) {
   .ls-areas { position: static; transform: none; grid-column: 1; grid-row: 1; justify-self: center; align-self: start; max-width: none; padding: 62px 12px 0; z-index: 6; }
   .ls-area-btn { padding: 7px 12px; font-size: 12.5px; }
