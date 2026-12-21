@@ -106,6 +106,7 @@
   var CHEST_KINDS = { tee: 1, longsleeve: 1, crew: 1, hoodie: 1, "youth-tee": 1, "youth-crew": 1, "youth-hoodie": 1, "toddler-tee": 1, "toddler-hoodie": 1, "infant-tee": 1 };
   function chestArea(a, left) {
     var inch = Math.max(2.5, Math.min(4, Math.round(a.widthIn * 0.286 * 2) / 2));
+    if (a.widthIn >= 14) inch = 5;   // adult left and right chest can be 5 x 5 in
     var pw = a.w * inch / a.widthIn, ph = a.h * inch / a.heightIn;
     var cx = a.x + a.w / 2 + (left ? 1 : -1) * a.w * 0.3214;   // the wearer's left side is the right side of the picture
     return { x: +(cx - pw / 2).toFixed(2), y: +(a.y + a.h * 0.5 / a.heightIn).toFixed(2), w: +pw.toFixed(2), h: +ph.toFixed(2), widthIn: inch, heightIn: inch };

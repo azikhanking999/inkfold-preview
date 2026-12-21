@@ -50,12 +50,12 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 56.63,
-        "y": 23.14,
-        "w": 9.28,
-        "h": 6.19,
-        "widthIn": 4,
-        "heightIn": 4
+        "x": 55.47,
+        "y": 22.36,
+        "w": 11.6,
+        "h": 7.74,
+        "widthIn": 5,
+        "heightIn": 5
       },
       "crop": {
         "x": 0.17,
@@ -70,12 +70,12 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 33.52,
-        "y": 23.14,
-        "w": 9.28,
-        "h": 6.19,
-        "widthIn": 4,
-        "heightIn": 4
+        "x": 32.36,
+        "y": 22.36,
+        "w": 11.6,
+        "h": 7.74,
+        "widthIn": 5,
+        "heightIn": 5
       },
       "crop": {
         "x": 0.17,

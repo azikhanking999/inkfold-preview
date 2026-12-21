@@ -49,12 +49,12 @@
       "label": "Left chest",
       "image": "model_front",
       "area": {
-        "x": 55.5,
-        "y": 32,
-        "w": 10,
-        "h": 6.67,
-        "widthIn": 4,
-        "heightIn": 4
+        "x": 54.25,
+        "y": 31.16,
+        "w": 12.5,
+        "h": 8.34,
+        "widthIn": 5,
+        "heightIn": 5
       },
       "crop": {
         "x": 12,
@@ -69,12 +69,12 @@
       "label": "Right chest",
       "image": "model_front",
       "area": {
-        "x": 34.5,
-        "y": 32,
-        "w": 10,
-        "h": 6.67,
-        "widthIn": 4,
-        "heightIn": 4
+        "x": 33.25,
+        "y": 31.16,
+        "w": 12.5,
+        "h": 8.34,
+        "widthIn": 5,
+        "heightIn": 5
       },
       "crop": {
         "x": 12,
