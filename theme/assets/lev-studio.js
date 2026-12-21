@@ -230,13 +230,15 @@
     function commit() {
       var snap = snapshot();
       if (hist[histAt] === snap) return;
+      var before = hist[histAt];
       hist = hist.slice(0, histAt + 1); hist.push(snap); histAt = hist.length - 1;
       if (hist.length > 80) { hist.shift(); histAt--; }
+      if (!scopeMute) scopeWatch(before);
       persist(); renderChrome();
     }
     function restore(snap) {
       var d = JSON.parse(snap);
-      st.items = d.items; st.extra = d.extra || {}; st.use = d.use || {}; st.method = d.method; st.names = d.names; st.sel = null;
+      st.items = d.items; st.extra = d.extra || {}; st.use = d.use || {}; st.method = d.method; st.names = d.names; st.sel = null; scope = null;
       clearNodes(); renderAll(); persist();
     }
     function undo() { if (histAt > 0) restore(hist[--histAt]); }
@@ -675,7 +677,7 @@
           var i = st.colours.indexOf(st.colour), old = st.colour;
           st.colours[i] = ""; var k = newKey(c.code); st.colours[i] = k;
           if (k !== old) { if (st.use[old]) { st.use[k] = st.use[old]; delete st.use[old]; } if (st.sizes[old]) { st.sizes[k] = st.sizes[old]; delete st.sizes[old]; } }
-          showColour(k); retintForGarment(); renderAll(); persist();
+          showColour(k); retintForGarment(); hist[histAt] = snapshot(); renderAll(); persist();   // the studio's own recolouring is not a customer edit
         } }));
       });
       box.appendChild(grid);
@@ -962,7 +964,7 @@
         } else if (inGroup.indexOf(baseOf(code)) >= 0) { toast(c.name + " is already on that design."); return; }
         setDesign(code, id); showColour(code);
         if (id !== "new" && !adding) retintForGarment();
-        renderAll(); commit(); persist();
+        renderAll(); scopeMute = true; commit(); scopeMute = false; persist();
         toast(id === "new" ? (adding ? "Pick any colour above, even one you already have. This design starts blank." : c.name + " now has its own blank design.") : (adding ? "Pick the colour above. Colours already on this design are locked." : c.name + " now carries the shared design."));
       }
       function option(id, title, note, g) {
@@ -994,6 +996,57 @@
     }
 
 
+    /* ---------- editing a design that several colours share ---------- */
+    /* The first time a shared design is changed we ask: all the colours, or only this one?
+       The change is already on the shared design; "only this colour" moves it to a design of its own and puts the shared one back. */
+    var scope = null;        // { id, colour, base } while we wait for the answer
+    var scopeMute = false;   // true while the studio itself changes a design (adding a colour, recolouring for the shirt)
+    var scopeAsked = {};     // design + colours -> true once the customer said "all colours"
+    function scopeSig(g) { return g.id + "|" + g.colours.map(baseOf).sort().join(","); }
+    function designIn(d, id) { return id === "main" ? d.items : (d.extra || {})[id]; }
+    function hasInk(d) { for (var k in d) if (d[k] && d[k].length) return true; return false; }
+    function scopeWatch(beforeSnap) {
+      var id = designId(st.colour), g = designGroups().filter(function (x) { return x.id === id; })[0];
+      if (!g || g.colours.length < 2) return;
+      if (scope && scope.id === id) return;                 // already asked, still waiting
+      if (scopeAsked[scopeSig(g)]) return;                  // they already said "all colours" for this group
+      var prev = designIn(JSON.parse(beforeSnap), id), now = designFor(st.colour);
+      if (!prev || !hasInk(prev) || JSON.stringify(prev) === JSON.stringify(now)) return;   // nothing to protect, or no change to the design itself
+      scope = { id: id, colour: st.colour, base: prev };
+    }
+    function scopeAll() {
+      if (!scope) return;
+      var g = designGroups().filter(function (x) { return x.id === scope.id; })[0]; if (g) scopeAsked[scopeSig(g)] = true;
+      scope = null; closeScopeModal(); toast("The change applies to every colour on this design.");
+    }
+    function scopeOnly() {
+      if (!scope) return;
+      var colour = scope.colour, id = scope.id, base = JSON.parse(JSON.stringify(scope.base)), mine = JSON.parse(JSON.stringify(designFor(colour)));
+      if (id === "main") st.items = base; else st.extra[id] = base;       // the other colours go back to how it was
+      var nid = "d" + uid(); st.extra[nid] = mine; st.use[colour] = nid;  // this colour keeps the change, as its own design
+      tidyDesigns(); scope = null; closeScopeModal(); clearNodes(); renderAll(); commit(); persist();
+      toast(colourCfg(colour).name + " now has its own design. The other colours keep the earlier one.");
+    }
+    /* a pop-up, not a banner: it has to be answered. It does not take the keyboard focus, so someone who is still typing is not cut off. */
+    var scopeModal = null, scopeModalSig = "";
+    function closeScopeModal() { if (scopeModal) { scopeModal.remove(); scopeModal = null; scopeModalSig = ""; } }
+    function renderScope() {
+      var g = scope && designGroups().filter(function (x) { return x.id === scope.id; })[0];
+      if (scope && !g) scope = null;
+      if (!scope || st.step !== "design") { closeScopeModal(); return; }
+      var name = colourCfg(scope.colour).name, n = g.colours.length, sig = scope.id + "|" + scope.colour + "|" + g.colours.join(",");
+      if (scopeModal && scopeModalSig === sig) return;
+      closeScopeModal(); scopeModalSig = sig;
+      scopeModal = h("div", { class: "modal ls-scope-modal" }, [h("div", { class: "modal__box stack", role: "alertdialog", "aria-modal": "true", "aria-label": "Change all colours or only " + name }, [
+        h("div", { class: "t-eyebrow", text: "This design is on " + n + " colours" }),
+        h("h2", { class: "t-h2", text: "Change all " + n + " colours, or only " + name + "?" }),
+        h("p", { class: "t-small t-muted", text: "You changed a design that is on " + colourNames(g.colours) + "." }),
+        h("button", { class: "ls-choice", type: "button", onclick: scopeAll }, [h("span", { class: "ls-choice__txt" }, [h("strong", { text: "All " + n + " colours" }), h("span", { class: "t-small t-muted", text: "The change goes on " + colourNames(g.colours) + "." })])]),
+        h("button", { class: "ls-choice", type: "button", onclick: scopeOnly }, [h("span", { class: "ls-choice__txt" }, [h("strong", { text: "Only " + name }), h("span", { class: "t-small t-muted", text: name + " gets its own design with this change. The other colours keep the earlier one." })])])
+      ])]);
+      document.body.appendChild(scopeModal);
+    }
+
     /* ---------- colour clash: a design that is hard to see on the shirt ---------- */
     function rgbOf(hex) { hex = String(hex || "").replace("#", ""); if (hex.length === 3) hex = hex.replace(/(.)/g, "$1$1"); var n = parseInt(hex, 16); if (isNaN(n) || hex.length !== 6) return null; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
     function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
@@ -1008,7 +1061,11 @@
     /* two colours "clash" when they are nearly the same, or one is too faint on the other */
     function clashes(a, b) {
       var A = labOf(a), B = labOf(b), de = Math.sqrt(Math.pow(A[0] - B[0], 2) + Math.pow(A[1] - B[1], 2) + Math.pow(A[2] - B[2], 2));
-      return de < 25 || contrastOf(a, b) < 1.6;
+      var ca = Math.sqrt(A[1] * A[1] + A[2] * A[2]), cb = Math.sqrt(B[1] * B[1] + B[2] * B[2]);
+      if (de < 25) return true;
+      if (contrastOf(a, b) < 1.6 && Math.min(ca, cb) < 25) return true;   // too faint, when one of them is white, black or grey
+      if (ca > 25 && cb > 25) { var dh = Math.abs(Math.atan2(A[2], A[1]) - Math.atan2(B[2], B[1])) * 180 / Math.PI; if (dh > 180) dh = 360 - dh; if (dh < 30 && Math.abs(A[0] - B[0]) < 35) return true; }
+      return false;
     }
     function colourWord(c) {
       var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, hue = 0, sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
@@ -1021,10 +1078,32 @@
     /* what we print it in instead: white or black, whichever shows on the shirt */
     function swapFor(shirt) {
       var w = contrastOf([255, 255, 255], shirt), b = contrastOf([0, 0, 0], shirt);
-      return w >= 3 && b >= 3 ? "white or black" : w >= b ? "white" : "black";
+      return w >= 2.2 && b >= 2.2 ? "white or black" : w >= b ? "white" : "black";
     }
     /* Read an uploaded picture once: which colours are in it, ignoring transparent pixels and a plain
        background that touches the edge (white, black or any solid colour). */
+    /* The swatch colours in the catalogue are only approximate (the Red swatch is maroon, the shirt in the photo is bright red),
+       so the check uses the colour of the shirt as the customer sees it: the middle of the front photo. */
+    var shirtCache = {};
+    function shirtRgb(code) {
+      var cc = colourCfg(code), key = baseOf(code), fb = cc && rgbOf(cc.hex);
+      if (shirtCache[key]) return shirtCache[key].rgb || fb;
+      var rec = shirtCache[key] = { rgb: null }, v = viewCfg("front") || product.views[0], src = cc && cc.images && cc.images[v.image];
+      if (!src) return fb;
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var nw = img.naturalWidth, nh = img.naturalHeight, sc = Math.min(1, 200 / nw), w = Math.max(1, Math.round(nw * sc)), hh = Math.max(1, Math.round(nh * sc));
+          var c = document.createElement("canvas"); c.width = w; c.height = hh; var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, w, hh);
+          var a = ((v.byColour && v.byColour[key] && v.byColour[key].area) || v.area), x0 = Math.round((a.x + a.w * 0.2) / 100 * w), x1 = Math.round((a.x + a.w * 0.8) / 100 * w), y0 = Math.round((a.y + a.h * 0.2) / 100 * hh), y1 = Math.round((a.y + a.h * 0.8) / 100 * hh);
+          var d = ctx.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data, ch = [[], [], []];
+          for (var i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; ch[0].push(d[i]); ch[1].push(d[i + 1]); ch[2].push(d[i + 2]); }
+          if (ch[0].length > 20) { rec.rgb = ch.map(function (arr) { arr.sort(function (p, q) { return p - q; }); return arr[arr.length >> 1]; }); cnoteSig = ""; renderColourNote(); }
+        } catch (e) { /* keep the swatch colour */ }
+      };
+      img.src = product.base + src;
+      return fb;
+    }
     var inkCache = {};
     function inkKey(it) { return it.src.length + ":" + it.src.slice(-48); }
     function analyseImage(it) {
@@ -1098,7 +1177,7 @@
       if (!views.length) return [];
       g.colours.forEach(function (code) {
         var base = baseOf(code); if (done[base]) return; done[base] = 1;
-        var cc = colourCfg(code), shirt = cc && rgbOf(cc.hex); if (!shirt) return;
+        var cc = colourCfg(code), shirt = cc && shirtRgb(code); if (!shirt) return;
         /* each print location is judged on its own: a big front picture must not hide a black back print */
         views.forEach(function (v) {
           var r = clashFor(shirt, d[v.key]);
@@ -1111,11 +1190,12 @@
     function showView(key) { if (st.view === key) return; st.view = key; st.sel = null; clearNodes(); renderAll(); }
     function colourNoteBox(list, withField) {
       var one = list.length === 1, first = list[0];
-      var tail = " We usually switch dark designs to white on dark shirts. Want it printed exactly as it is? Leave us a note.";
+      var ask = withField ? "leave us a note." : st.step === "preview" ? "leave us a note in the Design step." : "leave us a note in the box below.";
+      var tail = " We usually switch dark designs to white on dark shirts, and white designs to black on light shirts. Want it printed exactly as it is? Just " + ask + (!withField && st.notes.trim() ? " We have your note and will read it before we print." : "");
       var jump = function (c) { return withField && c.where && c.key !== st.view ? h("button", { type: "button", class: "ls-cnote__go", text: "Show the " + c.where.toLowerCase(), onclick: function () { showView(c.key); } }) : null; };
       var head = one
-        ? (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word + ", like the " + first.name + " shirt, so it would be hard to see. We will print it in " + first.swap + "." + tail
-        : "Some of your design would be hard to see on these shirts, so we change its colour:";
+        ? (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word + ", too close to the colour of the " + first.name + " shirt, so it would be hard to see. To keep it clear, we will print it in " + first.swap + "." + tail
+        : "Some of your design is too close to the shirt colour and would be hard to see. To keep it clear, we change its colour:";
       var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head, one ? jump(first) : null])]);
       if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", {}, [(c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + ", we print it in " + c.swap, jump(c)])); }); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }
       if (withField) {
@@ -1206,7 +1286,7 @@
       var label = st.step === "design" ? "Next: sizes" : st.step === "quantity" ? "Preview my order" : st.step === "preview" ? "See my price" : "Add to cart";
       el.next.querySelector("span").textContent = label;
       root.setAttribute("data-step", st.step);
-      renderViews();
+      renderViews(); renderScope();
     }
     function renderAll() {
       root.setAttribute("data-step", st.step);
@@ -1460,6 +1540,7 @@
         st.designName ? fact("Design name", st.designName) : null, st.email ? fact("Email", st.email) : null, st.phone ? fact("Phone", st.phone) : null, st.whatsapp ? fact("WhatsApp", st.whatsapp) : null, fact("Estimated delivery", P.shortDate(d.earliest) + " – " + P.shortDate(d.latest)), fact("Preview made", today)
       ]);
       wrap.appendChild(facts);
+      var clashList = colourClashes(); if (clashList.length) wrap.appendChild(colourNoteBox(clashList, false));
       q.groups.forEach(function (g, gi) {
         var sec = h("section", { class: "ls-prev__design card" });
         sec.appendChild(h("div", { class: "ls-designhead" }, [h("h3", { class: "t-h3", text: many ? "Design " + (gi + 1) : "Your design" }), h("span", { class: "t-small t-muted", text: "on " + colourNames(g.colours) })]));
@@ -1683,6 +1764,7 @@
     }
     function go(step) {
       if (step === st.step) return;
+      if (scope && step !== "design") { toast("First choose: change all " + designGroups().filter(function (x) { return x.id === scope.id; })[0].colours.length + " colours, or only " + colourCfg(scope.colour).name + "."); return; }
       if (step !== "design") {
         var blank = designGroups().filter(function (g) { return !locations(g.colours[0]).length; })[0];
         if (blank) {
@@ -1720,6 +1802,7 @@
       ]);
       el.status = h("div", { class: "ls-status" });
       el.cnote = h("div", { class: "ls-cnote-wrap", hidden: true });
+      el.notes = h("div", { class: "ls-notes" }, [el.cnote]);
       el.views = h("div", { class: "ls-views" });
       el.areas = h("div", { class: "ls-areas", role: "group", "aria-label": "Where on the front", hidden: true });
       var stageWrap = h("div", { class: "ls-stage" }, [
@@ -1730,7 +1813,7 @@
         el.areas,
         h("div", { class: "ls-canvas" }, [buildStage(), buildTouch()]),
         el.views,
-        el.cnote,
+        el.notes,
         el.status
       ]);
       el.stepBody = h("main", { class: "ls-stepbody" });
