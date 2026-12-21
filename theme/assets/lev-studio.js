@@ -1094,14 +1094,16 @@
     var CLASH_AT = 0.4;     // "a major part of the design" starts at 40% of its ink
     function colourClashes() {
       var g = designGroups().filter(function (x) { return x.colours.indexOf(st.colour) >= 0; })[0]; if (!g) return [];
-      var all = []; product.views.forEach(function (v) { (designFor(g.colours[0])[v.key] || []).forEach(function (it) { all.push(it); }); });
-      if (!all.length) return [];
-      var out = [], done = {};
+      var d = designFor(g.colours[0]), views = product.views.filter(function (v) { return (d[v.key] || []).length; }), out = [], done = {};
+      if (!views.length) return [];
       g.colours.forEach(function (code) {
         var base = baseOf(code); if (done[base]) return; done[base] = 1;
         var cc = colourCfg(code), shirt = cc && rgbOf(cc.hex); if (!shirt) return;
-        var r = clashFor(shirt, all);
-        if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85 });
+        /* each print location is judged on its own: a big front picture must not hide a black back print */
+        views.forEach(function (v) {
+          var r = clashFor(shirt, d[v.key]);
+          if (r.share >= CLASH_AT && r.word) out.push({ name: cc.name, word: r.word, swap: swapFor(shirt), whole: r.share >= 0.85, where: views.length > 1 ? (v.areaLabel || v.label) : "" });
+        });
       });
       return out;
     }
@@ -1110,10 +1112,10 @@
       var one = list.length === 1, first = list[0];
       var tail = " We usually switch dark designs to white on dark shirts. Want it printed exactly as it is? Leave us a note.";
       var head = one
-        ? (first.whole ? "Your design is " : "Most of your design is ") + first.word + ", like the " + first.name + " shirt, so it would be hard to see. We will print it in " + first.swap + "." + tail
+        ? (first.where ? "Your " + first.where.toLowerCase() + " design" : "Your design") + (first.whole ? " is " : " is mostly ") + first.word + ", like the " + first.name + " shirt, so it would be hard to see. We will print it in " + first.swap + "." + tail
         : "Some of your design would be hard to see on these shirts, so we change its colour:";
       var box = h("div", { class: "ls-cnote", role: "status" }, [h("p", {}, [h("strong", { text: "Colour check: " }), head])]);
-      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", { text: (c.whole ? "" : "Most of it is ") + c.word + " on " + c.name + ": we print it in " + c.swap })); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }); }
+      if (!one) { var ul = h("ul", {}); list.forEach(function (c) { ul.appendChild(h("li", { text: (c.where ? c.where + ": " : "") + (c.whole ? "" : "mostly ") + c.word + " on " + c.name + ", we print it in " + c.swap })); box.appendChild(ul); box.appendChild(h("p", { text: tail.trim() })); }); }
       if (withField) {
         var ok = h("span", { class: "ls-cnote__ok", text: st.notes.trim() ? "Thanks, we will read your note before we print." : "" });
         var ta = h("textarea", { class: "textarea", rows: 1, placeholder: "Your note, for example: print it exactly as I uploaded it", "aria-label": "Note for our art team", value: st.notes, oninput: function (e) { st.notes = e.target.value; ok.textContent = st.notes.trim() ? "Thanks, we will read your note before we print." : ""; persist(); } });
