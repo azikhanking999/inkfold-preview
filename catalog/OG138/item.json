@@ -34,7 +34,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "OGIO Limit Polo: a poly-cotton blend shirt we decorate in our London shop.",
   "details": [
@@ -372,5 +372,20 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 18.0,
+      "S": 19.5,
+      "M": 21.0,
+      "L": 22.5,
+      "XL": 24.0,
+      "2XL": 25.5,
+      "3XL": 27.5,
+      "4XL": 29.5
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  }
 }

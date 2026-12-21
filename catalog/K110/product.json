@@ -46,10 +46,10 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 55.96,
-        "y": 24.67,
-        "w": 13.86,
-        "h": 9.24,
+        "x": 58.32,
+        "y": 26.24,
+        "w": 9.14,
+        "h": 6.09,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -66,10 +66,10 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 32.35,
-        "y": 24.67,
-        "w": 13.86,
-        "h": 9.24,
+        "x": 34.71,
+        "y": 26.24,
+        "w": 9.14,
+        "h": 6.09,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -86,12 +86,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 31.91,
-        "y": 17.81,
-        "w": 36.52,
-        "h": 27.82,
-        "widthIn": 14,
-        "heightIn": 16
+        "x": 28.67,
+        "y": 22.61,
+        "w": 42.83,
+        "h": 52.01,
+        "widthIn": 18.8,
+        "heightIn": 34.1,
+        "maxHeightIn": 23.6
       },
       "crop": {
         "x": 0.0,
@@ -620,5 +621,26 @@
     }
   ],
   "coloursOnSanmar": 16,
-  "base": "../catalog/K110/"
+  "base": "../catalog/K110/",
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 19.75,
+      "M": 21.25,
+      "L": 22.75,
+      "XL": 24.25,
+      "2XL": 25.75,
+      "3XL": 27.75,
+      "4XL": 29.75,
+      "5XL": 31.75,
+      "6XL": 33.75
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.431,
+    "flat_back": 1.444
+  }
 }

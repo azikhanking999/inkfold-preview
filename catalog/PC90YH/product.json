@@ -36,10 +36,10 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 35.85,
+        "x": 37.9,
         "y": 28.85,
-        "w": 29.97,
-        "h": 16.65,
+        "w": 26.36,
+        "h": 14.65,
         "widthIn": 9,
         "heightIn": 7.5
       },
@@ -55,12 +55,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 32.88,
-        "y": 42.97,
-        "w": 35.75,
-        "h": 23.83,
-        "widthIn": 10,
-        "heightIn": 10
+        "x": 30.44,
+        "y": 30.75,
+        "w": 41.01,
+        "h": 47.92,
+        "widthIn": 14.0,
+        "heightIn": 24.5,
+        "maxHeightIn": 19.1
       },
       "crop": {
         "x": 0.0,
@@ -223,5 +224,22 @@
     }
   ],
   "coloursOnSanmar": 32,
-  "base": "../catalog/PC90YH/"
+  "base": "../catalog/PC90YH/",
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 14.0,
+      "S": 16.0,
+      "M": 17.0,
+      "L": 18.0,
+      "XL": 20.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.429,
+    "flat_back": 1.287
+  }
 }

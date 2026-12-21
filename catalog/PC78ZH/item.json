@@ -37,7 +37,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Port & Company Core Fleece Full-Zip Hoodie: a poly-cotton blend sweatshirt we decorate in our London shop.",
   "details": [
@@ -52,10 +52,10 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 56.5,
-        "y": 32.05,
-        "w": 11.58,
-        "h": 7.72,
+        "x": 57.33,
+        "y": 32.6,
+        "w": 9.93,
+        "h": 6.62,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -72,10 +72,10 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 33.33,
-        "y": 32.05,
-        "w": 11.58,
-        "h": 7.72,
+        "x": 34.16,
+        "y": 32.6,
+        "w": 9.93,
+        "h": 6.62,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -92,12 +92,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 31.04,
-        "y": 35.92,
-        "w": 36.66,
-        "h": 24.44,
-        "widthIn": 14,
-        "heightIn": 14
+        "x": 24.91,
+        "y": 24.73,
+        "w": 49.63,
+        "h": 50.81,
+        "widthIn": 20.0,
+        "heightIn": 30.7,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 1.47,
@@ -471,5 +472,26 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 20.0,
+      "M": 22.0,
+      "L": 24.0,
+      "XL": 26.0,
+      "2XL": 28.0,
+      "3XL": 30.0,
+      "4XL": 32.0,
+      "5XL": 33.0,
+      "6XL": 35.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.363,
+    "flat_back": 1.342
+  }
 }

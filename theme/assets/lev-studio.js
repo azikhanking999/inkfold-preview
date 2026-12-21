@@ -203,17 +203,24 @@
     function setDesign(code, id) { if (id === "main") delete st.use[code]; else { if (id === "new") { id = "d" + uid(); st.extra[id] = blankDesign(); } st.use[code] = id; } tidyDesigns(); }
     function showColour(code) { st.colour = code; st.sel = null; clearNodes(); }
     function selected() { var l = items(); for (var i = 0; i < l.length; i++) if (l[i].id === st.sel) return l[i]; return null; }
+    /* The maker's flat photos are stretched taller than the real garment. squash (per photo, from the size chart)
+       is how much, and the studio draws the photo that much shorter so inches are true in both directions. */
+    function squashOf(v) { return (product.squash && product.squash[v.image]) || 1; }
+    function imgH(v) { return IMG[1] / squashOf(v); }
     function geom(v, colourCode) {
       // Sleeves are shown on a model, who stands a little differently in each
       // colour's photo, so those views carry their own box per colour.
       var own = v.byColour && v.byColour[baseOf(colourCode || st.colour)];
       var crop = (own && own.crop) || v.crop || { x: 0, y: 0, w: 100, h: 100 };
-      var vb = { x: crop.x * IMG[0] / 100, y: crop.y * IMG[1] / 100, w: crop.w * IMG[0] / 100, h: crop.h * IMG[1] / 100 };
+      var IH = imgH(v), vb = { x: crop.x * IMG[0] / 100, y: crop.y * IH / 100, w: crop.w * IMG[0] / 100, h: crop.h * IH / 100 };
       var a = (own && own.area) || v.area, axPct = a.x;
       if (v.mirror) axPct = 2 * (crop.x + crop.w / 2) - (a.x + a.w);
-      var ax = axPct * IMG[0] / 100, ay = a.y * IMG[1] / 100, aw = a.w * IMG[0] / 100, ah = a.h * IMG[1] / 100;
-      var W = a.widthIn * U, H = a.heightIn * U;
-      return { vb: vb, ax: ax, ay: ay, aw: aw, ah: ah, W: W, H: H, sx: aw / W, sy: ah / H, mirrorX: v.mirror ? 2 * (vb.x + vb.w / 2) : null };
+      var ax = axPct * IMG[0] / 100, ay = a.y * IH / 100, aw = a.w * IMG[0] / 100, ah = a.h * IH / 100;
+      /* maxHeightIn: the photo is stretched tall, so the dashed box is drawn taller than the real printable height.
+         The box keeps its drawn size, but designs scale the same both ways and cannot go below the real height. */
+      var W = a.widthIn * U, H = (a.maxHeightIn ? Math.min(a.maxHeightIn, a.heightIn) : a.heightIn) * U;
+      var sxv = aw / W, syv = a.maxHeightIn ? sxv : ah / H;
+      return { vb: vb, ax: ax, ay: ay, aw: aw, ah: ah, W: W, H: H, boxH: ah / syv, sx: sxv, sy: syv, mirrorX: v.mirror ? 2 * (vb.x + vb.w / 2) : null };
     }
     function inkDefault() { return colourCfg().dark ? "#ffffff" : "#000000"; }
 
@@ -342,6 +349,7 @@
       el.ghost = el.svg.appendChild(s("g", { class: "ls-ghost", "pointer-events": "none" }));
       el.area = el.svg.appendChild(s("g", { class: "ls-area" }));
       el.areaBox = el.area.appendChild(s("rect", { class: "ls-area-box", x: 0, y: 0, rx: 8 }));
+      el.areaDead = el.area.appendChild(s("rect", { class: "ls-area-dead", x: 0, rx: 0, fill: "rgba(120,120,120,0.16)", "pointer-events": "none" }));
       el.guideV = el.area.appendChild(s("line", { class: "ls-guide" }));
       el.guideH = el.area.appendChild(s("line", { class: "ls-guide" }));
       el.layer = el.area.appendChild(s("g", { "clip-path": "url(#ls-clip)" }));
@@ -358,11 +366,12 @@
       [el.boardRect, el.boardBg].forEach(function (r) { r.setAttribute("x", vb.x); r.setAttribute("y", vb.y); r.setAttribute("width", vb.w); r.setAttribute("height", vb.h); r.setAttribute("rx", vb.w * 0.028); });
       var src = product.base + col.images[v.image];
       if (el.garment.getAttribute("href") !== src) { el.garment.setAttribute("href", src); el.svg.classList.remove("is-swapped"); void el.svg.getBoundingClientRect(); el.svg.classList.add("is-swapped"); }
-      el.garment.setAttribute("width", IMG[0]); el.garment.setAttribute("height", IMG[1]);
+      el.garment.setAttribute("width", IMG[0]); el.garment.setAttribute("height", imgH(v)); el.garment.setAttribute("preserveAspectRatio", "none");
       if (g.mirrorX != null) el.garment.setAttribute("transform", "translate(" + g.mirrorX + " 0) scale(-1 1)"); else el.garment.removeAttribute("transform");
       var tf = "translate(" + g.ax + " " + g.ay + ") scale(" + g.sx + " " + g.sy + ")";
       el.area.setAttribute("transform", tf); el.over.setAttribute("transform", tf);
-      el.areaBox.setAttribute("width", g.W); el.areaBox.setAttribute("height", g.H);
+      el.areaBox.setAttribute("width", g.W); el.areaBox.setAttribute("height", g.boxH);
+      el.areaDead.setAttribute("y", g.H); el.areaDead.setAttribute("width", g.W); el.areaDead.setAttribute("height", Math.max(0, g.boxH - g.H));
       el.clipRect.setAttribute("width", g.W); el.clipRect.setAttribute("height", g.H);
       el.areaBox.classList.toggle("is-dark", !!col.dark);
       el.guideV.setAttribute("x1", g.W / 2); el.guideV.setAttribute("x2", g.W / 2); el.guideV.setAttribute("y1", 0); el.guideV.setAttribute("y2", g.H);
@@ -989,7 +998,7 @@
       el.status.innerHTML = "";
       var locs = locations();
       /* the shirt in the studio is always a Large, so every size shown is measured on a Large */
-      var sizeNote = h("span", { class: "ls-sizenote", title: "We adjust the print slightly for each size so every shirt looks consistent. You will see the exact print size for each size you order in the Preview step.", text: "You are designing on a size Large, so the print sizes shown here are for a Large. We adjust the print slightly for other sizes so every shirt looks consistent. You will see the exact size for each size you order in the Preview step." });
+      var sizeNote = h("span", { class: "ls-sizenote", title: "We adjust the print slightly for each size so every shirt looks consistent. You will see the exact print size for each size you order in the Preview step.", text: "You are designing on a size " + (refSize() === "L" ? "Large" : refSize()) + ", so the print sizes shown here are for a " + (refSize() === "L" ? "Large" : refSize()) + ". We adjust the print slightly for other sizes so every shirt looks consistent. You will see the exact size for each size you order in the Preview step." });
       if (!locs.length) { el.status.appendChild(h("span", { class: "t-muted", text: "Add text or art to start. The dashed box is the printable area." })); el.status.appendChild(sizeNote); return; }
       locs.forEach(function (l) {
         el.status.appendChild(h("button", { class: "ls-stat" + (l.key === st.view ? " is-on" : ""), onclick: function () { st.view = l.key; st.sel = null; clearNodes(); renderAll(); } }, [
@@ -1004,7 +1013,7 @@
       var svg = s("svg", { viewBox: vb.x + " " + vb.y + " " + vb.w + " " + vb.h, class: "ls-static", xmlns: NS });
       var cid = "c-" + key + "-" + (suffix || "");
       svg.appendChild(s("defs", {}, [s("clipPath", { id: cid }, [s("rect", { x: 0, y: 0, width: g.W, height: g.H })])]));
-      var im = s("image", { href: product.base + col.images[v.image], width: IMG[0], height: IMG[1] });
+      var im = s("image", { href: product.base + col.images[v.image], width: IMG[0], height: imgH(v), preserveAspectRatio: "none" });
       if (g.mirrorX != null) im.setAttribute("transform", "translate(" + g.mirrorX + " 0) scale(-1 1)");
       svg.appendChild(im);
       var layer = s("g", { "clip-path": "url(#" + cid + ")" });
@@ -1185,21 +1194,32 @@
       if (it.type === "art") return "Art" + (it.name ? ": " + it.name : " from our library");
       return "Your picture" + (it.name ? ": " + it.name : "");
     }
-    /* How much bigger or smaller the print is on each garment size (1 = as designed). The per-size rules from
-       the size chart will go here later; until then every size gets the printed size as designed. */
-    function printScale(size) { return 1; }
+    /* How much bigger or smaller the print is on each garment size, as the maker's chest width for that size
+       divided by the chest width of the Large (the size the studio shows). 1 = same as designed. */
+    function sizeChart() { return product.sizeChart && product.sizeChart.chest ? product.sizeChart : null; }
+    function refSize() { var c = sizeChart(); return c ? c.ref : "L"; }
+    function printScale(size) {
+      var c = sizeChart(); if (!c || !c.chest[size] || !c.chest[c.ref]) return 1;
+      return c.chest[size] / c.chest[c.ref];
+    }
     function sizeText(w, hh) { return w.toFixed(1) + " × " + hh.toFixed(1) + " in"; }
-    /* A small table: print size on each garment size that was ordered, one column per print position. */
+    /* A small table: for each garment size that was ordered and each print position, the print area and the design
+       worked out from the Large. The design keeps its place and its share of the print area on every size. */
     function sizePrintTable(g, z) {
       var sizes = product.sizes.filter(function (s) { return (parseInt(z[s], 10) || 0) > 0; });
       if (!sizes.length || !g.locations.length) return null;
       var cols = "70px repeat(" + g.locations.length + ", minmax(0, 1fr))", box = h("div", { class: "ls-prev__locs" });
-      box.appendChild(h("div", { class: "ls-prev__row is-head", style: { gridTemplateColumns: cols } }, [h("span", { text: "Size" })].concat(g.locations.map(function (l) { return h("span", { text: l.label + " print" }); }))));
+      box.appendChild(h("div", { class: "ls-prev__row is-head", style: { gridTemplateColumns: cols } }, [h("span", { text: "Size" })].concat(g.locations.map(function (l) { return h("span", { text: l.label }); }))));
       sizes.forEach(function (s) {
         var k = printScale(s);
-        box.appendChild(h("div", { class: "ls-prev__row", style: { gridTemplateColumns: cols } }, [h("strong", { text: s })].concat(g.locations.map(function (l) { return h("span", { class: "t-num", text: sizeText(l.wIn * k, l.hIn * k) }); }))));
+        box.appendChild(h("div", { class: "ls-prev__row", style: { gridTemplateColumns: cols } }, [h("strong", { text: s })].concat(g.locations.map(function (l) {
+          var a = (viewCfg(l.key) || {}).area, kids = [h("span", { class: "t-num", text: "Design " + sizeText(l.wIn * k, l.hIn * k) })];
+          if (a && a.widthIn) kids.push(h("small", { class: "t-muted", text: "Print area " + sizeText(a.widthIn * k, (a.maxHeightIn || a.heightIn) * k) }));
+          return h("span", { class: "ls-prev__cell" }, kids);
+        }))));
       });
-      return h("div", { class: "ls-prev__sizeprint" }, [h("div", { class: "t-eyebrow", text: "Print size on each garment size" }), box]);
+      return h("div", { class: "ls-prev__sizeprint" }, [h("div", { class: "t-eyebrow", text: "Print size on each garment size" }),
+        h("p", { class: "t-muted ls-prev__sizehelp", text: "Worked out from your design on the " + (refSize() === "L" ? "Large" : refSize()) + ", using each size's chest width. Your design keeps the same place and the same share of the print area on every size." }), box]);
     }
     /* The preview as one HTML file the customer keeps: pictures are packed inside it, so it opens anywhere. */
     var PREVIEW_CSS = "*{box-sizing:border-box}body{margin:0;padding:32px 20px 48px;background:#f4f1ea;color:#111;font:15px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}" +

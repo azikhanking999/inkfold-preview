@@ -35,7 +35,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Gildan Light Cotton Tee: a 100% cotton shirt we decorate in our London shop.",
   "details": [
@@ -50,12 +50,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 31.2,
-        "y": 19.98,
-        "w": 37.44,
-        "h": 33.87,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 28.69,
+        "y": 19.85,
+        "w": 42.5,
+        "h": 45.29,
+        "widthIn": 18.0,
+        "heightIn": 28.8,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.54,
@@ -69,12 +70,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 31.4,
-        "y": 14.61,
-        "w": 37.2,
-        "h": 33.66,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 28.81,
+        "y": 19.92,
+        "w": 42.5,
+        "h": 45.29,
+        "widthIn": 18.0,
+        "heightIn": 28.8,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.45,
@@ -448,5 +450,26 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 16.0,
+      "S": 18.0,
+      "M": 20.0,
+      "L": 22.0,
+      "XL": 24.0,
+      "2XL": 26.0,
+      "3XL": 28.0,
+      "4XL": 30.0,
+      "5XL": 32.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.257,
+    "flat_back": 1.257
+  }
 }

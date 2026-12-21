@@ -33,7 +33,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Port & Company Long Sleeve Performance Tee: a 100% polyester shirt we decorate in our London shop.",
   "details": [
@@ -48,12 +48,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 30.5,
-        "y": 21.31,
-        "w": 39.0,
-        "h": 35.29,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 27.62,
+        "y": 21.2,
+        "w": 44.88,
+        "h": 48.88,
+        "widthIn": 19.0,
+        "heightIn": 31.0,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.0,
@@ -67,12 +68,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 30.29,
-        "y": 14.59,
-        "w": 38.76,
-        "h": 35.07,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 27.28,
+        "y": 20.27,
+        "w": 44.88,
+        "h": 48.72,
+        "widthIn": 19.0,
+        "heightIn": 30.9,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.55,
@@ -446,5 +448,24 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 20.0,
+      "M": 21.5,
+      "L": 23.0,
+      "XL": 24.5,
+      "2XL": 26.0,
+      "3XL": 28.0,
+      "4XL": 30.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.356,
+    "flat_back": 1.351
+  }
 }

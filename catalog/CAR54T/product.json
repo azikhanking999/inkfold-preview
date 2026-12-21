@@ -33,12 +33,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 32.28,
-        "y": 24.28,
-        "w": 36.27,
-        "h": 27.63,
-        "widthIn": 7,
-        "heightIn": 8
+        "x": 27.5,
+        "y": 24.14,
+        "w": 46.16,
+        "h": 48.97,
+        "widthIn": 11.2,
+        "heightIn": 17.9,
+        "maxHeightIn": 13.7
       },
       "crop": {
         "x": 0.0,
@@ -52,12 +53,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 31.29,
-        "y": 17.61,
-        "w": 37.34,
-        "h": 28.45,
-        "widthIn": 7,
-        "heightIn": 8
+        "x": 26.75,
+        "y": 23.4,
+        "w": 46.16,
+        "h": 46.79,
+        "widthIn": 11.2,
+        "heightIn": 17.1,
+        "maxHeightIn": 13.7
       },
       "crop": {
         "x": 0.0,
@@ -220,5 +222,20 @@
     }
   ],
   "coloursOnSanmar": 13,
-  "base": "../catalog/CAR54T/"
+  "base": "../catalog/CAR54T/",
+  "sizeChart": {
+    "ref": "4T",
+    "chest": {
+      "2T": 12.25,
+      "3T": 12.75,
+      "4T": 13.25
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.303,
+    "flat_back": 1.245
+  }
 }

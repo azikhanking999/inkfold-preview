@@ -33,7 +33,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Port & Company Core Fleece Crew Neck Sweatshirt: a poly-cotton blend sweatshirt we decorate in our London shop.",
   "details": [
@@ -48,12 +48,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 29.75,
-        "y": 25.69,
-        "w": 40.42,
-        "h": 30.8,
-        "widthIn": 14,
-        "heightIn": 16
+        "x": 25.43,
+        "y": 24.8,
+        "w": 49.14,
+        "h": 51.97,
+        "widthIn": 20.0,
+        "heightIn": 31.7,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.0,
@@ -67,12 +68,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 30.55,
-        "y": 20.59,
-        "w": 41.07,
-        "h": 31.29,
-        "widthIn": 14,
-        "heightIn": 16
+        "x": 26.51,
+        "y": 25.43,
+        "w": 49.14,
+        "h": 53.57,
+        "widthIn": 20.0,
+        "heightIn": 32.7,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.0,
@@ -446,5 +448,24 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 20.0,
+      "M": 22.0,
+      "L": 24.0,
+      "XL": 26.0,
+      "2XL": 28.0,
+      "3XL": 30.0,
+      "4XL": 32.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.386,
+    "flat_back": 1.429
+  }
 }

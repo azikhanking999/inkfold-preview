@@ -33,7 +33,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Jerzees Dri-Power Sport Shirt: a poly-cotton blend shirt we decorate in our London shop.",
   "details": [
@@ -48,10 +48,10 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 54.16,
-        "y": 21.06,
-        "w": 13.0,
-        "h": 8.67,
+        "x": 56.4,
+        "y": 22.55,
+        "w": 8.51,
+        "h": 5.67,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -68,10 +68,10 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 32.0,
-        "y": 21.06,
-        "w": 13.0,
-        "h": 8.67,
+        "x": 34.24,
+        "y": 22.55,
+        "w": 8.51,
+        "h": 5.67,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -88,12 +88,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 32.55,
-        "y": 14.04,
-        "w": 34.48,
-        "h": 26.27,
-        "widthIn": 14,
-        "heightIn": 16
+        "x": 29.54,
+        "y": 18.52,
+        "w": 40.43,
+        "h": 49.3,
+        "widthIn": 19.0,
+        "heightIn": 34.8,
+        "maxHeightIn": 23.7
       },
       "crop": {
         "x": 0.17,
@@ -467,5 +468,24 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 19.0,
+      "M": 21.0,
+      "L": 23.0,
+      "XL": 25.0,
+      "2XL": 27.0,
+      "3XL": 29.0,
+      "4XL": 30.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.477,
+    "flat_back": 1.469
+  }
 }

@@ -467,5 +467,20 @@
     }
   ],
   "coloursOnSanmar": 7,
-  "base": "../catalog/LOG138/"
+  "base": "../catalog/LOG138/",
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 18.0,
+      "S": 19.0,
+      "M": 20.0,
+      "L": 21.5,
+      "XL": 23.0,
+      "2XL": 24.5,
+      "3XL": 26.5,
+      "4XL": 28.5
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  }
 }

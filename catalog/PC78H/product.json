@@ -42,10 +42,10 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 35.55,
+        "x": 37.64,
         "y": 31.48,
-        "w": 28.65,
-        "h": 15.92,
+        "w": 24.39,
+        "h": 13.55,
         "widthIn": 12,
         "heightIn": 10
       },
@@ -61,12 +61,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 34.05,
-        "y": 41.24,
-        "w": 32.07,
-        "h": 21.38,
-        "widthIn": 14,
-        "heightIn": 14
+        "x": 29.68,
+        "y": 32.53,
+        "w": 40.65,
+        "h": 47.93,
+        "widthIn": 20.0,
+        "heightIn": 35.4,
+        "maxHeightIn": 22.3
       },
       "crop": {
         "x": 1.84,
@@ -594,5 +595,24 @@
     }
   ],
   "coloursOnSanmar": 74,
-  "base": "../catalog/PC78H/"
+  "base": "../catalog/PC78H/",
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 20.0,
+      "M": 22.0,
+      "L": 24.0,
+      "XL": 26.0,
+      "2XL": 28.0,
+      "3XL": 30.0,
+      "4XL": 32.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.57,
+    "flat_back": 1.585
+  }
 }

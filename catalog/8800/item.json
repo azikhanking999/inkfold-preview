@@ -35,7 +35,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Gildan DryBlend Jersey Knit Sport Shirt: a poly-cotton blend shirt we decorate in our London shop.",
   "details": [
@@ -50,10 +50,10 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 54.48,
-        "y": 21.7,
-        "w": 13.57,
-        "h": 9.04,
+        "x": 56.63,
+        "y": 23.14,
+        "w": 9.28,
+        "h": 6.19,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -70,10 +70,10 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 31.37,
-        "y": 21.7,
-        "w": 13.57,
-        "h": 9.04,
+        "x": 33.52,
+        "y": 23.14,
+        "w": 9.28,
+        "h": 6.19,
         "widthIn": 4,
         "heightIn": 4
       },
@@ -90,12 +90,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 31.77,
-        "y": 17.7,
-        "w": 35.88,
-        "h": 27.33,
-        "widthIn": 14,
-        "heightIn": 16
+        "x": 28.76,
+        "y": 22.17,
+        "w": 41.75,
+        "h": 48.6,
+        "widthIn": 18.0,
+        "heightIn": 31.4,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.0,
@@ -469,5 +470,25 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 18.0,
+      "M": 20.0,
+      "L": 22.0,
+      "XL": 24.0,
+      "2XL": 26.0,
+      "3XL": 28.0,
+      "4XL": 30.0,
+      "5XL": 32.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.358,
+    "flat_back": 1.373
+  }
 }

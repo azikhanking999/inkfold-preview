@@ -27,7 +27,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Port & Company Kids Core Fleece Full-Zip Hoodie: a poly-cotton blend sweatshirt we decorate in our London shop.",
   "details": [
@@ -42,10 +42,10 @@
       "label": "Left chest",
       "image": "flat_front",
       "area": {
-        "x": 54.4,
-        "y": 34.18,
-        "w": 9.55,
-        "h": 6.37,
+        "x": 54.5,
+        "y": 34.25,
+        "w": 9.35,
+        "h": 6.23,
         "widthIn": 3.5,
         "heightIn": 3.5
       },
@@ -62,10 +62,10 @@
       "label": "Right chest",
       "image": "flat_front",
       "area": {
-        "x": 35.3,
-        "y": 34.18,
-        "w": 9.55,
-        "h": 6.37,
+        "x": 35.4,
+        "y": 34.25,
+        "w": 9.35,
+        "h": 6.23,
         "widthIn": 3.5,
         "heightIn": 3.5
       },
@@ -82,12 +82,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 34.21,
-        "y": 46.72,
-        "w": 30.91,
-        "h": 20.61,
-        "widthIn": 10,
-        "heightIn": 10
+        "x": 30.94,
+        "y": 38.19,
+        "w": 37.4,
+        "h": 44.43,
+        "widthIn": 14.0,
+        "heightIn": 24.9,
+        "maxHeightIn": 18.3
       },
       "crop": {
         "x": 1.29,
@@ -96,5 +97,22 @@
         "h": 71.87
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 14.0,
+      "S": 16.0,
+      "M": 17.0,
+      "L": 18.0,
+      "XL": 20.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.331,
+    "flat_back": 1.362
+  }
 }

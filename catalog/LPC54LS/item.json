@@ -33,7 +33,7 @@
   "rating": {
     "value": 5.0,
     "count": 94,
-    "source": ""
+    "source": "Customer reviews"
   },
   "description": "Port & Company Women's Long Sleeve Core Cotton Tee: a 100% cotton shirt we decorate in our London shop.",
   "details": [
@@ -48,12 +48,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 32.92,
-        "y": 28.75,
-        "w": 32.16,
-        "h": 29.1,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 25.38,
+        "y": 28.48,
+        "w": 43.36,
+        "h": 43.89,
+        "widthIn": 18.0,
+        "heightIn": 27.3,
+        "maxHeightIn": 21.4
       },
       "crop": {
         "x": 4.85,
@@ -67,12 +68,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 32.47,
-        "y": 23.49,
-        "w": 33.72,
-        "h": 30.51,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 27.9,
+        "y": 29.0,
+        "w": 43.36,
+        "h": 46.82,
+        "widthIn": 18.0,
+        "heightIn": 29.2,
+        "maxHeightIn": 21.4
       },
       "crop": {
         "x": 4.41,
@@ -414,5 +416,25 @@
         }
       }
     }
-  ]
+  ],
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "XS": 18.5,
+      "S": 19.5,
+      "M": 20.5,
+      "L": 22.0,
+      "XL": 23.5,
+      "2XL": 25.0,
+      "3XL": 27.0,
+      "4XL": 29.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.279,
+    "flat_back": 1.364
+  }
 }

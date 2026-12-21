@@ -43,12 +43,13 @@
       "label": "Front",
       "image": "flat_front",
       "area": {
-        "x": 32,
-        "y": 21.5,
-        "w": 36,
-        "h": 32.57,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 29.95,
+        "y": 21.33,
+        "w": 39.98,
+        "h": 45.9,
+        "widthIn": 18.0,
+        "heightIn": 31.0,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.45,
@@ -62,12 +63,13 @@
       "label": "Back",
       "image": "flat_back",
       "area": {
-        "x": 32,
-        "y": 15.5,
-        "w": 36,
-        "h": 32.57,
-        "widthIn": 14,
-        "heightIn": 19
+        "x": 30.12,
+        "y": 22.06,
+        "w": 39.98,
+        "h": 45.23,
+        "widthIn": 18.0,
+        "heightIn": 30.5,
+        "maxHeightIn": 22.9
       },
       "crop": {
         "x": 0.54,
@@ -1065,5 +1067,25 @@
     }
   ],
   "coloursOnSanmar": 82,
-  "base": "../catalog/PC54/"
+  "base": "../catalog/PC54/",
+  "sizeChart": {
+    "ref": "L",
+    "chest": {
+      "S": 18.0,
+      "M": 20.0,
+      "L": 22.0,
+      "XL": 24.0,
+      "2XL": 26.0,
+      "3XL": 28.0,
+      "4XL": 30.0,
+      "5XL": 31.0
+    },
+    "unit": "in",
+    "note": "garment flat chest width, maker chart"
+  },
+  "squash": {},
+  "measuredStretch": {
+    "flat_front": 1.354,
+    "flat_back": 1.335
+  }
 }
