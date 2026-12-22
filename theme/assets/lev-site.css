@@ -228,7 +228,7 @@
   }
 }
 
-/* ---- Section button colours (2026-11-15, Nasir): each section of a page gets its own solid button colour.
+/* ---- Section button colours (2026-11-15): each section of a page gets its own solid button colour.
    The words are black or white, whichever reads better on that colour. The banner and the header keep their own. ---- */
 .btn--accent { --bg: var(--btn-bg, var(--accent)); --fg: var(--btn-fg, var(--ink)); }
 .btn--accent:hover { --bg: var(--btn-hover, var(--accent-hover)); }
@@ -334,7 +334,7 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 .lev-footer__heart, .lev-footer__heartimg { display: none; }
 
 /* ---------- Colourful footer (2026-12-04): sticker colours, in the manner of the Slush reference ----------
-   Nasir: "footer should be a bit more colorful and live." Version before: prototype/_old/*.footer-v1.* */
+   Owner: "footer should be a bit more colorful and live." Version before: prototype/_old/*.footer-v1.* */
 .lev-footer { --bands: linear-gradient(90deg, #4da2ff 0 16.66%, #55db9c 16.66% 33.33%, #ffd731 33.33% 50%, #fb4903 50% 66.66%, #e9ccff 66.66% 83.33%, #5c4ade 83.33% 100%); }
 .lev-line { height: 10px; background: var(--bands); background-size: 50% 100%; }
 .lev-line i { display: none; }
