@@ -7,18 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Graduate&family=Pacifico&family=Anton&display=swap">
-  <link rel="stylesheet" href="../theme/assets/lev-base.css?v=1223l">
-  <link rel="stylesheet" href="../theme/assets/lev-site.css?v=1223l">
-  <link rel="stylesheet" href="../theme/assets/lev-product.css?v=1223l">
-  <link rel="stylesheet" href="../theme/assets/lev-home.css?v=1223l">
+  <link rel="stylesheet" href="../theme/assets/lev-base.css?v=1223r">
+  <link rel="stylesheet" href="../theme/assets/lev-site.css?v=1223r">
+  <link rel="stylesheet" href="../theme/assets/lev-product.css?v=1223r">
+  <link rel="stylesheet" href="../theme/assets/lev-home.css?v=1223r">
   <script src="data.js"></script>
   <script src="shell.js"></script>
-  <script src="../theme/assets/lev-site.js?v=1223l"></script>
-  <script src="../theme/assets/lev-pricing.js?v=1223l"></script>
-  <script src="../theme/assets/lev-cards.js?v=1223l"></script>
-  <script src="../theme/assets/lev-mock.js?v=1223l"></script>
-  <link rel="stylesheet" href="../theme/assets/lev-motion.css?v=1223l">
-  <script src="../theme/assets/lev-motion.js?v=1223l"></script>
+  <script src="../theme/assets/lev-site.js?v=1223r"></script>
+  <script src="../theme/assets/lev-pricing.js?v=1223r"></script>
+  <script src="../theme/assets/lev-cards.js?v=1223r"></script>
+  <script src="../theme/assets/lev-mock.js?v=1223r"></script>
+  <link rel="stylesheet" href="../theme/assets/lev-motion.css?v=1223r">
+  <script src="../theme/assets/lev-motion.js?v=1223r"></script>
 </head>
 <body>
   <main class="stk-home">
@@ -104,7 +104,7 @@
             <i class="pt-mark pt-mark--1" aria-hidden="true"></i><i class="pt-mark pt-mark--2" aria-hidden="true"></i><i class="pt-mark pt-mark--3" aria-hidden="true"></i><i class="pt-mark pt-mark--4" aria-hidden="true"></i>
             <div class="pt-bar"><span id="pt-view">Front print</span><button type="button" class="pt-reset" id="pt-reset" hidden>Back to centre</button><span class="t-num" id="pt-size"></span></div>
             <div class="pt-shot is-intro" id="pt-shot">
-              <img class="pt-first" src="../catalog/PC54/img/JetBlack-flat_front.jpg" width="1200" height="1800" alt="" fetchpriority="high">
+              <img class="pt-first" src="../catalog/PC54/img/JetBlack-flat_front.jpg" srcset="../catalog/PC54/img/t/JetBlack-flat_front.jpg 800w, ../catalog/PC54/img/JetBlack-flat_front.jpg 1200w" sizes="(max-width: 700px) 100vw, 560px" width="1200" height="1800" alt="" fetchpriority="high">
               <div class="pt-layers" id="pt-layers"></div>
               <div class="pt-area" id="pt-area">
                 <i class="pt-area__box" aria-hidden="true"></i><i class="pt-guide" id="pt-guide" aria-hidden="true"></i>
@@ -402,7 +402,9 @@
         var bg = $("bn-bg"), word = $("bn-word"), items = $("bn-items"), swap = $("bn-swap"), tabs = $("bn-tabs"), badge = $("bn-badge"), note = $("bn-note"), play = $("bn-play");
         var at = -1, prog = null, stop = { held: calm, over: false, focus: false, away: false, gone: false };
         var mod = function (n) { return (n % BN.length + BN.length) % BN.length; };
-        BN.forEach(function (s) { var i = new Image(); i.src = "img/hero/" + s.key + ".webp"; });
+        /* the first picture loads at once; the other three wait until the page has finished, so a phone on mobile data is not held up */
+        var warm = function () { BN.forEach(function (s) { var i = new Image(); i.src = "img/hero/" + s.key + ".webp"; }); };
+        if (document.readyState === "complete") setTimeout(warm, 1500); else window.addEventListener("load", function () { setTimeout(warm, 1500); });
 
         BN.forEach(function (s, n) {
           var b = document.createElement("button"); b.type = "button"; b.className = "bn-tab";
@@ -870,7 +872,7 @@
             var p = bySku[set.sku], v = p.views[0], c = v.crop || { x: 0, y: 0, w: 100, h: 66.7 }, col = colourOf(set);
             var w = Math.min(100 / c.w, 100 / (c.h * 1.5)) * 0.94, b = document.createElement("button");
             b.type = "button"; b.className = "pt-item"; b.setAttribute("aria-pressed", "false");
-            b.innerHTML = '<i><img alt="" width="1200" height="1800" src="' + p.base + col.images[v.image] + '" style="width:' + (w * 100).toFixed(1) + "%;left:" + (50 - (c.x + c.w / 2) * w).toFixed(1) + "%;top:" + (50 - (c.y + c.h / 2) * 1.5 * w).toFixed(1) + '%"></i><span>' + set.label + "</span>";
+            b.innerHTML = '<i><img alt="" width="1200" height="1800" loading="lazy" decoding="async"' + LevThumb.attrs(p.base + col.images[v.image], "300px") + ' style="width:' + (w * 100).toFixed(1) + "%;left:" + (50 - (c.x + c.w / 2) * w).toFixed(1) + "%;top:" + (50 - (c.y + c.h / 2) * 1.5 * w).toFixed(1) + '%"></i><span>' + set.label + "</span>";
             b.addEventListener("click", function () { endIntro(); show(n); }); $("pt-items").appendChild(b);
           });
           Array.prototype.forEach.call($("pt-fonts").children, function (b) {
@@ -951,7 +953,7 @@
           var img = $("feat-img"), fdots = $("feat-dots");
           var pickColour = function (c) {
             var old = img.querySelector("img"); if (old) old.remove();
-            var el = document.createElement("img"); el.src = tee.base + c.images.model_front; el.alt = "Core Cotton Tee in " + c.name; img.appendChild(el);
+            var el = document.createElement("img"); LevThumb.apply(el, tee.base + c.images.model_front, "(max-width: 700px) 100vw, 560px"); el.alt = "Core Cotton Tee in " + c.name; img.appendChild(el);
             $("feat-name").textContent = c.name;
             fdots.querySelectorAll(".swatch").forEach(function (b) { b.classList.toggle("is-on", b.title === c.name); });
             $("feat-design").href = D.url.studio("PC54", c.code); $("feat-view").href = D.url.product("PC54", c.code);

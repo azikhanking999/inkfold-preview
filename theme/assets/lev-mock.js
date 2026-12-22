@@ -1,4 +1,4 @@
-/* sample mock-ups: a sample design drawn onto an item's picture,
+/* Inkfold sample mock-ups: a sample design drawn onto an item's picture,
    placed inside that item's real print area. Used on the home page (hero cards,
    "who we print for") so every card shows a real item from the catalog. */
 (function () {
@@ -40,6 +40,7 @@
 
   /* opts: { colour: code or name (or a list to try in order), design: key, view: view key (default the first),
      draw: a design made by the page { h, draw(ink, pop) }, printOnly: true to get the drawing without the picture } */
+  function thumbAttrs(full) { return window.LevThumb ? LevThumb.attrs(full) : ' src="' + full + '"'; }
   function inner(product, opts) {
     var view = product.views.filter(function (v) { return v.key === opts.view; })[0] || product.views[0];
     var colour = pick(product, [].concat(opts.colour || []));
@@ -69,7 +70,7 @@
     }
     var box = document.createElement("div"); box.className = "mock__in";
     // opts.printOnly: leave the picture out (the page already has it and only wants a fresh drawing)
-    box.innerHTML = (opts.printOnly ? "" : '<img alt="" width="1200" height="1800" src="' + product.base + colour.images[view.image] + '" style="left:' + left.toFixed(2) + "%;top:" + top.toFixed(2) + "%;width:" + (100 * z).toFixed(1) + '%">') +
+    box.innerHTML = (opts.printOnly ? "" : '<img alt="" width="1200" height="1800" decoding="async"' + (opts.eager ? "" : ' loading="lazy"') + thumbAttrs(product.base + colour.images[view.image]) + ' style="left:' + left.toFixed(2) + "%;top:" + top.toFixed(2) + "%;width:" + (100 * z).toFixed(1) + '%">') +
       '<svg viewBox="0 0 100 ' + H.toFixed(2) + '" style="left:' + (left + a.x * z).toFixed(2) + "%;width:" + (a.w * z).toFixed(2) + "%;top:" + (top + a.y * 1.2 * z).toFixed(2) + "%;height:" + (a.h * 1.2 * z).toFixed(2) + '%"><g transform="translate(' + tx.toFixed(2) + " " + ty.toFixed(2) + ") scale(" + s.toFixed(3) + ')">' + d.draw(ink, pop) + "</g></svg>";
     // fit: how the 100-wide strip was scaled and moved inside the print area (H = the area's height on that strip)
     return { el: box, colour: colour, fit: { s: s, tx: tx, ty: ty, H: H } };

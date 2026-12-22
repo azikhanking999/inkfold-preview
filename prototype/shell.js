@@ -146,8 +146,8 @@ window.LevSiteManual = true;
             // around the item: the drawing below fits that box to the card, whatever its size.
             var c = top.cardCrop, pad = 0.04;
             var box = [(c.x - c.w * pad) * 12, (c.y - c.h * pad) * 18, c.w * (1 + 2 * pad) * 12, c.h * (1 + 2 * pad) * 18].map(function (n) { return n.toFixed(0); }).join(" ");
-            feature.insertAdjacentHTML("afterbegin", '<div class="lev-feature__pic"><svg viewBox="' + box + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="' + top.base + top.thumb + '" width="1200" height="1800"/></svg></div>');
-          } else feature.insertAdjacentHTML("afterbegin", '<img src="' + top.base + top.thumb + '" alt="" loading="lazy">');
+            feature.insertAdjacentHTML("afterbegin", '<div class="lev-feature__pic"><svg viewBox="' + box + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="' + top.base + top.thumb.slice(0, top.thumb.lastIndexOf('/') + 1) + 't/' + top.thumb.slice(top.thumb.lastIndexOf('/') + 1) + '" width="1200" height="1800"/></svg></div>');
+          } else { var full = top.base + top.thumb, k = full.lastIndexOf("/"), small = full.slice(0, k + 1) + "t/" + full.slice(k + 1); feature.insertAdjacentHTML("afterbegin", '<img src="' + full + '" srcset="' + small + ' 800w, ' + full + ' 1200w" sizes="(max-width: 700px) 45vw, 240px" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + full + '\'">'); }
           feature.querySelector("strong").textContent = top.title;
           feature.querySelector(":scope > span").textContent = "Most ordered" + (from ? " · from " + from + " each" : "");
           studio.href = D.url.studio(top.sku, top.colours[0].code);

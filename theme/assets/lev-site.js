@@ -1,6 +1,19 @@
-/* site behaviours: sticky header, mega menu, mobile drawer,
+/* Inkfold — site behaviours: sticky header, mega menu, mobile drawer,
    reveal on scroll, sliding segmented controls. Works on markup that is already
    on the page, so the Shopify sections only need to print the same classes. */
+/* Small copies of the item photos (catalog/<SKU>/img/t/<name>.jpg, 800 px wide). Phones and small cards use them;
+   the full photo stays as the fallback and for big views. */
+window.LevThumb = {
+  small: function (full) { var i = full.lastIndexOf("/"); return full.slice(0, i + 1) + "t/" + full.slice(i + 1); },
+  apply: function (img, full, sizes) {
+    img.onerror = function () { img.onerror = null; img.removeAttribute("srcset"); img.src = full; };
+    img.sizes = sizes || "(max-width: 700px) 50vw, 300px";
+    img.srcset = this.small(full) + " 800w, " + full + " 1200w"; img.src = full;
+  },
+  attrs: function (full, sizes) {
+    return ' src="' + full + '" srcset="' + this.small(full) + ' 800w, ' + full + ' 1200w" sizes="' + (sizes || "(max-width: 700px) 100vw, 480px") + '" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + full + '\'"';
+  }
+};
 (function () {
   "use strict";
 

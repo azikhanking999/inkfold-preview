@@ -472,3 +472,25 @@
 .ls-scope-modal .ls-choice { display: block; width: 100%; text-align: left; padding: 14px 16px; }
 .ls-scope-modal .ls-choice__txt { display: flex; flex-direction: column; gap: 3px; width: 100%; }
 .ls-scope-modal .ls-choice:first-of-type { border-color: var(--ink); }
+
+/* phones: bigger touch targets in the studio top bar and toolbar */
+@media (max-width: 820px) {
+  .ls-steps button { min-width: 40px; min-height: 40px; justify-content: center; padding: 6px; }
+  .ls-steps { gap: 2px; }
+  .ls-steps li + li::before { width: 10px; margin-right: 2px; }
+  .ls .ls-tools button, .ls-tools button, .ls-zoombar button { min-width: 40px; min-height: 40px; }
+  .ls-cnote .textarea, .ls-nn__row .input, .ls-nn__row .select { font-size: 16px; }
+}
+@media (max-width: 420px) {
+  .ls-top { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 0 10px; }
+  .ls-top > :first-child { min-width: 0; }
+  .ls-steps { justify-content: center; gap: 0; }
+  .ls-steps li + li::before { display: none; }
+  .ls-steps button { min-width: 34px; padding: 4px 2px; }
+  .ls-top .btn { padding: 0 10px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .ls-logo { display: none; }
+  .ls-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .ls-steps button { min-width: 32px; }
+}

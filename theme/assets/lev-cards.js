@@ -1,4 +1,4 @@
-/* product cards, shared by the home page and the catalog page.
+/* Inkfold product cards, shared by the home page and the catalog page.
    A card is drawn from one row of the catalog index, so a new item shows up
    everywhere as soon as it is in that list. */
 (function () {
@@ -23,8 +23,8 @@
     var link = el("a", "pcard__img");
     link.href = urls.product(item.sku, colour.code);
     link.setAttribute("aria-label", item.title);
-    var img = el("img"); img.src = item.base + item.thumb; img.alt = item.title + " in " + colour.name; img.loading = "lazy"; img.width = 600; img.height = 750;
-    var hover = el("img"); hover.src = item.base + item.hover; hover.alt = ""; hover.loading = "lazy";
+    var img = el("img"); LevThumb.apply(img, item.base + item.thumb); img.alt = item.title + " in " + colour.name; img.loading = "lazy"; img.width = 600; img.height = 750;
+    var hover = el("img"); LevThumb.apply(hover, item.base + item.hover); hover.alt = ""; hover.loading = "lazy";
     link.appendChild(img);
     if (item.cardCrop) {
       // Caps and bags sit small and off-centre in the maker's tall picture: fit the
@@ -54,7 +54,7 @@
       var b = el("button", n === 0 ? "is-on" : ""); b.type = "button"; b.title = c.name; b.setAttribute("aria-label", c.name); b.style.setProperty("--c", c.hex);
       b.addEventListener("click", function () {
         if (!c.thumb) return;
-        img.src = item.base + c.thumb; img.alt = item.title + " in " + c.name; hover.style.display = "none";
+        LevThumb.apply(img, item.base + c.thumb); img.alt = item.title + " in " + c.name; hover.style.display = "none";
         link.href = urls.product(item.sku, c.code); cta.href = urls.studio(item.sku, c.code);
         dots.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
       });

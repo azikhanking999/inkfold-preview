@@ -1,4 +1,4 @@
-/* site chrome (announcement bar, header, mega menu, footer) and shared page sections. */
+/* Inkfold — site chrome (announcement bar, header, mega menu, footer) and shared page sections. */
 
 /* Announcement ticker */
 .lev-bar { background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; overflow: hidden; }
@@ -228,7 +228,7 @@
   }
 }
 
-/* ---- Section button colours (2026-11-15): each section of a page gets its own solid button colour.
+/* ---- Section button colours (2026-11-15, Nasir): each section of a page gets its own solid button colour.
    The words are black or white, whichever reads better on that colour. The banner and the header keep their own. ---- */
 .btn--accent { --bg: var(--btn-bg, var(--accent)); --fg: var(--btn-fg, var(--ink)); }
 .btn--accent:hover { --bg: var(--btn-hover, var(--accent-hover)); }
@@ -334,7 +334,7 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 .lev-footer__heart, .lev-footer__heartimg { display: none; }
 
 /* ---------- Colourful footer (2026-12-04): sticker colours, in the manner of the Slush reference ----------
-   The owner: "footer should be a bit more colorful and live." Version before: prototype/_old/*.footer-v1.* */
+   Nasir: "footer should be a bit more colorful and live." Version before: prototype/_old/*.footer-v1.* */
 .lev-footer { --bands: linear-gradient(90deg, #4da2ff 0 16.66%, #55db9c 16.66% 33.33%, #ffd731 33.33% 50%, #fb4903 50% 66.66%, #e9ccff 66.66% 83.33%, #5c4ade 83.33% 100%); }
 .lev-line { height: 10px; background: var(--bands); background-size: 50% 100%; }
 .lev-line i { display: none; }
@@ -462,3 +462,27 @@ main > section .bulk, main > section .calc__out, main > section [class*="--ink"]
 .lev-cart__n { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--accent, #fb4903); color: #fff; font: 700 11px/16px var(--font-body, system-ui); text-align: center; font-variant-numeric: tabular-nums; }
 .lev-cart__n[hidden] { display: none; }
 @media (max-width: 480px) { .lev-header .lev-orders { display: none; } }
+
+/* ---------- phones and tablets: comfortable taps, no zoom on focus, quicker response (2026-12-22) ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, .btn, [role="button"] { touch-action: manipulation; }
+@media (max-width: 820px), (pointer: coarse) {
+  .lev-header .lev-iconlink, .lev-iconlink { width: 44px; height: 44px; }
+  .lev-header .lev-phone, .lev-phone { min-height: 44px; }
+  .btn, a.btn, button.btn { min-height: 44px; }
+  .btn--sm { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .mo-link { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+  .input, .select, .textarea, .ls .input, .ls .select, .ls .textarea { font-size: 16px; }
+  .lev-drawer a, .lev-drawer summary { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 14px; }
+  .lev-header__in { gap: 6px; }
+}
+/* the small colour dots on cards: same look, bigger touch area on phones */
+@media (max-width: 820px), (pointer: coarse) {
+  .pcard__dots { gap: 10px; }
+  .pcard__dots button { position: relative; }
+  .pcard__dots button::after { content: ""; position: absolute; inset: -10px; }
+  .pcard__title { display: block; padding: 6px 0; margin: -6px 0; }
+}
